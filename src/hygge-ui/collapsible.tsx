@@ -1,4 +1,4 @@
-import { Collapsible as ArkCollapsible } from "@ark-ui/react";
+import { Collapsible as ArkCollapsible } from "@ark-ui/react/collapsible";
 import { cn } from "./cn";
 
 export function CollapsibleRoot(props: ArkCollapsible.RootProps) {

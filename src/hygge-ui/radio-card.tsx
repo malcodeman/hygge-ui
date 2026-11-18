@@ -1,4 +1,4 @@
-import { RadioGroup as ArkRadioGroup } from "@ark-ui/react";
+import { RadioGroup as ArkRadioGroup } from "@ark-ui/react/radio-group";
 import { createContext, useContext } from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "./cn";

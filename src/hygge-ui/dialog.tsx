@@ -1,4 +1,5 @@
-import { Dialog as ArkDialog, Portal } from "@ark-ui/react";
+import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
+import { Portal } from "@ark-ui/react/portal";
 import { LuX } from "react-icons/lu";
 import { cn } from "./cn";
 import { Button } from "./button";

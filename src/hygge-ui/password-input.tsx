@@ -1,4 +1,4 @@
-import { PasswordInput as ArkPasswordInput } from "@ark-ui/react";
+import { PasswordInput as ArkPasswordInput } from "@ark-ui/react/password-input";
 import { LuEye, LuEyeOff } from "react-icons/lu";
 import { Input } from "./input";
 import { Button } from "./button";

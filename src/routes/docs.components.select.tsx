@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValueText,
 } from "hygge-ui/select";
-import { createListCollection, useSelectContext } from "@ark-ui/react";
+import { createListCollection, useSelectContext } from "@ark-ui/react/select";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";

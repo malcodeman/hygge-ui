@@ -1,4 +1,4 @@
-import { Progress as ArkProgress } from "@ark-ui/react";
+import { Progress as ArkProgress } from "@ark-ui/react/progress";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 

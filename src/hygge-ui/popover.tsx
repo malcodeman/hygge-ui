@@ -1,4 +1,5 @@
-import { Popover as ArkPopover, Portal } from "@ark-ui/react";
+import { Popover as ArkPopover } from "@ark-ui/react/popover";
+import { Portal } from "@ark-ui/react/portal";
 import { LuX } from "react-icons/lu";
 import { createContext, useContext } from "react";
 import { cn } from "./cn";

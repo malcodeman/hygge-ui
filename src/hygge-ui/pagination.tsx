@@ -1,4 +1,4 @@
-import { Pagination as ArkPagination } from "@ark-ui/react";
+import { Pagination as ArkPagination } from "@ark-ui/react/pagination";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import { createContext, useContext } from "react";
 import { cn } from "./cn";

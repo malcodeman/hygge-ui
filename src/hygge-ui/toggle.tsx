@@ -1,4 +1,4 @@
-import { Toggle as ArkToggle } from "@ark-ui/react";
+import { Toggle as ArkToggle } from "@ark-ui/react/toggle";
 import { type VariantProps } from "class-variance-authority";
 import { buttonVariants } from "./button";
 import { cn } from "./cn";

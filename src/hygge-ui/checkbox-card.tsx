@@ -1,4 +1,4 @@
-import { Checkbox as ArkCheckbox } from "@ark-ui/react";
+import { Checkbox as ArkCheckbox } from "@ark-ui/react/checkbox";
 import { LuCheck } from "react-icons/lu";
 import { cn } from "./cn";
 

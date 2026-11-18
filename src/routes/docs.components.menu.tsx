@@ -13,7 +13,7 @@ import {
   MenuTriggerItem,
 } from "hygge-ui/menu";
 import { Code, Text } from "hygge-ui/text";
-import { Portal } from "@ark-ui/react";
+import { Portal } from "@ark-ui/react/portal";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";

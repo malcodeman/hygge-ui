@@ -1,4 +1,4 @@
-import { Field as ArkField } from "@ark-ui/react";
+import { Field as ArkField } from "@ark-ui/react/field";
 import { cn } from "./cn";
 
 export function FieldRoot(props: ArkField.RootProps) {

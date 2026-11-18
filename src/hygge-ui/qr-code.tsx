@@ -1,4 +1,4 @@
-import { QrCode as ArkQrCode } from "@ark-ui/react";
+import { QrCode as ArkQrCode } from "@ark-ui/react/qr-code";
 import { cva, type VariantProps } from "class-variance-authority";
 import { LuLoaderCircle } from "react-icons/lu";
 import { cn } from "./cn";

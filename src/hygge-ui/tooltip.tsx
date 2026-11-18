@@ -1,4 +1,5 @@
-import { Tooltip as ArkTooltip, Portal } from "@ark-ui/react";
+import { Tooltip as ArkTooltip } from "@ark-ui/react/tooltip";
+import { Portal } from "@ark-ui/react/portal";
 
 type Props = {
   content?: React.ReactNode;

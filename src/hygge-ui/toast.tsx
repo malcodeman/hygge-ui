@@ -2,7 +2,7 @@ import {
   Toaster as ArkToaster,
   Toast as ArkToast,
   createToaster,
-} from "@ark-ui/react";
+} from "@ark-ui/react/toast";
 import {
   LuCircleAlert,
   LuCircleCheck,

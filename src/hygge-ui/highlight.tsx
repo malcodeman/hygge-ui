@@ -1,4 +1,4 @@
-import { Highlight as ArkHighlight, type HighlightProps } from "@ark-ui/react";
+import { Highlight as ArkHighlight, type HighlightProps } from "@ark-ui/react/highlight";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 

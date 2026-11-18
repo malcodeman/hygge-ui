@@ -7,7 +7,8 @@ import {
   ComboboxLabel,
   ComboboxRoot,
 } from "hygge-ui/combobox";
-import { useFilter, useListCollection } from "@ark-ui/react";
+import { useListCollection } from "@ark-ui/react/combobox";
+import { useFilter } from "@ark-ui/react/locale";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";

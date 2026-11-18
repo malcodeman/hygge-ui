@@ -1,4 +1,4 @@
-import { Switch as ArkSwitch } from "@ark-ui/react";
+import { Switch as ArkSwitch } from "@ark-ui/react/switch";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 

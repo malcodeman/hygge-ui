@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import { ToggleGroup as ArkToggleGroup } from "@ark-ui/react";
+import { ToggleGroup as ArkToggleGroup } from "@ark-ui/react/toggle-group";
 import { type VariantProps } from "class-variance-authority";
 import { buttonVariants } from "./button";
 import { cn } from "./cn";

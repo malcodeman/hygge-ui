@@ -1,4 +1,4 @@
-import { PinInput as ArkPinInput } from "@ark-ui/react";
+import { PinInput as ArkPinInput } from "@ark-ui/react/pin-input";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 import { Input } from "./input";

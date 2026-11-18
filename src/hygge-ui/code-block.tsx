@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { type BundledLanguage, type BundledTheme, codeToHtml } from "shiki";
-import { Clipboard as ArkClipboard } from "@ark-ui/react";
+import { Clipboard as ArkClipboard } from "@ark-ui/react/clipboard";
 import { LuCheck, LuClipboardCopy } from "react-icons/lu";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Button } from "./button";

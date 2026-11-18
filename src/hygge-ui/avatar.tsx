@@ -1,4 +1,4 @@
-import { Avatar as ArkAvatar } from "@ark-ui/react";
+import { Avatar as ArkAvatar } from "@ark-ui/react/avatar";
 import { cn } from "./cn";
 
 type Props = {

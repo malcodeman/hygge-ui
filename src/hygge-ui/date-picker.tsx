@@ -7,7 +7,7 @@ import { cn } from "./cn";
 import { Button } from "./button";
 import { Input } from "./input";
 import { Tag } from "./tag";
-import { Portal } from "@ark-ui/react";
+import { Portal } from "@ark-ui/react/portal";
 
 function formatDate(date: DateValue) {
   const jsDate = date.toDate("UTC");

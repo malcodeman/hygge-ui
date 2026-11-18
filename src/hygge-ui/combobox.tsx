@@ -1,9 +1,9 @@
 import {
   Combobox as ArkCombobox,
-  Portal,
   useComboboxContext,
   type CollectionItem,
-} from "@ark-ui/react";
+} from "@ark-ui/react/combobox";
+import { Portal } from "@ark-ui/react/portal";
 import { LuCheck, LuChevronDown, LuX } from "react-icons/lu";
 import { cn } from "./cn";
 import { Input } from "./input";

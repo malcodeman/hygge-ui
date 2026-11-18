@@ -1,7 +1,7 @@
 import {
   RatingGroup as ArkRatingGroup,
   type RatingGroupRootProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/rating-group";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 import { LuStar, LuStarHalf } from "react-icons/lu";

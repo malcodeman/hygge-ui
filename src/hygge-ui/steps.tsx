@@ -1,4 +1,4 @@
-import { Steps as ArkSteps } from "@ark-ui/react";
+import { Steps as ArkSteps } from "@ark-ui/react/steps";
 import { createContext, useContext } from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "./cn";

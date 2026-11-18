@@ -1,9 +1,9 @@
 import {
   Select as ArkSelect,
-  Portal,
   useSelectContext,
   type CollectionItem,
-} from "@ark-ui/react";
+} from "@ark-ui/react/select";
+import { Portal } from "@ark-ui/react/portal";
 import { LuCheck, LuChevronDown, LuX } from "react-icons/lu";
 import { cn } from "./cn";
 import { createContext, useContext } from "react";

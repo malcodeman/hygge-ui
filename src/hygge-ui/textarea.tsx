@@ -1,4 +1,4 @@
-import { Field } from "@ark-ui/react";
+import { Field } from "@ark-ui/react/field";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 

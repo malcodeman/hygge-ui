@@ -1,4 +1,4 @@
-import { Tabs as ArkTabs } from "@ark-ui/react";
+import { Tabs as ArkTabs } from "@ark-ui/react/tabs";
 import { createContext, useContext } from "react";
 import { cn } from "./cn";
 

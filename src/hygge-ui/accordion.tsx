@@ -1,7 +1,7 @@
 import {
   Accordion as ArkAccordion,
   useAccordionItemContext,
-} from "@ark-ui/react";
+} from "@ark-ui/react/accordion";
 import { LuChevronDown } from "react-icons/lu";
 import { cn } from "./cn";
 

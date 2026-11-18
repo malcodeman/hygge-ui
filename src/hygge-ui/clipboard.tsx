@@ -1,4 +1,4 @@
-import { Clipboard as ArkClipboard } from "@ark-ui/react";
+import { Clipboard as ArkClipboard } from "@ark-ui/react/clipboard";
 import { LuCheck, LuClipboardCopy } from "react-icons/lu";
 import { Input } from "./input";
 import { Button } from "./button";
