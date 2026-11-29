@@ -31,6 +31,7 @@ export const Route = createFileRoute("/docs/components/drawer")({
 });
 
 const SIZES = ["xs", "sm", "md", "lg", "xl", "full"] as const;
+const PLACEMENTS = ["bottom", "top", "start", "end"] as const;
 
 function DrawerPage() {
   return (
@@ -250,6 +251,84 @@ function DrawerPage() {
     </DrawerCloseTrigger>
   </DrawerContent>
 </DrawerRoot>`}
+      />
+      <Heading level={3} size="lg" className="mt-6 mb-2">
+        Placement
+      </Heading>
+      <Text className="mb-2">
+        Use the <Code>placement</Code> prop to change the placement of the
+        drawer component.
+      </Text>
+      <PagePreviewCodeTabs
+        preview={
+          <div className="flex flex-wrap gap-2">
+            {PLACEMENTS.map((placement) => (
+              <DrawerRoot key={placement} placement={placement}>
+                <DrawerTrigger asChild>
+                  <Button variant="outline" size="sm">
+                    Open ({placement})
+                  </Button>
+                </DrawerTrigger>
+                <DrawerContent>
+                  <DrawerHeader>
+                    <DrawerTitle>Drawer Title</DrawerTitle>
+                  </DrawerHeader>
+                  <DrawerBody>
+                    <Text>
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                      Sed do eiusmod tempor incididunt ut labore et dolore magna
+                      aliqua.
+                    </Text>
+                  </DrawerBody>
+                  <DrawerFooter>
+                    <DrawerActionTrigger asChild>
+                      <Button variant="outline">Cancel</Button>
+                    </DrawerActionTrigger>
+                    <Button>Save</Button>
+                  </DrawerFooter>
+                  <DrawerCloseTrigger asChild>
+                    <Button variant="ghost">
+                      <LuX size={16} />
+                    </Button>
+                  </DrawerCloseTrigger>
+                </DrawerContent>
+              </DrawerRoot>
+            ))}
+          </div>
+        }
+        code={`<div className="flex flex-wrap gap-2">
+  {["bottom", "top", "start", "end"].map((placement) => (
+    <DrawerRoot key={placement} placement={placement}>
+      <DrawerTrigger asChild>
+        <Button variant="outline" size="sm">
+          Open ({placement})
+        </Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Drawer Title</DrawerTitle>
+        </DrawerHeader>
+        <DrawerBody>
+          <Text>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </Text>
+        </DrawerBody>
+        <DrawerFooter>
+          <DrawerActionTrigger asChild>
+            <Button variant="outline">Cancel</Button>
+          </DrawerActionTrigger>
+          <Button>Save</Button>
+        </DrawerFooter>
+        <DrawerCloseTrigger asChild>
+          <Button variant="ghost">
+            <LuX size={16} />
+          </Button>
+        </DrawerCloseTrigger>
+      </DrawerContent>
+    </DrawerRoot>
+  ))}
+</div>`}
       />
     </>
   );

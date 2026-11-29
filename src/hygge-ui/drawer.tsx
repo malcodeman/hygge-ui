@@ -17,16 +17,29 @@ const DRAWER_SIZES: Record<DrawerSize, string> = {
 
 const DrawerSizeContext = createContext<DrawerSize>("xs");
 
+type DrawerPlacement = "bottom" | "top" | "start" | "end";
+
+const SWIPE_DIRECTIONS: Record<
+  DrawerPlacement,
+  NonNullable<ArkDrawer.RootProps["swipeDirection"]>
+> = {
+  bottom: "down",
+  top: "up",
+  start: "start",
+  end: "end",
+};
+
 type DrawerRootProps = {
   size?: DrawerSize;
-} & ArkDrawer.RootProps;
+  placement?: DrawerPlacement;
+} & Omit<ArkDrawer.RootProps, "swipeDirection">;
 
 export function DrawerRoot(props: DrawerRootProps) {
-  const { size = "xs", swipeDirection = "end", ...rest } = props;
+  const { size = "xs", placement = "end", ...rest } = props;
 
   return (
     <DrawerSizeContext.Provider value={size}>
-      <ArkDrawer.Root swipeDirection={swipeDirection} {...rest} />
+      <ArkDrawer.Root swipeDirection={SWIPE_DIRECTIONS[placement]} {...rest} />
     </DrawerSizeContext.Provider>
   );
 }
