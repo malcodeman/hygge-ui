@@ -17,3 +17,78 @@
   --color-red-subtle: light-dark(#fee2e2, #300c0c);
   --color-red-fg: light-dark(#991919, #fca5a5);
 }
+
+@theme {
+  --animate-collapsible-expand:
+    expand-height 120ms ease-out, fade-in 120ms ease-out;
+  --animate-collapsible-collapse:
+    collapse-height 120ms ease-out, fade-out 120ms ease-out;
+  --animate-collapsible-expand-height: expand-height 120ms ease-out;
+  --animate-collapsible-collapse-height: collapse-height 120ms ease-out;
+  --animate-accordion-expand:
+    expand-height 200ms ease-out, fade-in 200ms ease-out;
+  --animate-accordion-collapse:
+    collapse-height 200ms ease-out, fade-out 200ms ease-out;
+  --animate-fade-in: fade-in 150ms ease-out;
+  --animate-fade-out: fade-out 100ms ease-in;
+  --animate-scale-fade-in: scale-fade-in 150ms ease-out;
+  --animate-scale-fade-out: scale-fade-out 100ms ease-in;
+
+  @keyframes expand-height {
+    from {
+      height: var(--collapsed-height, 0);
+    }
+    to {
+      height: var(--height);
+    }
+  }
+
+  @keyframes collapse-height {
+    from {
+      height: var(--height);
+    }
+    to {
+      height: var(--collapsed-height, 0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes scale-fade-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes scale-fade-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+}

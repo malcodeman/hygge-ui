@@ -15,7 +15,7 @@ export function AccordionItem(props: ArkAccordion.ItemProps) {
   return (
     <ArkAccordion.Item
       {...props}
-      className="border-border-subtle border-b data-disabled:opacity-50"
+      className="border-border-subtle border-b [overflow-anchor:none] data-disabled:opacity-50"
     />
   );
 }
@@ -47,12 +47,17 @@ export function AccordionItemTrigger(props: ArkAccordion.ItemTriggerProps) {
 }
 
 export function AccordionItemContent(props: ArkAccordion.ItemContentProps) {
-  const { className, ...rest } = props;
+  const { className, children, ...rest } = props;
 
   return (
     <ArkAccordion.ItemContent
       {...rest}
-      className={cn("text-fg-muted pr-4 pb-4 text-sm/6", className)}
-    />
+      className={cn(
+        "text-fg-muted data-[state=closed]:animate-accordion-collapse data-[state=open]:animate-accordion-expand overflow-hidden text-sm/6",
+        className,
+      )}
+    >
+      <div className="pr-4 pb-4">{children}</div>
+    </ArkAccordion.ItemContent>
   );
 }
