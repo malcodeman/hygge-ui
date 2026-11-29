@@ -1,4 +1,6 @@
-import { Button } from "hygge-ui/button";
+import { useRef } from "react";
+import { Button, ButtonGroup } from "hygge-ui/button";
+import { Input } from "hygge-ui/input";
 import { LuX } from "react-icons/lu";
 import {
   DrawerActionTrigger,
@@ -34,6 +36,8 @@ const SIZES = ["xs", "sm", "md", "lg", "xl", "full"] as const;
 const PLACEMENTS = ["bottom", "top", "start", "end"] as const;
 
 function DrawerPage() {
+  const initialFocusRef = useRef<HTMLInputElement>(null);
+
   return (
     <>
       <PageHeader
@@ -329,6 +333,156 @@ function DrawerPage() {
     </DrawerRoot>
   ))}
 </div>`}
+      />
+      <Heading level={3} size="lg" className="mt-6 mb-2">
+        Initial Focus
+      </Heading>
+      <Text className="mb-2">
+        Use the <Code>initialFocusEl</Code> prop to set the initial focus of the
+        drawer component.
+      </Text>
+      <PagePreviewCodeTabs
+        preview={
+          <DrawerRoot initialFocusEl={() => initialFocusRef.current}>
+            <DrawerTrigger asChild>
+              <Button variant="outline" size="sm">
+                Open Drawer
+              </Button>
+            </DrawerTrigger>
+            <DrawerContent>
+              <DrawerHeader>
+                <DrawerTitle>Drawer Title</DrawerTitle>
+              </DrawerHeader>
+              <DrawerBody>
+                <Text>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </Text>
+                <div className="mt-5 flex flex-col gap-2">
+                  <Input defaultValue="Naruto" placeholder="First name" />
+                  <Input ref={initialFocusRef} placeholder="Email" />
+                </div>
+              </DrawerBody>
+              <DrawerFooter>
+                <DrawerActionTrigger asChild>
+                  <Button variant="outline">Cancel</Button>
+                </DrawerActionTrigger>
+                <Button>Save</Button>
+              </DrawerFooter>
+              <DrawerCloseTrigger asChild>
+                <Button variant="ghost">
+                  <LuX size={16} />
+                </Button>
+              </DrawerCloseTrigger>
+            </DrawerContent>
+          </DrawerRoot>
+        }
+        code={`const ref = useRef<HTMLInputElement>(null);
+
+return (
+  <DrawerRoot initialFocusEl={() => ref.current}>
+    <DrawerTrigger asChild>
+      <Button variant="outline" size="sm">
+        Open Drawer
+      </Button>
+    </DrawerTrigger>
+    <DrawerContent>
+      <DrawerHeader>
+        <DrawerTitle>Drawer Title</DrawerTitle>
+      </DrawerHeader>
+      <DrawerBody>
+        <Text>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </Text>
+        <div className="mt-5 flex flex-col gap-2">
+          <Input defaultValue="Naruto" placeholder="First name" />
+          <Input ref={ref} placeholder="Email" />
+        </div>
+      </DrawerBody>
+      <DrawerFooter>
+        <DrawerActionTrigger asChild>
+          <Button variant="outline">Cancel</Button>
+        </DrawerActionTrigger>
+        <Button>Save</Button>
+      </DrawerFooter>
+      <DrawerCloseTrigger asChild>
+        <Button variant="ghost">
+          <LuX size={16} />
+        </Button>
+      </DrawerCloseTrigger>
+    </DrawerContent>
+  </DrawerRoot>
+);`}
+      />
+      <Heading level={3} size="lg" className="mt-6 mb-2">
+        Header Actions
+      </Heading>
+      <Text className="mb-2">
+        Here's an example of rendering actions in the header of the drawer
+        component.
+      </Text>
+      <PagePreviewCodeTabs
+        preview={
+          <DrawerRoot size="md">
+            <DrawerTrigger asChild>
+              <Button variant="outline" size="sm">
+                Open Drawer
+              </Button>
+            </DrawerTrigger>
+            <DrawerContent>
+              <DrawerHeader className="flex items-center gap-2">
+                <DrawerCloseTrigger asChild className="static">
+                  <Button variant="ghost">
+                    <LuX size={16} />
+                  </Button>
+                </DrawerCloseTrigger>
+                <DrawerTitle className="flex-1">Drawer Title</DrawerTitle>
+                <ButtonGroup>
+                  <DrawerActionTrigger asChild>
+                    <Button variant="outline">Cancel</Button>
+                  </DrawerActionTrigger>
+                  <Button>Save</Button>
+                </ButtonGroup>
+              </DrawerHeader>
+              <DrawerBody>
+                <Text>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </Text>
+              </DrawerBody>
+            </DrawerContent>
+          </DrawerRoot>
+        }
+        code={`<DrawerRoot size="md">
+  <DrawerTrigger asChild>
+    <Button variant="outline" size="sm">
+      Open Drawer
+    </Button>
+  </DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader className="flex items-center gap-2">
+      <DrawerCloseTrigger asChild className="static">
+        <Button variant="ghost">
+          <LuX size={16} />
+        </Button>
+      </DrawerCloseTrigger>
+      <DrawerTitle className="flex-1">Drawer Title</DrawerTitle>
+      <ButtonGroup>
+        <DrawerActionTrigger asChild>
+          <Button variant="outline">Cancel</Button>
+        </DrawerActionTrigger>
+        <Button>Save</Button>
+      </ButtonGroup>
+    </DrawerHeader>
+    <DrawerBody>
+      <Text>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+        eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      </Text>
+    </DrawerBody>
+  </DrawerContent>
+</DrawerRoot>`}
       />
     </>
   );
