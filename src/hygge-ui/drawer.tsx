@@ -1,21 +1,49 @@
 import { createContext, useContext } from "react";
 import { Drawer as ArkDrawer } from "@ark-ui/react/drawer";
 import { Portal } from "@ark-ui/react/portal";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 
-type DrawerSize = "xs" | "sm" | "md" | "lg" | "xl" | "full";
+const drawerContentVariants = cva(
+  [
+    "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[96svh] w-full flex-col rounded-t-lg shadow-[0_0_0_1px_#E9E8E6] outline-none dark:shadow-[0_0_0_1px_#2a2a28]",
+    "transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
+    // Bleed: fills the gap revealed when the drawer is dragged past its resting position
+    "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-12 after:bg-inherit after:content-['']",
+    "data-[state=closed]:animate-drawer-slide-out-bottom data-[state=open]:animate-drawer-slide-in-bottom",
+    // Top
+    "data-[swipe-direction=up]:rounded-t-none data-[swipe-direction=up]:rounded-b-lg",
+    "data-[swipe-direction=up]:after:top-auto data-[swipe-direction=up]:after:bottom-full",
+    "data-[swipe-direction=up]:data-[state=closed]:animate-drawer-slide-out-top data-[swipe-direction=up]:data-[state=open]:animate-drawer-slide-in-top",
+    // Left
+    "data-[swipe-direction=left]:max-h-none data-[swipe-direction=left]:max-w-(--drawer-size) data-[swipe-direction=left]:rounded-none data-[swipe-direction=left]:rounded-r-lg",
+    "data-[swipe-direction=left]:after:inset-x-auto data-[swipe-direction=left]:after:inset-y-0 data-[swipe-direction=left]:after:right-full data-[swipe-direction=left]:after:h-auto data-[swipe-direction=left]:after:w-12",
+    "data-[swipe-direction=left]:data-[state=closed]:animate-drawer-slide-out-left data-[swipe-direction=left]:data-[state=open]:animate-drawer-slide-in-left",
+    // Right
+    "data-[swipe-direction=right]:max-h-none data-[swipe-direction=right]:max-w-(--drawer-size) data-[swipe-direction=right]:rounded-none data-[swipe-direction=right]:rounded-l-lg",
+    "data-[swipe-direction=right]:after:inset-x-auto data-[swipe-direction=right]:after:inset-y-0 data-[swipe-direction=right]:after:left-full data-[swipe-direction=right]:after:h-auto data-[swipe-direction=right]:after:w-12",
+    "data-[swipe-direction=right]:data-[state=closed]:animate-drawer-slide-out-right data-[swipe-direction=right]:data-[state=open]:animate-drawer-slide-in-right",
+  ],
+  {
+    variants: {
+      size: {
+        xs: "[--drawer-size:20rem]",
+        sm: "[--drawer-size:28rem]",
+        md: "[--drawer-size:32rem]",
+        lg: "[--drawer-size:42rem]",
+        xl: "[--drawer-size:56rem]",
+        full: "max-h-none rounded-none! [--drawer-size:100%] data-[swipe-direction=down]:h-dvh data-[swipe-direction=up]:h-dvh",
+      },
+    },
+    defaultVariants: {
+      size: "xs",
+    },
+  },
+);
 
-// Sizes set the panel width for start/end drawers. `full` also makes top/bottom drawers fill the viewport height.
-const DRAWER_SIZES: Record<DrawerSize, string> = {
-  xs: "[--drawer-size:20rem]",
-  sm: "[--drawer-size:28rem]",
-  md: "[--drawer-size:32rem]",
-  lg: "[--drawer-size:42rem]",
-  xl: "[--drawer-size:56rem]",
-  full: "[--drawer-size:100%] max-h-none rounded-none! data-[swipe-direction=down]:h-dvh data-[swipe-direction=up]:h-dvh",
-};
+type DrawerSize = VariantProps<typeof drawerContentVariants>["size"];
 
-const DrawerSizeContext = createContext<DrawerSize>("xs");
+const DrawerSizeContext = createContext<DrawerSize>(undefined);
 
 type DrawerPlacement = "bottom" | "top" | "start" | "end";
 
@@ -35,7 +63,7 @@ type DrawerRootProps = {
 } & Omit<ArkDrawer.RootProps, "swipeDirection">;
 
 export function DrawerRoot(props: DrawerRootProps) {
-  const { size = "xs", placement = "end", ...rest } = props;
+  const { size, placement = "end", ...rest } = props;
 
   return (
     <DrawerSizeContext.Provider value={size}>
@@ -73,27 +101,7 @@ export function DrawerContent(props: DrawerContentProps) {
       >
         <ArkDrawer.Content
           {...rest}
-          className={cn(
-            "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[96svh] w-full flex-col rounded-t-lg shadow-[0_0_0_1px_#E9E8E6] outline-none dark:shadow-[0_0_0_1px_#2a2a28]",
-            "transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
-            // Bleed: fills the gap revealed when the drawer is dragged past its resting position
-            "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-12 after:bg-inherit after:content-['']",
-            "data-[state=closed]:animate-drawer-slide-out-bottom data-[state=open]:animate-drawer-slide-in-bottom",
-            // Top
-            "data-[swipe-direction=up]:rounded-t-none data-[swipe-direction=up]:rounded-b-lg",
-            "data-[swipe-direction=up]:after:top-auto data-[swipe-direction=up]:after:bottom-full",
-            "data-[swipe-direction=up]:data-[state=closed]:animate-drawer-slide-out-top data-[swipe-direction=up]:data-[state=open]:animate-drawer-slide-in-top",
-            // Left
-            "data-[swipe-direction=left]:max-h-none data-[swipe-direction=left]:max-w-(--drawer-size) data-[swipe-direction=left]:rounded-none data-[swipe-direction=left]:rounded-r-lg",
-            "data-[swipe-direction=left]:after:inset-x-auto data-[swipe-direction=left]:after:inset-y-0 data-[swipe-direction=left]:after:right-full data-[swipe-direction=left]:after:h-auto data-[swipe-direction=left]:after:w-12",
-            "data-[swipe-direction=left]:data-[state=closed]:animate-drawer-slide-out-left data-[swipe-direction=left]:data-[state=open]:animate-drawer-slide-in-left",
-            // Right
-            "data-[swipe-direction=right]:max-h-none data-[swipe-direction=right]:max-w-(--drawer-size) data-[swipe-direction=right]:rounded-none data-[swipe-direction=right]:rounded-l-lg",
-            "data-[swipe-direction=right]:after:inset-x-auto data-[swipe-direction=right]:after:inset-y-0 data-[swipe-direction=right]:after:left-full data-[swipe-direction=right]:after:h-auto data-[swipe-direction=right]:after:w-12",
-            "data-[swipe-direction=right]:data-[state=closed]:animate-drawer-slide-out-right data-[swipe-direction=right]:data-[state=open]:animate-drawer-slide-in-right",
-            DRAWER_SIZES[size],
-            className,
-          )}
+          className={cn(drawerContentVariants({ size }), className)}
         >
           {showGrabber ? (
             <ArkDrawer.Grabber className="group flex w-full shrink-0 cursor-grab touch-none items-center justify-center py-3 select-none active:cursor-grabbing in-data-[swipe-direction=left]:hidden in-data-[swipe-direction=right]:hidden">
