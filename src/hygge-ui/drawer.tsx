@@ -47,12 +47,12 @@ export function DrawerContent(props: DrawerContentProps) {
     <Portal>
       <ArkDrawer.Backdrop
         className={cn(
-          "data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in fixed top-0 left-0 z-[calc(50+var(--layer-index))] h-dvh w-screen bg-white/80 blur-xs dark:bg-black/80",
+          "data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in fixed top-0 left-0 z-[calc(50+var(--layer-index,0))] h-dvh w-screen bg-white/80 blur-xs dark:bg-black/80",
         )}
       />
       <ArkDrawer.Positioner
         className={cn(
-          "fixed top-0 left-0 z-[calc(50+var(--layer-index))] flex h-dvh w-screen items-end justify-center",
+          "fixed top-0 left-0 z-[calc(50+var(--layer-index,0))] flex h-dvh w-screen items-end justify-center",
           "data-[swipe-direction=up]:items-start",
           "data-[swipe-direction=left]:items-stretch data-[swipe-direction=left]:justify-start",
           "data-[swipe-direction=right]:items-stretch data-[swipe-direction=right]:justify-end",
@@ -61,7 +61,7 @@ export function DrawerContent(props: DrawerContentProps) {
         <ArkDrawer.Content
           {...rest}
           className={cn(
-            "bg-bg-default relative z-[calc(50+var(--layer-index))] flex max-h-[96svh] w-full flex-col rounded-t-lg shadow-[0_0_0_1px_#E9E8E6] outline-none dark:shadow-[0_0_0_1px_#2a2a28]",
+            "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[96svh] w-full flex-col rounded-t-lg shadow-[0_0_0_1px_#E9E8E6] outline-none dark:shadow-[0_0_0_1px_#2a2a28]",
             "transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
             // Bleed: fills the gap revealed when the drawer is dragged past its resting position
             "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-12 after:bg-inherit after:content-['']",
