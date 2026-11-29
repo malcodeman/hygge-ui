@@ -20,5 +20,19 @@ export function CollapsibleTrigger(props: ArkCollapsible.TriggerProps) {
 }
 
 export function CollapsibleContent(props: ArkCollapsible.ContentProps) {
-  return <ArkCollapsible.Content {...props} />;
+  const { className, ...rest } = props;
+
+  return (
+    <ArkCollapsible.Content
+      {...rest}
+      className={cn(
+        "data-[state=closed]:animate-collapsible-collapse data-[state=open]:animate-collapsible-expand data-has-collapsed-size:data-[state=closed]:animate-collapsible-collapse-height data-has-collapsed-size:data-[state=open]:animate-collapsible-expand-height overflow-hidden",
+        className,
+      )}
+    />
+  );
+}
+
+export function CollapsibleContext(props: ArkCollapsible.ContextProps) {
+  return <ArkCollapsible.Context {...props} />;
 }
