@@ -45,12 +45,13 @@ function DrawerPage() {
         description="Used to render a content that slides in from the side of the screen."
         githubLink="https://github.com/malcodeman/hygge-ui/blob/main/src/hygge-ui/drawer.tsx"
         className="mb-2"
+        verified
       />
       <PagePreviewCodeTabs
         preview={
           <DrawerRoot>
             <DrawerTrigger asChild>
-              <Button variant="outline">Open drawer</Button>
+              <Button variant="outline">Open Drawer</Button>
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
