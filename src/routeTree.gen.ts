@@ -27,6 +27,7 @@ import { Route as DocsComponentsCollapsibleRouteImport } from './routes/docs.com
 import { Route as DocsComponentsComboboxRouteImport } from './routes/docs.components.combobox'
 import { Route as DocsComponentsDatePickerRouteImport } from './routes/docs.components.date-picker'
 import { Route as DocsComponentsDialogRouteImport } from './routes/docs.components.dialog'
+import { Route as DocsComponentsDrawerRouteImport } from './routes/docs.components.drawer'
 import { Route as DocsComponentsFieldRouteImport } from './routes/docs.components.field'
 import { Route as DocsComponentsHeadingRouteImport } from './routes/docs.components.heading'
 import { Route as DocsComponentsHighlightRouteImport } from './routes/docs.components.highlight'
@@ -150,6 +151,11 @@ const DocsComponentsDatePickerRoute =
 const DocsComponentsDialogRoute = DocsComponentsDialogRouteImport.update({
   id: '/docs/components/dialog',
   path: '/docs/components/dialog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsComponentsDrawerRoute = DocsComponentsDrawerRouteImport.update({
+  id: '/docs/components/drawer',
+  path: '/docs/components/drawer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsComponentsFieldRoute = DocsComponentsFieldRouteImport.update({
@@ -327,6 +333,7 @@ export interface FileRoutesByFullPath {
   '/docs/components/combobox': typeof DocsComponentsComboboxRoute
   '/docs/components/date-picker': typeof DocsComponentsDatePickerRoute
   '/docs/components/dialog': typeof DocsComponentsDialogRoute
+  '/docs/components/drawer': typeof DocsComponentsDrawerRoute
   '/docs/components/field': typeof DocsComponentsFieldRoute
   '/docs/components/heading': typeof DocsComponentsHeadingRoute
   '/docs/components/highlight': typeof DocsComponentsHighlightRoute
@@ -377,6 +384,7 @@ export interface FileRoutesByTo {
   '/docs/components/combobox': typeof DocsComponentsComboboxRoute
   '/docs/components/date-picker': typeof DocsComponentsDatePickerRoute
   '/docs/components/dialog': typeof DocsComponentsDialogRoute
+  '/docs/components/drawer': typeof DocsComponentsDrawerRoute
   '/docs/components/field': typeof DocsComponentsFieldRoute
   '/docs/components/heading': typeof DocsComponentsHeadingRoute
   '/docs/components/highlight': typeof DocsComponentsHighlightRoute
@@ -428,6 +436,7 @@ export interface FileRoutesById {
   '/docs/components/combobox': typeof DocsComponentsComboboxRoute
   '/docs/components/date-picker': typeof DocsComponentsDatePickerRoute
   '/docs/components/dialog': typeof DocsComponentsDialogRoute
+  '/docs/components/drawer': typeof DocsComponentsDrawerRoute
   '/docs/components/field': typeof DocsComponentsFieldRoute
   '/docs/components/heading': typeof DocsComponentsHeadingRoute
   '/docs/components/highlight': typeof DocsComponentsHighlightRoute
@@ -480,6 +489,7 @@ export interface FileRouteTypes {
     | '/docs/components/combobox'
     | '/docs/components/date-picker'
     | '/docs/components/dialog'
+    | '/docs/components/drawer'
     | '/docs/components/field'
     | '/docs/components/heading'
     | '/docs/components/highlight'
@@ -530,6 +540,7 @@ export interface FileRouteTypes {
     | '/docs/components/combobox'
     | '/docs/components/date-picker'
     | '/docs/components/dialog'
+    | '/docs/components/drawer'
     | '/docs/components/field'
     | '/docs/components/heading'
     | '/docs/components/highlight'
@@ -580,6 +591,7 @@ export interface FileRouteTypes {
     | '/docs/components/combobox'
     | '/docs/components/date-picker'
     | '/docs/components/dialog'
+    | '/docs/components/drawer'
     | '/docs/components/field'
     | '/docs/components/heading'
     | '/docs/components/highlight'
@@ -631,6 +643,7 @@ export interface RootRouteChildren {
   DocsComponentsComboboxRoute: typeof DocsComponentsComboboxRoute
   DocsComponentsDatePickerRoute: typeof DocsComponentsDatePickerRoute
   DocsComponentsDialogRoute: typeof DocsComponentsDialogRoute
+  DocsComponentsDrawerRoute: typeof DocsComponentsDrawerRoute
   DocsComponentsFieldRoute: typeof DocsComponentsFieldRoute
   DocsComponentsHeadingRoute: typeof DocsComponentsHeadingRoute
   DocsComponentsHighlightRoute: typeof DocsComponentsHighlightRoute
@@ -789,6 +802,13 @@ declare module '@tanstack/react-router' {
       path: '/docs/components/dialog'
       fullPath: '/docs/components/dialog'
       preLoaderRoute: typeof DocsComponentsDialogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/components/drawer': {
+      id: '/docs/components/drawer'
+      path: '/docs/components/drawer'
+      fullPath: '/docs/components/drawer'
+      preLoaderRoute: typeof DocsComponentsDrawerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/components/field': {
@@ -1023,6 +1043,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsComponentsComboboxRoute: DocsComponentsComboboxRoute,
   DocsComponentsDatePickerRoute: DocsComponentsDatePickerRoute,
   DocsComponentsDialogRoute: DocsComponentsDialogRoute,
+  DocsComponentsDrawerRoute: DocsComponentsDrawerRoute,
   DocsComponentsFieldRoute: DocsComponentsFieldRoute,
   DocsComponentsHeadingRoute: DocsComponentsHeadingRoute,
   DocsComponentsHighlightRoute: DocsComponentsHighlightRoute,
