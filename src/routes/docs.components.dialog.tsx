@@ -33,6 +33,7 @@ export const Route = createFileRoute("/docs/components/dialog")({
 });
 
 const SIZES = ["xs", "sm", "md", "lg", "xl", "cover", "full"] as const;
+const PLACEMENTS = ["top", "center", "bottom"] as const;
 
 function DialogPage() {
   const initialFocusRef = useRef<HTMLInputElement>(null);
@@ -164,6 +165,84 @@ function DialogPage() {
         <DialogBody>
           <Text>
             Press the <Code>esc</Code> key to close the dialog.
+          </Text>
+        </DialogBody>
+        <DialogFooter>
+          <DialogActionTrigger asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogActionTrigger>
+          <Button>Save</Button>
+        </DialogFooter>
+        <DialogCloseTrigger asChild>
+          <Button variant="ghost">
+            <LuX size={16} />
+          </Button>
+        </DialogCloseTrigger>
+      </DialogContent>
+    </DialogRoot>
+  ))}
+</div>`}
+      />
+      <Heading level={3} size="lg" className="mt-6 mb-2">
+        Placement
+      </Heading>
+      <Text className="mb-2">
+        Use the <Code>placement</Code> prop to change the placement of the
+        dialog component.
+      </Text>
+      <PagePreviewCodeTabs
+        preview={
+          <div className="flex flex-wrap gap-2">
+            {PLACEMENTS.map((placement) => (
+              <DialogRoot key={placement} placement={placement}>
+                <DialogTrigger asChild>
+                  <Button variant="outline" size="sm">
+                    Open ({placement})
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Dialog Title</DialogTitle>
+                  </DialogHeader>
+                  <DialogBody>
+                    <Text>
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                      Sed do eiusmod tempor incididunt ut labore et dolore magna
+                      aliqua.
+                    </Text>
+                  </DialogBody>
+                  <DialogFooter>
+                    <DialogActionTrigger asChild>
+                      <Button variant="outline">Cancel</Button>
+                    </DialogActionTrigger>
+                    <Button>Save</Button>
+                  </DialogFooter>
+                  <DialogCloseTrigger asChild>
+                    <Button variant="ghost">
+                      <LuX size={16} />
+                    </Button>
+                  </DialogCloseTrigger>
+                </DialogContent>
+              </DialogRoot>
+            ))}
+          </div>
+        }
+        code={`<div className="flex flex-wrap gap-2">
+  {["top", "center", "bottom"].map((placement) => (
+    <DialogRoot key={placement} placement={placement}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          Open ({placement})
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Dialog Title</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <Text>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
           </Text>
         </DialogBody>
         <DialogFooter>

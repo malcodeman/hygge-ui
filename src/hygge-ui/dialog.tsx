@@ -22,28 +22,55 @@ const dialogContentVariants = cva(
         cover: "h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)]",
         full: "h-dvh max-h-dvh rounded-none",
       },
+      placement: {
+        top: "my-16",
+        center: "",
+        bottom: "my-16",
+      },
     },
     defaultVariants: {
       size: "md",
+      placement: "center",
+    },
+  },
+);
+
+const dialogPositionerVariants = cva(
+  "fixed inset-0 z-[calc(50+var(--layer-index,0))] flex scrollbar-gutter-both justify-center overscroll-y-none",
+  {
+    variants: {
+      placement: {
+        top: "items-start",
+        center: "items-center",
+        bottom: "items-end",
+      },
+    },
+    defaultVariants: {
+      placement: "center",
     },
   },
 );
 
 type DialogSize = VariantProps<typeof dialogContentVariants>["size"];
+type DialogPlacement = VariantProps<typeof dialogContentVariants>["placement"];
 
-const DialogSizeContext = createContext<DialogSize>(undefined);
+const DialogStyleContext = createContext<{
+  size?: DialogSize;
+  placement?: DialogPlacement;
+}>({});
 
 type DialogRootProps = {
   size?: DialogSize;
+  placement?: DialogPlacement;
 } & ArkDialog.RootProps;
 
 export function DialogRoot(props: DialogRootProps) {
-  const { size, ...rest } = props;
+  const { size, placement, ...rest } = props;
 
   return (
-    <DialogSizeContext.Provider value={size}>
+    <DialogStyleContext.Provider value={{ size, placement }}>
       <ArkDialog.Root {...rest} />
-    </DialogSizeContext.Provider>
+    </DialogStyleContext.Provider>
   );
 }
 
@@ -53,7 +80,15 @@ export function DialogTrigger(props: ArkDialog.TriggerProps) {
 
 export function DialogContent(props: ArkDialog.ContentProps) {
   const { className, ...rest } = props;
-  const size = useContext(DialogSizeContext);
+  const { size, placement } = useContext(DialogStyleContext);
+
+  function getPlacement() {
+    if (size === "cover" || size === "full") {
+      return "center";
+    }
+
+    return placement;
+  }
 
   return (
     <Portal>
@@ -63,13 +98,14 @@ export function DialogContent(props: ArkDialog.ContentProps) {
         )}
       />
       <ArkDialog.Positioner
-        className={cn(
-          "fixed inset-0 z-[calc(50+var(--layer-index,0))] flex scrollbar-gutter-both items-center justify-center overscroll-y-none",
-        )}
+        className={dialogPositionerVariants({ placement: getPlacement() })}
       >
         <ArkDialog.Content
           {...rest}
-          className={cn(dialogContentVariants({ size }), className)}
+          className={cn(
+            dialogContentVariants({ size, placement: getPlacement() }),
+            className,
+          )}
         />
       </ArkDialog.Positioner>
     </Portal>
