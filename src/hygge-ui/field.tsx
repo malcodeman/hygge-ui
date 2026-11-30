@@ -63,6 +63,7 @@ export function Field(props: FieldProps) {
   return (
     <FieldRoot
       {...rest}
+      required={required}
       disabled={disabled}
       className={cn("w-full", className)}
     >
