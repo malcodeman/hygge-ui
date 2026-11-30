@@ -37,11 +37,9 @@ function DialogPage() {
       <PagePreviewCodeTabs
         preview={
           <DialogRoot>
-            <div>
-              <DialogTrigger asChild>
-                <Button variant="outline">Open dialog</Button>
-              </DialogTrigger>
-            </div>
+            <DialogTrigger asChild>
+              <Button variant="outline">Open dialog</Button>
+            </DialogTrigger>
             <DialogContent showCloseTrigger>
               <DialogHeader>
                 <DialogTitle>Dialog Title</DialogTitle>
@@ -62,11 +60,9 @@ function DialogPage() {
           </DialogRoot>
         }
         code={`<DialogRoot>
-  <div>
-    <DialogTrigger asChild>
-      <Button variant="outline">Open dialog</Button>
-    </DialogTrigger>
-  </div>
+  <DialogTrigger asChild>
+    <Button variant="outline">Open dialog</Button>
+  </DialogTrigger>
   <DialogContent showCloseTrigger>
     <DialogHeader>
       <DialogTitle>Dialog Title</DialogTitle>

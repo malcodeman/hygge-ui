@@ -40,12 +40,12 @@ export const NAVIGATION_GROUPS = [
         label: "Carousel",
       },
       {
-        href: "/docs/components/checkbox-card",
-        label: "Checkbox Card",
-      },
-      {
         href: "/docs/components/checkbox",
         label: "Checkbox",
+      },
+      {
+        href: "/docs/components/checkbox-card",
+        label: "Checkbox Card",
       },
       {
         href: "/docs/components/clipboard",
@@ -70,6 +70,10 @@ export const NAVIGATION_GROUPS = [
       {
         href: "/docs/components/dialog",
         label: "Dialog",
+      },
+      {
+        href: "/docs/components/drawer",
+        label: "Drawer",
       },
       {
         href: "/docs/components/field",
@@ -108,24 +112,24 @@ export const NAVIGATION_GROUPS = [
         label: "Popover",
       },
       {
-        href: "/docs/components/progress-circle",
-        label: "Progress Circle",
-      },
-      {
         href: "/docs/components/progress",
         label: "Progress",
+      },
+      {
+        href: "/docs/components/progress-circle",
+        label: "Progress Circle",
       },
       {
         href: "/docs/components/qr-code",
         label: "QR Code",
       },
       {
-        href: "/docs/components/radio-card",
-        label: "Radio Card",
-      },
-      {
         href: "/docs/components/radio",
         label: "Radio",
+      },
+      {
+        href: "/docs/components/radio-card",
+        label: "Radio Card",
       },
       {
         href: "/docs/components/rating",
@@ -176,12 +180,12 @@ export const NAVIGATION_GROUPS = [
         label: "Toast",
       },
       {
-        href: "/docs/components/toggle-group",
-        label: "Toggle Group",
-      },
-      {
         href: "/docs/components/toggle",
         label: "Toggle",
+      },
+      {
+        href: "/docs/components/toggle-group",
+        label: "Toggle Group",
       },
       {
         href: "/docs/components/tooltip",
