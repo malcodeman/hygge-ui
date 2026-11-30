@@ -29,7 +29,7 @@ const drawerContentVariants = cva(
         md: "max-w-lg",
         lg: "max-w-2xl",
         xl: "max-w-4xl",
-        full: "data-[swipe-direction=down]:rounded-none data-[swipe-direction=up]:rounded-none",
+        full: "h-dvh max-h-dvh data-[swipe-direction=down]:rounded-none data-[swipe-direction=up]:rounded-none",
       },
     },
     defaultVariants: {
