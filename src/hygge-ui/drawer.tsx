@@ -6,21 +6,22 @@ import { cn } from "./cn";
 
 const drawerContentVariants = cva(
   [
-    "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[96svh] w-full flex-col rounded-t-lg shadow-[0_0_0_1px_#E9E8E6] outline-none dark:shadow-[0_0_0_1px_#2a2a28]",
+    "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[96svh] w-full flex-col shadow-[0_0_0_1px_#E9E8E6] outline-none dark:shadow-[0_0_0_1px_#2a2a28]",
     "transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
     // Bleed: fills the gap revealed when the drawer is dragged past its resting position
     "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-12 after:bg-inherit after:content-['']",
     "data-[state=closed]:animate-drawer-slide-out-bottom data-[state=open]:animate-drawer-slide-in-bottom",
+    "data-[swipe-direction=down]:rounded-t-lg",
     // Top
-    "data-[swipe-direction=up]:rounded-t-none data-[swipe-direction=up]:rounded-b-lg",
+    "data-[swipe-direction=up]:rounded-b-lg",
     "data-[swipe-direction=up]:after:top-auto data-[swipe-direction=up]:after:bottom-full",
     "data-[swipe-direction=up]:data-[state=closed]:animate-drawer-slide-out-top data-[swipe-direction=up]:data-[state=open]:animate-drawer-slide-in-top",
     // Left
-    "data-[swipe-direction=left]:max-h-none data-[swipe-direction=left]:max-w-(--drawer-size) data-[swipe-direction=left]:rounded-none data-[swipe-direction=left]:rounded-r-lg",
+    "data-[swipe-direction=left]:max-h-none data-[swipe-direction=left]:max-w-(--drawer-size)",
     "data-[swipe-direction=left]:after:inset-x-auto data-[swipe-direction=left]:after:inset-y-0 data-[swipe-direction=left]:after:right-full data-[swipe-direction=left]:after:h-auto data-[swipe-direction=left]:after:w-12",
     "data-[swipe-direction=left]:data-[state=closed]:animate-drawer-slide-out-left data-[swipe-direction=left]:data-[state=open]:animate-drawer-slide-in-left",
     // Right
-    "data-[swipe-direction=right]:max-h-none data-[swipe-direction=right]:max-w-(--drawer-size) data-[swipe-direction=right]:rounded-none data-[swipe-direction=right]:rounded-l-lg",
+    "data-[swipe-direction=right]:max-h-none data-[swipe-direction=right]:max-w-(--drawer-size)",
     "data-[swipe-direction=right]:after:inset-x-auto data-[swipe-direction=right]:after:inset-y-0 data-[swipe-direction=right]:after:left-full data-[swipe-direction=right]:after:h-auto data-[swipe-direction=right]:after:w-12",
     "data-[swipe-direction=right]:data-[state=closed]:animate-drawer-slide-out-right data-[swipe-direction=right]:data-[state=open]:animate-drawer-slide-in-right",
   ],
@@ -32,7 +33,7 @@ const drawerContentVariants = cva(
         md: "[--drawer-size:32rem]",
         lg: "[--drawer-size:42rem]",
         xl: "[--drawer-size:56rem]",
-        full: "max-h-none rounded-none! [--drawer-size:100%] data-[swipe-direction=down]:h-dvh data-[swipe-direction=up]:h-dvh",
+        full: "max-h-none [--drawer-size:100%] data-[swipe-direction=down]:h-dvh data-[swipe-direction=down]:rounded-none data-[swipe-direction=up]:h-dvh data-[swipe-direction=up]:rounded-none",
       },
     },
     defaultVariants: {
@@ -150,7 +151,7 @@ export function DrawerBody(props: React.ComponentPropsWithoutRef<"div">) {
   return (
     <div
       {...rest}
-      className={cn("min-h-0 flex-1 gap-2 overflow-auto px-4 py-2", className)}
+      className={cn("min-h-0 flex-1 overflow-auto px-4 py-2", className)}
     />
   );
 }
