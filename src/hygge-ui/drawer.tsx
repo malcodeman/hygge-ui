@@ -86,12 +86,12 @@ export function DrawerContent(props: DrawerContentProps) {
     <Portal>
       <ArkDrawer.Backdrop
         className={cn(
-          "data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in fixed inset-s-0 top-0 z-[calc(50+var(--layer-index,0))] h-dvh w-screen bg-white/80 blur-xs dark:bg-black/80",
+          "data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in fixed inset-0 z-[calc(50+var(--layer-index,0))] bg-white/80 blur-xs dark:bg-black/80",
         )}
       />
       <ArkDrawer.Positioner
         className={cn(
-          "fixed inset-s-0 top-0 z-[calc(50+var(--layer-index,0))] flex h-dvh w-screen items-end justify-center",
+          "fixed inset-0 z-[calc(50+var(--layer-index,0))] flex items-end justify-center",
           "data-[swipe-direction=up]:items-start",
           "data-[swipe-direction=left]:items-stretch data-[swipe-direction=left]:justify-start",
           "data-[swipe-direction=right]:items-stretch data-[swipe-direction=right]:justify-end",

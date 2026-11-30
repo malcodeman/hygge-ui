@@ -59,12 +59,12 @@ export function DialogContent(props: ArkDialog.ContentProps) {
     <Portal>
       <ArkDialog.Backdrop
         className={cn(
-          "data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in fixed inset-s-0 top-0 z-[calc(50+var(--layer-index,0))] h-dvh w-screen bg-white/80 blur-xs dark:bg-black/80",
+          "data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in fixed inset-0 z-[calc(50+var(--layer-index,0))] bg-white/80 blur-xs dark:bg-black/80",
         )}
       />
       <ArkDialog.Positioner
         className={cn(
-          "fixed inset-s-0 top-0 z-[calc(50+var(--layer-index,0))] flex h-dvh w-screen scrollbar-gutter-both items-center justify-center overscroll-y-none",
+          "fixed inset-0 z-[calc(50+var(--layer-index,0))] flex scrollbar-gutter-both items-center justify-center overscroll-y-none",
         )}
       >
         <ArkDialog.Content
@@ -107,12 +107,7 @@ export function DialogHeader(props: React.ComponentPropsWithoutRef<"header">) {
 export function DialogBody(props: React.ComponentPropsWithoutRef<"div">) {
   const { className, ...rest } = props;
 
-  return (
-    <div
-      {...rest}
-      className={cn("min-h-0 flex-1 overflow-auto px-4 py-2", className)}
-    />
-  );
+  return <div {...rest} className={cn("flex-1 px-4 py-2", className)} />;
 }
 
 export function DialogFooter(props: React.ComponentPropsWithoutRef<"footer">) {
