@@ -61,7 +61,7 @@ export function DialogTitle(props: ArkDialog.TitleProps) {
   return (
     <ArkDialog.Title
       {...rest}
-      className={cn("text-fg-default text-2xl font-semibold", className)}
+      className={cn("text-fg-default text-lg font-semibold", className)}
     />
   );
 }

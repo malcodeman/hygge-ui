@@ -94,7 +94,7 @@ export function DrawerContent(props: DrawerContentProps) {
       />
       <ArkDrawer.Positioner
         className={cn(
-          "fixed top-0 left-0 z-[calc(50+var(--layer-index,0))] flex h-dvh w-screen items-end justify-center",
+          "fixed inset-s-0 top-0 z-[calc(50+var(--layer-index,0))] flex h-dvh w-screen items-end justify-center",
           "data-[swipe-direction=up]:items-start",
           "data-[swipe-direction=left]:items-stretch data-[swipe-direction=left]:justify-start",
           "data-[swipe-direction=right]:items-stretch data-[swipe-direction=right]:justify-end",
@@ -105,7 +105,7 @@ export function DrawerContent(props: DrawerContentProps) {
           className={cn(drawerContentVariants({ size }), className)}
         >
           {showGrabber ? (
-            <ArkDrawer.Grabber className="group flex cursor-grab touch-none items-center justify-center py-4 select-none active:cursor-grabbing in-data-[swipe-direction=left]:hidden in-data-[swipe-direction=right]:hidden in-data-[swipe-direction=up]:order-last">
+            <ArkDrawer.Grabber className="group flex w-full shrink-0 cursor-grab touch-none items-center justify-center py-4 select-none active:cursor-grabbing in-data-[swipe-direction=left]:hidden in-data-[swipe-direction=right]:hidden in-data-[swipe-direction=up]:order-last">
               <ArkDrawer.GrabberIndicator className="bg-border-default group-hover:bg-fg-muted h-1 w-10 rounded-full transition-colors" />
             </ArkDrawer.Grabber>
           ) : null}
@@ -122,7 +122,7 @@ export function DrawerTitle(props: ArkDrawer.TitleProps) {
   return (
     <ArkDrawer.Title
       {...rest}
-      className={cn("text-fg-default text-2xl font-semibold", className)}
+      className={cn("text-fg-default text-lg font-semibold", className)}
     />
   );
 }
@@ -150,7 +150,7 @@ export function DrawerBody(props: React.ComponentPropsWithoutRef<"div">) {
   return (
     <div
       {...rest}
-      className={cn("min-h-0 flex-1 overflow-y-auto p-4 pt-2", className)}
+      className={cn("min-h-0 flex-1 gap-2 overflow-auto px-4 py-2", className)}
     />
   );
 }
@@ -159,7 +159,10 @@ export function DrawerFooter(props: React.ComponentPropsWithoutRef<"footer">) {
   const { className, ...rest } = props;
 
   return (
-    <footer {...rest} className={cn("flex justify-end gap-2 p-4", className)} />
+    <footer
+      {...rest}
+      className={cn("flex justify-end gap-2 p-4 pt-2", className)}
+    />
   );
 }
 
