@@ -6,8 +6,10 @@ import { cn } from "./cn";
 
 const dialogContentVariants = cva(
   [
-    "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[calc(100dvh-2rem)] w-full flex-col rounded-lg shadow-[0_0_0_1px_#E9E8E6] outline-none dark:shadow-[0_0_0_1px_#2a2a28]",
+    "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col rounded-lg shadow-[0_0_0_1px_#E9E8E6] outline-none dark:shadow-[0_0_0_1px_#2a2a28]",
     "data-[state=closed]:animate-scale-fade-out data-[state=open]:animate-scale-fade-in",
+    "translate-x-[calc(-1*var(--scrollbar-width,0)/2)]",
+    "transition-[transform,scale] duration-100 ease-in-out data-has-nested:scale-[calc(1-var(--nested-layer-count)*0.05)]",
   ],
   {
     variants: {
@@ -17,8 +19,8 @@ const dialogContentVariants = cva(
         md: "max-w-lg",
         lg: "max-w-2xl",
         xl: "max-w-4xl",
-        cover: "h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)]",
-        full: "h-dvh max-h-dvh max-w-none rounded-none",
+        cover: "h-[calc(100dvh-2rem)]",
+        full: "h-dvh max-h-dvh w-screen rounded-none",
       },
     },
     defaultVariants: {
@@ -62,7 +64,7 @@ export function DialogContent(props: ArkDialog.ContentProps) {
       />
       <ArkDialog.Positioner
         className={cn(
-          "fixed inset-s-0 top-0 z-[calc(50+var(--layer-index,0))] flex h-dvh w-screen items-center justify-center",
+          "fixed inset-s-0 top-0 z-[calc(50+var(--layer-index,0))] flex h-dvh w-screen scrollbar-gutter-both items-center justify-center overscroll-y-none",
         )}
       >
         <ArkDialog.Content
