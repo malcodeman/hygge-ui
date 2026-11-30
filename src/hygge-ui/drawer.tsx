@@ -105,7 +105,7 @@ export function DrawerContent(props: DrawerContentProps) {
           className={cn(drawerContentVariants({ size }), className)}
         >
           {showGrabber ? (
-            <ArkDrawer.Grabber className="group flex w-full shrink-0 cursor-grab touch-none items-center justify-center py-3 select-none active:cursor-grabbing in-data-[swipe-direction=left]:hidden in-data-[swipe-direction=right]:hidden">
+            <ArkDrawer.Grabber className="group flex cursor-grab touch-none items-center justify-center py-4 select-none active:cursor-grabbing in-data-[swipe-direction=left]:hidden in-data-[swipe-direction=right]:hidden in-data-[swipe-direction=up]:order-last">
               <ArkDrawer.GrabberIndicator className="bg-border-default group-hover:bg-fg-muted h-1 w-10 rounded-full transition-colors" />
             </ArkDrawer.Grabber>
           ) : null}
