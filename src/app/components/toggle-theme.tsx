@@ -4,16 +4,16 @@ import { useTheme } from "next-themes";
 import { LuMoon, LuSun } from "react-icons/lu";
 
 export function ToggleTheme() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const isMounted = useIsMounted();
 
   if (isMounted) {
     return (
       <Button
         variant="ghost"
-        onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+        onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
       >
-        {theme === "light" ? <LuSun size={16} /> : <LuMoon size={16} />}
+        {resolvedTheme === "light" ? <LuSun size={16} /> : <LuMoon size={16} />}
       </Button>
     );
   }
