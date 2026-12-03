@@ -54,7 +54,7 @@ export function PopoverContent(props: PopoverContentProps) {
           {showCloseTrigger ? (
             <ArkPopover.CloseTrigger
               asChild
-              className={cn("absolute top-1 right-1 cursor-pointer", className)}
+              className="absolute top-1 right-1 cursor-pointer"
             >
               <Button variant="ghost" size="xs">
                 <LuX size={16} />
