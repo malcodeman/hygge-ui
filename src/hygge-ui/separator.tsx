@@ -57,14 +57,14 @@ export function Separator(props: Props) {
     variant,
     orientation,
     label,
-    labelPlacement,
+    labelPlacement = "center",
     className,
     ...rest
   } = props;
 
   if (label) {
     return (
-      <div {...rest} className={cn(`flex items-center gap-2 ${className}`)}>
+      <div {...rest} className={cn("flex items-center gap-2", className)}>
         {labelPlacement === "start" && (
           <>
             <Text className="shrink-0">{label}</Text>
