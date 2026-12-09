@@ -15,9 +15,6 @@
     "jsx": "preserve",
     "incremental": true,
     "baseUrl": "./src",
-    "paths": {
-      "@/components/*": ["components/*"]
-    },
     "verbatimModuleSyntax": true
   },
   "include": ["**/*.ts", "**/*.tsx"],
