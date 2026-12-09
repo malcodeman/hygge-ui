@@ -13,7 +13,7 @@ A copy-paste React component library built on [Ark UI](https://ark-ui.com) and T
 
 ## Imports
 
-`tsconfig.json` sets `baseUrl: ./src`, so:
+`tsconfig.json` maps `app/*`, `examples/*` and `hygge-ui/*` to `src/` through `paths`, so:
 
 - `hygge-ui/button` means `src/hygge-ui/button.tsx`, **not** an npm package.
 - `app/components/page-header` means `src/app/components/page-header.tsx`.

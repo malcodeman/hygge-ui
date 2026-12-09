@@ -14,7 +14,11 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-    "baseUrl": "./src",
+    "paths": {
+      "app/*": ["./src/app/*"],
+      "examples/*": ["./src/examples/*"],
+      "hygge-ui/*": ["./src/hygge-ui/*"]
+    },
     "verbatimModuleSyntax": true
   },
   "include": ["**/*.ts", "**/*.tsx"],
