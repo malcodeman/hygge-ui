@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />;
 import { ThemeProvider } from "next-themes";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Toaster } from "hygge-ui/toast";
 import { NavLink } from "hygge-ui/nav-link";
 import { Heading } from "hygge-ui/heading";
@@ -74,6 +76,8 @@ function RootLayout() {
             </main>
           </div>
           <Toaster />
+          <Analytics />
+          <SpeedInsights />
           <Scripts />
         </ThemeProvider>
       </body>
