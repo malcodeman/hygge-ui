@@ -1,0 +1,36 @@
+import {
+  CarouselControl,
+  CarouselIndicators,
+  CarouselItem,
+  CarouselItemGroup,
+  CarouselRoot,
+} from "hygge-ui/carousel";
+
+export function CarouselIndicatorsExample() {
+  const images = [
+    { src: "https://picsum.photos/seed/1/500/300", alt: "Nature landscape" },
+    { src: "https://picsum.photos/seed/2/500/300", alt: "City skyline" },
+    { src: "https://picsum.photos/seed/3/500/300", alt: "Mountain view" },
+    { src: "https://picsum.photos/seed/4/500/300", alt: "Ocean sunset" },
+    { src: "https://picsum.photos/seed/5/500/300", alt: "Forest path" },
+  ];
+
+  return (
+    <CarouselRoot slideCount={images.length}>
+      <CarouselItemGroup>
+        {images.map((image, index) => (
+          <CarouselItem key={index} index={index}>
+            <img
+              src={image.src}
+              alt={image.alt}
+              className="h-full w-full object-cover"
+            />
+          </CarouselItem>
+        ))}
+      </CarouselItemGroup>
+      <CarouselControl>
+        <CarouselIndicators />
+      </CarouselControl>
+    </CarouselRoot>
+  );
+}

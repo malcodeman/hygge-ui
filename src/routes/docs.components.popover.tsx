@@ -1,19 +1,24 @@
-import { Button } from "hygge-ui/button";
-import { Field } from "hygge-ui/field";
 import { Heading } from "hygge-ui/heading";
-import { Input } from "hygge-ui/input";
-import {
-  PopoverContent,
-  PopoverDescription,
-  PopoverRoot,
-  PopoverTitle,
-  PopoverTrigger,
-} from "hygge-ui/popover";
 import { Code, Text } from "hygge-ui/text";
-import { Textarea } from "hygge-ui/textarea";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { PopoverBasicExample } from "examples/popover/basic";
+import popoverBasicCode from "examples/popover/basic?raw";
+import { PopoverArrowExample } from "examples/popover/arrow";
+import popoverArrowCode from "examples/popover/arrow?raw";
+import { PopoverLazyMountExample } from "examples/popover/lazy-mount";
+import popoverLazyMountCode from "examples/popover/lazy-mount?raw";
+import { PopoverPlacementExample } from "examples/popover/placement";
+import popoverPlacementCode from "examples/popover/placement?raw";
+import { PopoverOffsetExample } from "examples/popover/offset";
+import popoverOffsetCode from "examples/popover/offset?raw";
+import { PopoverSameWidthExample } from "examples/popover/same-width";
+import popoverSameWidthCode from "examples/popover/same-width?raw";
+import { PopoverNestedPopoverExample } from "examples/popover/nested-popover";
+import popoverNestedPopoverCode from "examples/popover/nested-popover?raw";
+import { PopoverFormExample } from "examples/popover/form";
+import popoverFormCode from "examples/popover/form?raw";
 
 export const Route = createFileRoute("/docs/components/popover")({
   component: PopoverPage,
@@ -37,38 +42,8 @@ function PopoverPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <PopoverRoot>
-            <PopoverTrigger asChild>
-              <Button variant="outline" size="sm">
-                Click me
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent>
-              <PopoverTitle>Naruto Form</PopoverTitle>
-              <PopoverDescription className="my-4">
-                Naruto is a Japanese manga series written and illustrated by
-                Masashi Kishimoto.
-              </PopoverDescription>
-              <Input placeholder="Your fav. character" size="sm" />
-            </PopoverContent>
-          </PopoverRoot>
-        }
-        code={`<PopoverRoot>
-  <PopoverTrigger asChild>
-    <Button variant="outline" size="sm">
-      Click me
-    </Button>
-  </PopoverTrigger>
-  <PopoverContent>
-    <PopoverTitle>Naruto Form</PopoverTitle>
-    <PopoverDescription className="my-4">
-      Naruto is a Japanese manga series written and illustrated by
-      Masashi Kishimoto.
-    </PopoverDescription>
-    <Input placeholder="Your fav. character" size="sm" />
-  </PopoverContent>
-</PopoverRoot>`}
+        preview={<PopoverBasicExample />}
+        code={popoverBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -80,36 +55,8 @@ function PopoverPage() {
         Use the <Code>showArrow</Code> prop to show an arrow on the popover.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <PopoverRoot showArrow>
-            <PopoverTrigger asChild>
-              <Button variant="outline" size="sm">
-                Click me
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent>
-              <PopoverTitle>Naruto Form</PopoverTitle>
-              <PopoverDescription>
-                Naruto is a Japanese manga series written and illustrated by
-                Masashi Kishimoto.
-              </PopoverDescription>
-            </PopoverContent>
-          </PopoverRoot>
-        }
-        code={`<PopoverRoot showArrow>
-  <PopoverTrigger asChild>
-    <Button variant="outline" size="sm">
-      Click me
-    </Button>
-  </PopoverTrigger>
-  <PopoverContent>
-    <PopoverTitle>Naruto Form</PopoverTitle>
-    <PopoverDescription>
-      Naruto is a Japanese manga series written and illustrated by
-      Masashi Kishimoto.
-    </PopoverDescription>
-  </PopoverContent>
-</PopoverRoot>`}
+        preview={<PopoverArrowExample />}
+        code={popoverArrowCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Lazy Mount
@@ -119,36 +66,8 @@ function PopoverPage() {
         to defer the mounting of the popover content until it's opened.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <PopoverRoot lazyMount unmountOnExit>
-            <PopoverTrigger asChild>
-              <Button variant="outline" size="sm">
-                Click me
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent>
-              <PopoverTitle>Naruto Form</PopoverTitle>
-              <PopoverDescription>
-                Naruto is a Japanese manga series written and illustrated by
-                Masashi Kishimoto.
-              </PopoverDescription>
-            </PopoverContent>
-          </PopoverRoot>
-        }
-        code={`<PopoverRoot lazyMount unmountOnExit>
-  <PopoverTrigger asChild>
-    <Button variant="outline" size="sm">
-      Click me
-    </Button>
-  </PopoverTrigger>
-  <PopoverContent>
-    <PopoverTitle>Naruto Form</PopoverTitle>
-    <PopoverDescription>
-      Naruto is a Japanese manga series written and illustrated by
-      Masashi Kishimoto.
-    </PopoverDescription>
-  </PopoverContent>
-</PopoverRoot>`}
+        preview={<PopoverLazyMountExample />}
+        code={popoverLazyMountCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Placement
@@ -158,24 +77,8 @@ function PopoverPage() {
         underlying floating-ui positioning logic.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <PopoverRoot positioning={{ placement: "bottom-end" }}>
-            <PopoverTrigger asChild>
-              <Button variant="outline" size="sm">
-                Click me
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent>Some content</PopoverContent>
-          </PopoverRoot>
-        }
-        code={`<PopoverRoot positioning={{ placement: "bottom-end" }}>
-  <PopoverTrigger asChild>
-    <Button variant="outline" size="sm">
-      Click me
-    </Button>
-  </PopoverTrigger>
-  <PopoverContent>Some content</PopoverContent>
-</PopoverRoot>`}
+        preview={<PopoverPlacementExample />}
+        code={popoverPlacementCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Offset
@@ -185,28 +88,8 @@ function PopoverPage() {
         floating-ui positioning logic.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <PopoverRoot positioning={{ offset: { crossAxis: 0, mainAxis: 0 } }}>
-            <PopoverTrigger asChild>
-              <Button variant="outline" size="sm">
-                Click me
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent>
-              This popover has a custom offset from its trigger
-            </PopoverContent>
-          </PopoverRoot>
-        }
-        code={`<PopoverRoot positioning={{ offset: { crossAxis: 0, mainAxis: 0 } }}>
-  <PopoverTrigger asChild>
-    <Button variant="outline" size="sm">
-      Click me
-    </Button>
-  </PopoverTrigger>
-  <PopoverContent>
-    This popover has a custom offset from its trigger
-  </PopoverContent>
-</PopoverRoot>`}
+        preview={<PopoverOffsetExample />}
+        code={popoverOffsetCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Same Width
@@ -216,28 +99,8 @@ function PopoverPage() {
         content the same width as the trigger.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <PopoverRoot positioning={{ sameWidth: true }}>
-            <PopoverTrigger asChild>
-              <Button variant="outline" size="sm" className="min-w-xs">
-                Click me
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent>
-              This popover has a custom offset from its trigger
-            </PopoverContent>
-          </PopoverRoot>
-        }
-        code={`<PopoverRoot positioning={{ sameWidth: true }}>
-  <PopoverTrigger asChild>
-    <Button variant="outline" size="sm" className="min-w-xs">
-      Click me
-    </Button>
-  </PopoverTrigger>
-  <PopoverContent>
-    This popover has a custom offset from its trigger
-  </PopoverContent>
-</PopoverRoot>`}
+        preview={<PopoverSameWidthExample />}
+        code={popoverSameWidthCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Nested Popover
@@ -247,50 +110,8 @@ function PopoverPage() {
         popover, avoid portalling them to the document's body.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <PopoverRoot>
-            <PopoverTrigger asChild>
-              <Button variant="outline" size="sm">
-                Click me
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent>
-              <Text className="mb-4">
-                Naruto is a Japanese manga series written and illustrated by
-                Masashi Kishimoto.
-              </Text>
-              <PopoverRoot>
-                <PopoverTrigger asChild>
-                  <Button variant="outline" size="xs">
-                    Open Nested Popover
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent>Some nested popover content</PopoverContent>
-              </PopoverRoot>
-            </PopoverContent>
-          </PopoverRoot>
-        }
-        code={`<PopoverRoot>
-  <PopoverTrigger asChild>
-    <Button variant="outline" size="sm">
-      Click me
-    </Button>
-  </PopoverTrigger>
-  <PopoverContent>
-    <Text className="mb-4">
-      Naruto is a Japanese manga series written and illustrated by
-      Masashi Kishimoto.
-    </Text>
-    <PopoverRoot>
-      <PopoverTrigger asChild>
-        <Button variant="outline" size="xs">
-          Open Nested Popover
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent>Some nested popover content</PopoverContent>
-    </PopoverRoot>
-  </PopoverContent>
-</PopoverRoot>`}
+        preview={<PopoverNestedPopoverExample />}
+        code={popoverNestedPopoverCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Form
@@ -299,48 +120,8 @@ function PopoverPage() {
         Here&apos;s an example of a popover with a form inside.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <PopoverRoot>
-            <PopoverTrigger asChild>
-              <Button variant="outline" size="sm">
-                Click me
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent>
-              <div className="flex flex-col gap-4">
-                <Field label="Width">
-                  <Input placeholder="40px" />
-                </Field>
-                <Field label="Height">
-                  <Input placeholder="32px" />
-                </Field>
-                <Field label="Comments">
-                  <Textarea placeholder="Start typing..." />
-                </Field>
-              </div>
-            </PopoverContent>
-          </PopoverRoot>
-        }
-        code={`<PopoverRoot>
-  <PopoverTrigger asChild>
-    <Button variant="outline" size="sm">
-      Click me
-    </Button>
-  </PopoverTrigger>
-  <PopoverContent>
-    <div className="flex flex-col gap-4">
-      <Field label="Width">
-        <Input placeholder="40px" />
-      </Field>
-      <Field label="Height">
-        <Input placeholder="32px" />
-      </Field>
-      <Field label="Comments">
-        <Textarea placeholder="Start typing..." />
-      </Field>
-    </div>
-  </PopoverContent>
-</PopoverRoot>`}
+        preview={<PopoverFormExample />}
+        code={popoverFormCode}
       />
     </>
   );

@@ -1,22 +1,30 @@
-import {
-  SelectContent,
-  SelectItem,
-  SelectItemGroup,
-  SelectItemGroupLabel,
-  SelectItemText,
-  SelectLabel,
-  SelectRoot,
-  SelectTrigger,
-  SelectValueText,
-} from "hygge-ui/select";
-import { createListCollection, useSelectContext } from "@ark-ui/react/select";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
-import { Field } from "hygge-ui/field";
-import { Avatar } from "hygge-ui/avatar";
+import { SelectBasicExample } from "examples/select/basic";
+import selectBasicCode from "examples/select/basic?raw";
+import { SelectVariantsExample } from "examples/select/variants";
+import selectVariantsCode from "examples/select/variants?raw";
+import { SelectSizeExample } from "examples/select/size";
+import selectSizeCode from "examples/select/size?raw";
+import { SelectOptionGroupExample } from "examples/select/option-group";
+import selectOptionGroupCode from "examples/select/option-group?raw";
+import { SelectDisabledExample } from "examples/select/disabled";
+import selectDisabledCode from "examples/select/disabled?raw";
+import { SelectInvalidExample } from "examples/select/invalid";
+import selectInvalidCode from "examples/select/invalid?raw";
+import { SelectMultipleExample } from "examples/select/multiple";
+import selectMultipleCode from "examples/select/multiple?raw";
+import { SelectPositioningExample } from "examples/select/positioning";
+import selectPositioningCode from "examples/select/positioning?raw";
+import { SelectCleanTriggerExample } from "examples/select/clean-trigger";
+import selectCleanTriggerCode from "examples/select/clean-trigger?raw";
+import { SelectItemDescriptionExample } from "examples/select/item-description";
+import selectItemDescriptionCode from "examples/select/item-description?raw";
+import { SelectAvatarSelectExample } from "examples/select/avatar-select";
+import selectAvatarSelectCode from "examples/select/avatar-select?raw";
 
 export const Route = createFileRoute("/docs/components/select")({
   component: SelectPage,
@@ -29,82 +37,7 @@ export const Route = createFileRoute("/docs/components/select")({
   }),
 });
 
-function SelectValueMembers() {
-  const select = useSelectContext();
-  const items = select.selectedItems as Array<{
-    name: string;
-    avatar: string;
-  }>;
-  const { name, avatar } = items[0];
-
-  return (
-    <SelectValueText placeholder="Select member">
-      <div className="flex items-center gap-1">
-        <Avatar src={avatar} alt={name} size="2xs" square />
-        {name}
-      </div>
-    </SelectValueText>
-  );
-}
-
 function SelectPage() {
-  const frameworks = createListCollection({
-    items: [
-      { label: "React.js", value: "react" },
-      { label: "Vue.js", value: "vue" },
-      { label: "Angular", value: "angular" },
-      { label: "Svelte", value: "svelte" },
-    ],
-  });
-  const plans = createListCollection({
-    items: [
-      {
-        label: "Basic Plan",
-        value: "basic",
-        description: "$9/month - Perfect for small projects",
-      },
-      {
-        label: "Pro Plan",
-        value: "pro",
-        description: "$29/month - Advanced features",
-      },
-      {
-        label: "Business Plan",
-        value: "business",
-        description: "$99/month - Enterprise-grade solutions",
-      },
-      {
-        label: "Enterprise Plan",
-        value: "enterprise",
-        description: "Custom pricing - Tailored solutions",
-      },
-    ],
-  });
-  const members = createListCollection({
-    items: [
-      {
-        name: "Jessica Jones",
-        id: "jessica_jones",
-        avatar:
-          "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100",
-      },
-      {
-        name: "Kenneth Johnson",
-        id: "kenneth_johnson",
-        avatar:
-          "https://images.unsplash.com/photo-1523477800337-966dbabe060b?w=100",
-      },
-      {
-        name: "Kate Wilson",
-        id: "kate_wilson",
-        avatar:
-          "https://images.unsplash.com/photo-1609712409631-dbbb050746d1?w=100",
-      },
-    ],
-    itemToString: (item) => item.name,
-    itemToValue: (item) => item.id,
-  });
-
   return (
     <>
       <PageHeader
@@ -115,34 +48,8 @@ function SelectPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <SelectRoot collection={frameworks} className="max-w-xs">
-            <SelectLabel>Select framework</SelectLabel>
-            <SelectTrigger>
-              <SelectValueText placeholder="Select framework" />
-            </SelectTrigger>
-            <SelectContent>
-              {frameworks.items.map((item) => (
-                <SelectItem key={item.value} item={item.value}>
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </SelectRoot>
-        }
-        code={`<SelectRoot collection={frameworks} className="max-w-xs">
-  <SelectLabel>Select framework</SelectLabel>
-  <SelectTrigger>
-    <SelectValueText placeholder="Select framework" />
-  </SelectTrigger>
-  <SelectContent>
-    {frameworks.items.map((item) => (
-      <SelectItem key={item.value} item={item.value}>
-        {item.label}
-      </SelectItem>
-    ))}
-  </SelectContent>
-</SelectRoot>`}
+        preview={<SelectBasicExample />}
+        code={selectBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -155,64 +62,8 @@ function SelectPage() {
         component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex max-w-xs flex-col gap-2">
-            <SelectRoot collection={frameworks} variant="subtle">
-              <SelectLabel>Select framework - subtle</SelectLabel>
-              <SelectTrigger>
-                <SelectValueText placeholder="Select framework" />
-              </SelectTrigger>
-              <SelectContent>
-                {frameworks.items.map((item) => (
-                  <SelectItem key={item.value} item={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </SelectRoot>
-            <SelectRoot collection={frameworks} variant="outline">
-              <SelectLabel>Select framework - outline</SelectLabel>
-              <SelectTrigger>
-                <SelectValueText placeholder="Select framework" />
-              </SelectTrigger>
-              <SelectContent>
-                {frameworks.items.map((item) => (
-                  <SelectItem key={item.value} item={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </SelectRoot>
-          </div>
-        }
-        code={`<div className="flex max-w-xs flex-col gap-2">
-  <SelectRoot collection={frameworks} variant="subtle">
-    <SelectLabel>Select framework - subtle</SelectLabel>
-    <SelectTrigger>
-      <SelectValueText placeholder="Select framework" />
-    </SelectTrigger>
-    <SelectContent>
-      {frameworks.items.map((item) => (
-        <SelectItem key={item.value} item={item.value}>
-          {item.label}
-        </SelectItem>
-      ))}
-    </SelectContent>
-  </SelectRoot>
-  <SelectRoot collection={frameworks} variant="outline">
-    <SelectLabel>Select framework - outline</SelectLabel>
-    <SelectTrigger>
-      <SelectValueText placeholder="Select framework" />
-    </SelectTrigger>
-    <SelectContent>
-      {frameworks.items.map((item) => (
-        <SelectItem key={item.value} item={item.value}>
-          {item.label}
-        </SelectItem>
-      ))}
-    </SelectContent>
-  </SelectRoot>
-</div>`}
+        preview={<SelectVariantsExample />}
+        code={selectVariantsCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Size
@@ -222,142 +73,8 @@ function SelectPage() {
         component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex max-w-xs flex-col gap-2">
-            <SelectRoot collection={frameworks} size="xs">
-              <SelectLabel>size - xs</SelectLabel>
-              <SelectTrigger>
-                <SelectValueText placeholder="Select framework" />
-              </SelectTrigger>
-              <SelectContent>
-                {frameworks.items.map((item) => (
-                  <SelectItem key={item.value} item={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </SelectRoot>
-            <SelectRoot collection={frameworks} size="sm">
-              <SelectLabel>size - sm</SelectLabel>
-              <SelectTrigger>
-                <SelectValueText placeholder="Select framework" />
-              </SelectTrigger>
-              <SelectContent>
-                {frameworks.items.map((item) => (
-                  <SelectItem key={item.value} item={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </SelectRoot>
-            <SelectRoot collection={frameworks} size="md">
-              <SelectLabel>size - md</SelectLabel>
-              <SelectTrigger>
-                <SelectValueText placeholder="Select framework" />
-              </SelectTrigger>
-              <SelectContent>
-                {frameworks.items.map((item) => (
-                  <SelectItem key={item.value} item={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </SelectRoot>
-            <SelectRoot collection={frameworks} size="lg">
-              <SelectLabel>size - lg</SelectLabel>
-              <SelectTrigger>
-                <SelectValueText placeholder="Select framework" />
-              </SelectTrigger>
-              <SelectContent>
-                {frameworks.items.map((item) => (
-                  <SelectItem key={item.value} item={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </SelectRoot>
-            <SelectRoot collection={frameworks} size="xl">
-              <SelectLabel>size - xl</SelectLabel>
-              <SelectTrigger>
-                <SelectValueText placeholder="Select framework" />
-              </SelectTrigger>
-              <SelectContent>
-                {frameworks.items.map((item) => (
-                  <SelectItem key={item.value} item={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </SelectRoot>
-          </div>
-        }
-        code={`<div className="flex max-w-xs flex-col gap-2">
-  <SelectRoot collection={frameworks} size="xs">
-    <SelectLabel>size - xs</SelectLabel>
-    <SelectTrigger>
-      <SelectValueText placeholder="Select framework" />
-    </SelectTrigger>
-    <SelectContent>
-      {frameworks.items.map((item) => (
-        <SelectItem key={item.value} item={item.value}>
-          {item.label}
-        </SelectItem>
-      ))}
-    </SelectContent>
-  </SelectRoot>
-  <SelectRoot collection={frameworks} size="sm">
-    <SelectLabel>size - sm</SelectLabel>
-    <SelectTrigger>
-      <SelectValueText placeholder="Select framework" />
-    </SelectTrigger>
-    <SelectContent>
-      {frameworks.items.map((item) => (
-        <SelectItem key={item.value} item={item.value}>
-          {item.label}
-        </SelectItem>
-      ))}
-    </SelectContent>
-  </SelectRoot>
-  <SelectRoot collection={frameworks} size="md">
-    <SelectLabel>size - md</SelectLabel>
-    <SelectTrigger>
-      <SelectValueText placeholder="Select framework" />
-    </SelectTrigger>
-    <SelectContent>
-      {frameworks.items.map((item) => (
-        <SelectItem key={item.value} item={item.value}>
-          {item.label}
-        </SelectItem>
-      ))}
-    </SelectContent>
-  </SelectRoot>
-  <SelectRoot collection={frameworks} size="lg">
-    <SelectLabel>size - lg</SelectLabel>
-    <SelectTrigger>
-      <SelectValueText placeholder="Select framework" />
-    </SelectTrigger>
-    <SelectContent>
-      {frameworks.items.map((item) => (
-        <SelectItem key={item.value} item={item.value}>
-          {item.label}
-        </SelectItem>
-      ))}
-    </SelectContent>
-  </SelectRoot>
-  <SelectRoot collection={frameworks} size="xl">
-    <SelectLabel>size - xl</SelectLabel>
-    <SelectTrigger>
-      <SelectValueText placeholder="Select framework" />
-    </SelectTrigger>
-    <SelectContent>
-      {frameworks.items.map((item) => (
-        <SelectItem key={item.value} item={item.value}>
-          {item.label}
-        </SelectItem>
-      ))}
-    </SelectContent>
-  </SelectRoot>
-</div>`}
+        preview={<SelectSizeExample />}
+        code={selectSizeCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Option Group
@@ -366,44 +83,8 @@ function SelectPage() {
         Use the <Code>SelectItemGroup</Code> component to group select options.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <SelectRoot collection={frameworks} className="max-w-xs">
-            <SelectLabel>Select framework</SelectLabel>
-            <SelectTrigger>
-              <SelectValueText placeholder="Select framework" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItemGroup>
-                <SelectItemGroupLabel>Popular Frameworks</SelectItemGroupLabel>
-                <SelectItem item="react">React.js</SelectItem>
-                <SelectItem item="vue">Vue.js</SelectItem>
-              </SelectItemGroup>
-              <SelectItemGroup>
-                <SelectItemGroupLabel>Other Frameworks</SelectItemGroupLabel>
-                <SelectItem item="angular">Angular</SelectItem>
-                <SelectItem item="svelte">Svelte</SelectItem>
-              </SelectItemGroup>
-            </SelectContent>
-          </SelectRoot>
-        }
-        code={`<SelectRoot collection={frameworks} className="max-w-xs">
-  <SelectLabel>Select framework</SelectLabel>
-  <SelectTrigger>
-    <SelectValueText placeholder="Select framework" />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectItemGroup>
-      <SelectItemGroupLabel>Popular Frameworks</SelectItemGroupLabel>
-      <SelectItem item="react">React.js</SelectItem>
-      <SelectItem item="vue">Vue.js</SelectItem>
-    </SelectItemGroup>
-    <SelectItemGroup>
-      <SelectItemGroupLabel>Other Frameworks</SelectItemGroupLabel>
-      <SelectItem item="angular">Angular</SelectItem>
-      <SelectItem item="svelte">Svelte</SelectItem>
-    </SelectItemGroup>
-  </SelectContent>
-</SelectRoot>`}
+        preview={<SelectOptionGroupExample />}
+        code={selectOptionGroupCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Disabled
@@ -412,34 +93,8 @@ function SelectPage() {
         Use the <Code>disabled</Code> prop to disable select component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <SelectRoot disabled collection={frameworks} className="max-w-xs">
-            <SelectLabel>Select framework</SelectLabel>
-            <SelectTrigger>
-              <SelectValueText placeholder="Select framework" />
-            </SelectTrigger>
-            <SelectContent>
-              {frameworks.items.map((item) => (
-                <SelectItem key={item.value} item={item.value}>
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </SelectRoot>
-        }
-        code={`<SelectRoot disabled collection={frameworks} className="max-w-xs">
-  <SelectLabel>Select framework</SelectLabel>
-  <SelectTrigger>
-    <SelectValueText placeholder="Select framework" />
-  </SelectTrigger>
-  <SelectContent>
-    {frameworks.items.map((item) => (
-      <SelectItem key={item.value} item={item.value}>
-        {item.label}
-      </SelectItem>
-    ))}
-  </SelectContent>
-</SelectRoot>`}
+        preview={<SelectDisabledExample />}
+        code={selectDisabledCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Invalid
@@ -450,46 +105,8 @@ function SelectPage() {
         <Code>Field</Code> component to display an error state.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Field
-            invalid
-            label="Select framework"
-            errorText="This is an error"
-            className="max-w-xs"
-          >
-            <SelectRoot collection={frameworks}>
-              <SelectTrigger>
-                <SelectValueText placeholder="Select framework" />
-              </SelectTrigger>
-              <SelectContent>
-                {frameworks.items.map((item) => (
-                  <SelectItem key={item.value} item={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </SelectRoot>
-          </Field>
-        }
-        code={`<Field
-  invalid
-  label="Select framework"
-  errorText="This is an error"
-  className="max-w-xs"
->
-  <SelectRoot collection={frameworks}>
-    <SelectTrigger>
-      <SelectValueText placeholder="Select framework" />
-    </SelectTrigger>
-    <SelectContent>
-      {frameworks.items.map((item) => (
-        <SelectItem key={item.value} item={item.value}>
-          {item.label}
-        </SelectItem>
-      ))}
-    </SelectContent>
-  </SelectRoot>
-</Field>`}
+        preview={<SelectInvalidExample />}
+        code={selectInvalidCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Multiple
@@ -498,34 +115,8 @@ function SelectPage() {
         Use the <Code>multiple</Code> prop to allow multiple selections.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <SelectRoot multiple collection={frameworks} className="max-w-xs">
-            <SelectLabel>Select framework</SelectLabel>
-            <SelectTrigger>
-              <SelectValueText placeholder="Select framework" />
-            </SelectTrigger>
-            <SelectContent>
-              {frameworks.items.map((item) => (
-                <SelectItem key={item.value} item={item.value}>
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </SelectRoot>
-        }
-        code={`<SelectRoot multiple collection={frameworks} className="max-w-xs">
-  <SelectLabel>Select framework</SelectLabel>
-  <SelectTrigger>
-    <SelectValueText placeholder="Select framework" />
-  </SelectTrigger>
-  <SelectContent>
-    {frameworks.items.map((item) => (
-      <SelectItem key={item.value} item={item.value}>
-        {item.label}
-      </SelectItem>
-    ))}
-  </SelectContent>
-</SelectRoot>`}
+        preview={<SelectMultipleExample />}
+        code={selectMultipleCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Positioning
@@ -535,42 +126,8 @@ function SelectPage() {
         <Code>floating-ui</Code> options of the select component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <SelectRoot
-            positioning={{ placement: "top", flip: false }}
-            collection={frameworks}
-            className="max-w-xs"
-          >
-            <SelectLabel>Select framework</SelectLabel>
-            <SelectTrigger>
-              <SelectValueText placeholder="Select framework" />
-            </SelectTrigger>
-            <SelectContent>
-              {frameworks.items.map((item) => (
-                <SelectItem key={item.value} item={item.value}>
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </SelectRoot>
-        }
-        code={`<SelectRoot
-  positioning={{ placement: "top", flip: false }}
-  collection={frameworks}
-  className="max-w-xs"
->
-  <SelectLabel>Select framework</SelectLabel>
-  <SelectTrigger>
-    <SelectValueText placeholder="Select framework" />
-  </SelectTrigger>
-  <SelectContent>
-    {frameworks.items.map((item) => (
-      <SelectItem key={item.value} item={item.value}>
-        {item.label}
-      </SelectItem>
-    ))}
-  </SelectContent>
-</SelectRoot>`}
+        preview={<SelectPositioningExample />}
+        code={selectPositioningCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Clean Trigger
@@ -580,34 +137,8 @@ function SelectPage() {
         the clear button will clear the selected value.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <SelectRoot clearable collection={frameworks} className="max-w-xs">
-            <SelectLabel>Select framework</SelectLabel>
-            <SelectTrigger>
-              <SelectValueText placeholder="Select framework" />
-            </SelectTrigger>
-            <SelectContent>
-              {frameworks.items.map((item) => (
-                <SelectItem key={item.value} item={item.value}>
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </SelectRoot>
-        }
-        code={`<SelectRoot clearable collection={frameworks} className="max-w-xs">
-  <SelectLabel>Select framework</SelectLabel>
-  <SelectTrigger>
-    <SelectValueText placeholder="Select framework" />
-  </SelectTrigger>
-  <SelectContent>
-    {frameworks.items.map((item) => (
-      <SelectItem key={item.value} item={item.value}>
-        {item.label}
-      </SelectItem>
-    ))}
-  </SelectContent>
-</SelectRoot>`}
+        preview={<SelectCleanTriggerExample />}
+        code={selectCleanTriggerCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Item Description
@@ -616,44 +147,8 @@ function SelectPage() {
         Here&apos;s an example of how to render a description for each item.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <SelectRoot collection={plans} className="max-w-xs">
-            <SelectLabel>Select plan</SelectLabel>
-            <SelectTrigger>
-              <SelectValueText placeholder="Select plan" />
-            </SelectTrigger>
-            <SelectContent>
-              {plans.items.map((item) => (
-                <SelectItem key={item.value} item={item.value}>
-                  <div className="flex flex-col">
-                    <SelectItemText className="text-fg-default">
-                      {item.label}
-                    </SelectItemText>
-                    <span>{item.description}</span>
-                  </div>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </SelectRoot>
-        }
-        code={`<SelectRoot collection={plans} className="max-w-xs">
-  <SelectLabel>Select plan</SelectLabel>
-  <SelectTrigger>
-    <SelectValueText placeholder="Select plan" />
-  </SelectTrigger>
-  <SelectContent>
-    {plans.items.map((item) => (
-      <SelectItem key={item.value} item={item.value}>
-        <div className="flex flex-col">
-          <SelectItemText className="text-fg-default">
-            {item.label}
-          </SelectItemText>
-          <span>{item.description}</span>
-        </div>
-      </SelectItem>
-    ))}
-  </SelectContent>
-</SelectRoot>`}
+        preview={<SelectItemDescriptionExample />}
+        code={selectItemDescriptionCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Avatar Select
@@ -663,70 +158,8 @@ function SelectPage() {
         <Code>Avatar</Code>.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <SelectRoot
-            collection={members}
-            defaultValue={["jessica_jones"]}
-            className="max-w-xs"
-          >
-            <SelectLabel>Select member</SelectLabel>
-            <SelectTrigger>
-              <SelectValueMembers />
-            </SelectTrigger>
-            <SelectContent>
-              {members.items.map((item) => (
-                <SelectItem
-                  key={item.id}
-                  item={item.id}
-                  className="justify-start"
-                >
-                  <Avatar src={item.avatar} alt={item.name} size="2xs" square />
-                  {item.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </SelectRoot>
-        }
-        code={`function SelectValueMembers() {
-  const select = useSelectContext();
-  const items = select.selectedItems as Array<{
-    name: string;
-    avatar: string;
-  }>;
-  const { name, avatar } = items[0];
-
-  return (
-    <SelectValueText placeholder="Select member">
-      <div className="flex items-center gap-1">
-        <Avatar src={avatar} alt={name} size="2xs" square />
-        {name}
-      </div>
-    </SelectValueText>
-  );
-}
-
-<SelectRoot
-  collection={members}
-  defaultValue={["jessica_jones"]}
-  className="max-w-xs"
->
-  <SelectLabel>Select member</SelectLabel>
-  <SelectTrigger>
-    <SelectValueMembers />
-  </SelectTrigger>
-  <SelectContent>
-    {members.items.map((item) => (
-      <SelectItem
-        key={item.id}
-        item={item.id}
-        className="justify-start"
-      >
-        <Avatar src={item.avatar} alt={item.name} size="2xs" square />
-        {item.name}
-      </SelectItem>
-    ))}
-  </SelectContent>
-</SelectRoot>`}
+        preview={<SelectAvatarSelectExample />}
+        code={selectAvatarSelectCode}
       />
     </>
   );

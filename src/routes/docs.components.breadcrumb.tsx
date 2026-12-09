@@ -1,10 +1,16 @@
-import { Breadcrumb } from "hygge-ui/breadcrumb";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
-import { LuHouse, LuShirt } from "react-icons/lu";
+import { BreadcrumbBasicExample } from "examples/breadcrumb/basic";
+import breadcrumbBasicCode from "examples/breadcrumb/basic?raw";
+import { BreadcrumbSizesExample } from "examples/breadcrumb/sizes";
+import breadcrumbSizesCode from "examples/breadcrumb/sizes?raw";
+import { BreadcrumbVariantExample } from "examples/breadcrumb/variant";
+import breadcrumbVariantCode from "examples/breadcrumb/variant?raw";
+import { BreadcrumbIconExample } from "examples/breadcrumb/icon";
+import breadcrumbIconCode from "examples/breadcrumb/icon?raw";
 
 export const Route = createFileRoute("/docs/components/breadcrumb")({
   component: BreadcrumbPage,
@@ -28,22 +34,8 @@ function BreadcrumbPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <Breadcrumb
-            items={[
-              { title: "Docs", url: "docs/components/breadcrumb#" },
-              { title: "Components", url: "docs/components/breadcrumb#" },
-              { title: "Props", url: "docs/components/breadcrumb#" },
-            ]}
-          />
-        }
-        code={`<Breadcrumb
-  items={[
-    { title: "Docs", url: "docs/components/breadcrumb#" },
-    { title: "Components", url: "docs/components/breadcrumb#" },
-    { title: "Props", url: "docs/components/breadcrumb#" },
-  ]}
-/>`}
+        preview={<BreadcrumbBasicExample />}
+        code={breadcrumbBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -56,60 +48,8 @@ function BreadcrumbPage() {
         component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Breadcrumb
-              size="sm"
-              items={[
-                { title: "Docs", url: "docs/components/breadcrumb#" },
-                { title: "Components", url: "docs/components/breadcrumb#" },
-                { title: "Props", url: "docs/components/breadcrumb#" },
-              ]}
-            />
-            <Breadcrumb
-              size="md"
-              items={[
-                { title: "Docs", url: "docs/components/breadcrumb#" },
-                { title: "Components", url: "docs/components/breadcrumb#" },
-                { title: "Props", url: "docs/components/breadcrumb#" },
-              ]}
-            />
-            <Breadcrumb
-              size="lg"
-              items={[
-                { title: "Docs", url: "docs/components/breadcrumb#" },
-                { title: "Components", url: "docs/components/breadcrumb#" },
-                { title: "Props", url: "docs/components/breadcrumb#" },
-              ]}
-            />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Breadcrumb
-    size="sm"
-    items={[
-      { title: "Docs", url: "docs/components/breadcrumb#" },
-      { title: "Components", url: "docs/components/breadcrumb#" },
-      { title: "Props", url: "docs/components/breadcrumb#" },
-    ]}
-  />
-  <Breadcrumb
-    size="md"
-    items={[
-      { title: "Docs", url: "docs/components/breadcrumb#" },
-      { title: "Components", url: "docs/components/breadcrumb#" },
-      { title: "Props", url: "docs/components/breadcrumb#" },
-    ]}
-  />
-  <Breadcrumb
-    size="lg"
-    items={[
-      { title: "Docs", url: "docs/components/breadcrumb#" },
-      { title: "Components", url: "docs/components/breadcrumb#" },
-      { title: "Props", url: "docs/components/breadcrumb#" },
-    ]}
-  />
-</div>`}
+        preview={<BreadcrumbSizesExample />}
+        code={breadcrumbSizesCode}
       />
       <Heading level={3} size="lg" className="mt-6 mb-2">
         Variant
@@ -119,42 +59,8 @@ function BreadcrumbPage() {
         breadcrumb component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Breadcrumb
-              items={[
-                { title: "Docs", url: "docs/components/breadcrumb#" },
-                { title: "Components", url: "docs/components/breadcrumb#" },
-                { title: "Props", url: "docs/components/breadcrumb#" },
-              ]}
-            />
-            <Breadcrumb
-              variant="underline"
-              items={[
-                { title: "Docs", url: "docs/components/breadcrumb#" },
-                { title: "Components", url: "docs/components/breadcrumb#" },
-                { title: "Props", url: "docs/components/breadcrumb#" },
-              ]}
-            />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Breadcrumb
-    items={[
-      { title: "Docs", url: "docs/components/breadcrumb#" },
-      { title: "Components", url: "docs/components/breadcrumb#" },
-      { title: "Props", url: "docs/components/breadcrumb#" },
-    ]}
-  />
-  <Breadcrumb
-    variant="underline"
-    items={[
-      { title: "Docs", url: "docs/components/breadcrumb#" },
-      { title: "Components", url: "docs/components/breadcrumb#" },
-      { title: "Props", url: "docs/components/breadcrumb#" },
-    ]}
-  />
-</div>`}
+        preview={<BreadcrumbVariantExample />}
+        code={breadcrumbVariantCode}
       />
       <Heading level={3} size="lg" className="mt-6 mb-2">
         Icon
@@ -164,54 +70,8 @@ function BreadcrumbPage() {
         label.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Breadcrumb
-            items={[
-              {
-                title: (
-                  <>
-                    <LuHouse />
-                    Home
-                  </>
-                ),
-                url: "docs/components/breadcrumb#",
-              },
-              {
-                title: (
-                  <>
-                    <LuShirt />
-                    Men Wear
-                  </>
-                ),
-                url: "docs/components/breadcrumb#",
-              },
-              { title: "Trousers" },
-            ]}
-          />
-        }
-        code={`<Breadcrumb
-  items={[
-    {
-      title: (
-        <>
-          <LuHouse />
-          Home
-        </>
-      ),
-      url: "docs/components/breadcrumb#",
-    },
-    {
-      title: (
-        <>
-          <LuShirt />
-          Men Wear
-        </>
-      ),
-      url: "docs/components/breadcrumb#",
-    },
-    { title: "Trousers" },
-  ]}
-/>`}
+        preview={<BreadcrumbIconExample />}
+        code={breadcrumbIconCode}
       />
     </>
   );

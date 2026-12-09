@@ -1,15 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  AccordionItem,
-  AccordionItemContent,
-  AccordionItemTrigger,
-  AccordionRoot,
-} from "hygge-ui/accordion";
-import { Avatar } from "hygge-ui/avatar";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { AccordionBasicExample } from "examples/accordion/basic";
+import accordionBasicCode from "examples/accordion/basic?raw";
+import { AccordionExpandMultipleItemsExample } from "examples/accordion/expand-multiple-items";
+import accordionExpandMultipleItemsCode from "examples/accordion/expand-multiple-items?raw";
+import { AccordionDisabledItemExample } from "examples/accordion/disabled-item";
+import accordionDisabledItemCode from "examples/accordion/disabled-item?raw";
+import { AccordionWithAvatarExample } from "examples/accordion/with-avatar";
+import accordionWithAvatarCode from "examples/accordion/with-avatar?raw";
+import { AccordionWithSubtextExample } from "examples/accordion/with-subtext";
+import accordionWithSubtextCode from "examples/accordion/with-subtext?raw";
 
 export const Route = createFileRoute("/docs/components/accordion")({
   component: AccordionPage,
@@ -23,31 +26,6 @@ export const Route = createFileRoute("/docs/components/accordion")({
 });
 
 function AccordionPage() {
-  const items = [
-    { value: "a", title: "First Item", text: "Some value 1..." },
-    { value: "b", title: "Second Item", text: "Some value 2..." },
-    { value: "c", title: "Third Item", text: "Some value 3..." },
-  ];
-  const itemsWithDisabled = [
-    { value: "a", title: "First Item", text: "Some value 1..." },
-    { value: "b", title: "Second Item", text: "Some value 2..." },
-    {
-      value: "c",
-      title: "Third Item",
-      text: "Some value 3...",
-      disabled: true,
-    },
-  ];
-  const itemsWithAvatars = [
-    { value: "alex", name: "Alex", src: "https://i.pravatar.cc/300?img=1" },
-    { value: "benji", name: "Benji", src: "https://i.pravatar.cc/300?img=2" },
-    {
-      value: "charlie",
-      name: "Charlie",
-      src: "https://i.pravatar.cc/300?img=3",
-    },
-  ];
-
   return (
     <>
       <PageHeader
@@ -58,24 +36,8 @@ function AccordionPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <AccordionRoot defaultValue={["b"]}>
-            {items.map((item) => (
-              <AccordionItem key={item.value} value={item.value}>
-                <AccordionItemTrigger>{item.title}</AccordionItemTrigger>
-                <AccordionItemContent>{item.text}</AccordionItemContent>
-              </AccordionItem>
-            ))}
-          </AccordionRoot>
-        }
-        code={`<AccordionRoot defaultValue={["b"]}>
-  {items.map((item) => (
-    <AccordionItem key={item.value} value={item.value}>
-      <AccordionItemTrigger>{item.title}</AccordionItemTrigger>
-      <AccordionItemContent>{item.text}</AccordionItemContent>
-    </AccordionItem>
-  ))}
-</AccordionRoot>`}
+        preview={<AccordionBasicExample />}
+        code={accordionBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -88,24 +50,8 @@ function AccordionPage() {
         expanded at once.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <AccordionRoot multiple>
-            {items.map((item) => (
-              <AccordionItem key={item.value} value={item.value}>
-                <AccordionItemTrigger>{item.title}</AccordionItemTrigger>
-                <AccordionItemContent>{item.text}</AccordionItemContent>
-              </AccordionItem>
-            ))}
-          </AccordionRoot>
-        }
-        code={`<AccordionRoot multiple>
-  {items.map((item) => (
-    <AccordionItem key={item.value} value={item.value}>
-      <AccordionItemTrigger>{item.title}</AccordionItemTrigger>
-      <AccordionItemContent>{item.text}</AccordionItemContent>
-    </AccordionItem>
-  ))}
-</AccordionRoot>`}
+        preview={<AccordionExpandMultipleItemsExample />}
+        code={accordionExpandMultipleItemsCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Disabled Item
@@ -115,32 +61,8 @@ function AccordionPage() {
         prevent it from being expanded or collapsed.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <AccordionRoot>
-            {itemsWithDisabled.map((item) => (
-              <AccordionItem
-                key={item.value}
-                value={item.value}
-                disabled={item.disabled}
-              >
-                <AccordionItemTrigger>{item.title}</AccordionItemTrigger>
-                <AccordionItemContent>{item.text}</AccordionItemContent>
-              </AccordionItem>
-            ))}
-          </AccordionRoot>
-        }
-        code={`<AccordionRoot>
-  {itemsWithDisabled.map((item) => (
-    <AccordionItem
-      key={item.value}
-      value={item.value}
-      disabled={item.disabled}
-    >
-      <AccordionItemTrigger>{item.title}</AccordionItemTrigger>
-      <AccordionItemContent>{item.text}</AccordionItemContent>
-    </AccordionItem>
-  ))}
-</AccordionRoot>`}
+        preview={<AccordionDisabledItemExample />}
+        code={accordionDisabledItemCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         With Avatar
@@ -149,38 +71,8 @@ function AccordionPage() {
         Here&apos;s an example of composing an accordion with an avatar.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <AccordionRoot>
-            {itemsWithAvatars.map((item) => (
-              <AccordionItem key={item.value} value={item.value}>
-                <AccordionItemTrigger>
-                  <div className="flex items-center gap-3">
-                    <Avatar src={item.src} alt={item.name} />
-                    <span>{item.name}</span>
-                  </div>
-                </AccordionItemTrigger>
-                <AccordionItemContent>
-                  This is some detailed information about {item.name}.
-                </AccordionItemContent>
-              </AccordionItem>
-            ))}
-          </AccordionRoot>
-        }
-        code={`<AccordionRoot>
-  {itemsWithAvatars.map((item) => (
-    <AccordionItem key={item.value} value={item.value}>
-      <AccordionItemTrigger>
-        <div className="flex items-center gap-3">
-          <Avatar src={item.src} alt={item.name} />
-          <span>{item.name}</span>
-        </div>
-      </AccordionItemTrigger>
-      <AccordionItemContent>
-        This is some detailed information about {item.name}.
-      </AccordionItemContent>
-    </AccordionItem>
-  ))}
-</AccordionRoot>`}
+        preview={<AccordionWithAvatarExample />}
+        code={accordionWithAvatarCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         With Subtext
@@ -189,34 +81,8 @@ function AccordionPage() {
         Here&apos;s an example of adding a subtext to an accordion item.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <AccordionRoot>
-            {items.map((item) => (
-              <AccordionItem key={item.value} value={item.value}>
-                <AccordionItemTrigger>
-                  <div className="flex flex-col">
-                    <span>{item.title}</span>
-                    <Text>Click to expand</Text>
-                  </div>
-                </AccordionItemTrigger>
-                <AccordionItemContent>{item.text}</AccordionItemContent>
-              </AccordionItem>
-            ))}
-          </AccordionRoot>
-        }
-        code={`<AccordionRoot>
-  {items.map((item) => (
-    <AccordionItem key={item.value} value={item.value}>
-      <AccordionItemTrigger>
-        <div className="flex flex-col">
-          <span>{item.title}</span>
-          <Text>Click to expand</Text>
-        </div>
-      </AccordionItemTrigger>
-      <AccordionItemContent>{item.text}</AccordionItemContent>
-    </AccordionItem>
-  ))}
-</AccordionRoot>`}
+        preview={<AccordionWithSubtextExample />}
+        code={accordionWithSubtextCode}
       />
     </>
   );

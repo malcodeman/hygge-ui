@@ -2,8 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
 import { Heading } from "hygge-ui/heading";
-import { Skeleton, SkeletonCircle, SkeletonText } from "hygge-ui/skeleton";
 import { Code, Text } from "hygge-ui/text";
+import { SkeletonBasicExample } from "examples/skeleton/basic";
+import skeletonBasicCode from "examples/skeleton/basic?raw";
+import { SkeletonFeedExample } from "examples/skeleton/feed";
+import skeletonFeedCode from "examples/skeleton/feed?raw";
+import { SkeletonTextExample } from "examples/skeleton/text";
+import skeletonTextCode from "examples/skeleton/text?raw";
 
 export const Route = createFileRoute("/docs/components/skeleton")({
   component: SkeletonPage,
@@ -27,22 +32,8 @@ function SkeletonPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex items-center gap-2">
-            <SkeletonCircle className="size-12" />
-            <div className="flex flex-1 flex-col gap-1">
-              <Skeleton className="h-5" />
-              <Skeleton className="h-5 w-[80%]" />
-            </div>
-          </div>
-        }
-        code={`<div className="flex items-center gap-2">
-  <SkeletonCircle className="size-12" />
-  <div className="flex flex-1 flex-col gap-1">
-    <Skeleton className="h-5" />
-    <Skeleton className="h-5 w-[80%]" />
-  </div>
-</div>`}
+        preview={<SkeletonBasicExample />}
+        code={skeletonBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -54,22 +45,8 @@ function SkeletonPage() {
         Use the <Code>Skeleton</Code> component to create a feed skeleton.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="max-w-xs">
-            <div className="mb-4 flex w-full items-center gap-2">
-              <SkeletonCircle className="size-10" />
-              <SkeletonText noOfLines={2} />
-            </div>
-            <Skeleton className="h-48" />
-          </div>
-        }
-        code={`<div className="max-w-xs">
-  <div className="mb-4 flex w-full items-center gap-2">
-    <SkeletonCircle className="size-10" />
-    <SkeletonText noOfLines={2} />
-  </div>
-  <Skeleton className="h-48" />
-</div>`}
+        preview={<SkeletonFeedExample />}
+        code={skeletonFeedCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Text
@@ -79,8 +56,8 @@ function SkeletonPage() {
         text.
       </Text>
       <PagePreviewCodeTabs
-        preview={<SkeletonText className="gap-4" />}
-        code={`<SkeletonText className="gap-4" />`}
+        preview={<SkeletonTextExample />}
+        code={skeletonTextCode}
       />
     </>
   );

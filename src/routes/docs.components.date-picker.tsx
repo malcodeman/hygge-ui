@@ -1,10 +1,26 @@
-import { DatePicker } from "hygge-ui/date-picker";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
-import { parseDate } from "@ark-ui/react/date-picker";
+import { DatePickerBasicExample } from "examples/date-picker/basic";
+import datePickerBasicCode from "examples/date-picker/basic?raw";
+import { DatePickerDefaultValueExample } from "examples/date-picker/default-value";
+import datePickerDefaultValueCode from "examples/date-picker/default-value?raw";
+import { DatePickerDefaultViewExample } from "examples/date-picker/default-view";
+import datePickerDefaultViewCode from "examples/date-picker/default-view?raw";
+import { DatePickerRangeExample } from "examples/date-picker/range";
+import datePickerRangeCode from "examples/date-picker/range?raw";
+import { DatePickerMultipleExample } from "examples/date-picker/multiple";
+import datePickerMultipleCode from "examples/date-picker/multiple?raw";
+import { DatePickerMultipleMonthsExample } from "examples/date-picker/multiple-months";
+import datePickerMultipleMonthsCode from "examples/date-picker/multiple-months?raw";
+import { DatePickerPresetsExample } from "examples/date-picker/presets";
+import datePickerPresetsCode from "examples/date-picker/presets?raw";
+import { DatePickerMinAndMaxExample } from "examples/date-picker/min-and-max";
+import datePickerMinAndMaxCode from "examples/date-picker/min-and-max?raw";
+import { DatePickerDisabledExample } from "examples/date-picker/disabled";
+import datePickerDisabledCode from "examples/date-picker/disabled?raw";
 
 export const Route = createFileRoute("/docs/components/date-picker")({
   component: DatePickerPage,
@@ -27,8 +43,8 @@ function DatePickerPage() {
         className="mb-2"
       />
       <PagePreviewCodeTabs
-        preview={<DatePicker label="Pick date" placeholder="Pick date" />}
-        code={`<DatePicker label="Pick date" placeholder="Pick date" />`}
+        preview={<DatePickerBasicExample />}
+        code={datePickerBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -41,8 +57,8 @@ function DatePickerPage() {
         set the initial date value.
       </Text>
       <PagePreviewCodeTabs
-        preview={<DatePicker defaultValue={[parseDate("2025-01-15")]} />}
-        code={`<DatePicker defaultValue={[parseDate("2025-01-15")]} />`}
+        preview={<DatePickerDefaultValueExample />}
+        code={datePickerDefaultValueCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Default View
@@ -52,8 +68,8 @@ function DatePickerPage() {
         year) the calendar opens to initially.
       </Text>
       <PagePreviewCodeTabs
-        preview={<DatePicker defaultView="month" />}
-        code={`<DatePicker defaultView="month" />`}
+        preview={<DatePickerDefaultViewExample />}
+        code={datePickerDefaultViewCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Range
@@ -63,8 +79,8 @@ function DatePickerPage() {
         to pick dates range.
       </Text>
       <PagePreviewCodeTabs
-        preview={<DatePicker selectionMode="range" />}
-        code={`<DatePicker selectionMode="range" />`}
+        preview={<DatePickerRangeExample />}
+        code={datePickerRangeCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Multiple
@@ -75,10 +91,8 @@ function DatePickerPage() {
         removable tags.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <DatePicker selectionMode="multiple" placeholder="Select dates" />
-        }
-        code={`<DatePicker selectionMode="multiple" placeholder="Select dates" />`}
+        preview={<DatePickerMultipleExample />}
+        code={datePickerMultipleCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Multiple Months
@@ -88,8 +102,8 @@ function DatePickerPage() {
         by side.
       </Text>
       <PagePreviewCodeTabs
-        preview={<DatePicker numOfMonths={2} />}
-        code={`<DatePicker numOfMonths={2} />`}
+        preview={<DatePickerMultipleMonthsExample />}
+        code={datePickerMultipleMonthsCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Presets
@@ -99,50 +113,8 @@ function DatePickerPage() {
         quick-select preset options like "Last 7 days" or "This month".
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <DatePicker
-            presets={[
-              {
-                value: "last7Days",
-                label: "Last 7 days",
-              },
-              {
-                value: "last30Days",
-                label: "Last 30 days",
-              },
-              {
-                value: "thisMonth",
-                label: "This month",
-              },
-              {
-                value: "lastMonth",
-                label: "Last month",
-              },
-            ]}
-            selectionMode="range"
-          />
-        }
-        code={`<DatePicker
-  presets={[
-    {
-      value: "last7Days",
-      label: "Last 7 days",
-    },
-    {
-      value: "last30Days",
-      label: "Last 30 days",
-    },
-    {
-      value: "thisMonth",
-      label: "This month",
-    },
-    {
-      value: "lastMonth",
-      label: "Last month",
-    },
-  ]}
-  selectionMode="range"
-/>`}
+        preview={<DatePickerPresetsExample />}
+        code={datePickerPresetsCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Min and Max
@@ -153,16 +125,8 @@ function DatePickerPage() {
         outside this range will be disabled.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <DatePicker
-            min={parseDate("2025-03-05")}
-            max={parseDate("2025-03-31")}
-          />
-        }
-        code={`<DatePicker
-  min={parseDate("2025-03-05")}
-  max={parseDate("2025-03-31")}
-/>`}
+        preview={<DatePickerMinAndMaxExample />}
+        code={datePickerMinAndMaxCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Disabled
@@ -171,8 +135,8 @@ function DatePickerPage() {
         Use the <Code>disabled</Code> prop to disable the date picker.
       </Text>
       <PagePreviewCodeTabs
-        preview={<DatePicker disabled />}
-        code={`<DatePicker disabled />`}
+        preview={<DatePickerDisabledExample />}
+        code={datePickerDisabledCode}
       />
     </>
   );

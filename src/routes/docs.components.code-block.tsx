@@ -1,9 +1,14 @@
-import { CodeBlock } from "hygge-ui/code-block";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { CodeBlockBasicExample } from "examples/code-block/basic";
+import codeBlockBasicCode from "examples/code-block/basic?raw";
+import { CodeBlockSizesExample } from "examples/code-block/sizes";
+import codeBlockSizesCode from "examples/code-block/sizes?raw";
+import { CodeBlockCopyButtonExample } from "examples/code-block/copy-button";
+import codeBlockCopyButtonCode from "examples/code-block/copy-button?raw";
 
 export const Route = createFileRoute("/docs/components/code-block")({
   component: CodeBlockPage,
@@ -27,20 +32,8 @@ function CodeBlockPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <CodeBlock
-            code={`<div class="container">
-  <h1>Hello, world!</h1>
-</div>`}
-            language="html"
-          />
-        }
-        code={`<CodeBlock
-  code={\`<div class="container">
-  <h1>Hello, world!</h1>
-</div>\`}
-  language="html"
-/>`}
+        preview={<CodeBlockBasicExample />}
+        code={codeBlockBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -53,112 +46,8 @@ function CodeBlockPage() {
         component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <div>
-              <Text>size - xs</Text>
-              <CodeBlock
-                size="xs"
-                code={`<div class="container">
-  <h1>Hello, world!</h1>
-</div>`}
-                language="html"
-              />
-            </div>
-            <div>
-              <Text>size - sm</Text>
-              <CodeBlock
-                size="sm"
-                code={`<div class="container">
-  <h1>Hello, world!</h1>
-</div>`}
-                language="html"
-              />
-            </div>
-            <div>
-              <Text>size - md</Text>
-              <CodeBlock
-                size="md"
-                code={`<div class="container">
-  <h1>Hello, world!</h1>
-</div>`}
-                language="html"
-              />
-            </div>
-            <div>
-              <Text>size - lg</Text>
-              <CodeBlock
-                size="lg"
-                code={`<div class="container">
-  <h1>Hello, world!</h1>
-</div>`}
-                language="html"
-              />
-            </div>
-            <div>
-              <Text>size - xl</Text>
-              <CodeBlock
-                size="xl"
-                code={`<div class="container">
-  <h1>Hello, world!</h1>
-</div>`}
-                language="html"
-              />
-            </div>
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <div>
-    <Text>size - xs</Text>
-    <CodeBlock
-      size="xs"
-      code={\`<div class="container">
-  <h1>Hello, world!</h1>
-</div>\`}
-      language="html"
-    />
-  </div>
-  <div>
-    <Text>size - sm</Text>
-    <CodeBlock
-      size="sm"
-      code={\`<div class="container">
-  <h1>Hello, world!</h1>
-</div>\`}
-      language="html"
-    />
-  </div>
-  <div>
-    <Text>size - md</Text>
-    <CodeBlock
-      size="md"
-      code={\`<div class="container">
-  <h1>Hello, world!</h1>
-</div>\`}
-      language="html"
-    />
-  </div>
-  <div>
-    <Text>size - lg</Text>
-    <CodeBlock
-      size="lg"
-      code={\`<div class="container">
-  <h1>Hello, world!</h1>
-</div>\`}
-      language="html"
-    />
-  </div>
-  <div>
-    <Text>size - xl</Text>
-    <CodeBlock
-      size="xl"
-      code={\`<div class="container">
-  <h1>Hello, world!</h1>
-</div>\`}
-      language="html"
-    />
-  </div>
-</div>`}
+        preview={<CodeBlockSizesExample />}
+        code={codeBlockSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Copy Button
@@ -168,22 +57,8 @@ function CodeBlockPage() {
         block component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <CodeBlock
-            code={`<div class="container">
-  <h1>Hello, world!</h1>
-</div>`}
-            language="html"
-            copyButton
-          />
-        }
-        code={`<CodeBlock
-  code={\`<div class="container">
-  <h1>Hello, world!</h1>
-</div>\`}
-  language="html"
-  copyButton
-/>`}
+        preview={<CodeBlockCopyButtonExample />}
+        code={codeBlockCopyButtonCode}
       />
     </>
   );

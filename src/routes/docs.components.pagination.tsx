@@ -1,14 +1,14 @@
-import {
-  PaginationItems,
-  PaginationNextTrigger,
-  PaginationPrevTrigger,
-  PaginationRoot,
-} from "hygge-ui/pagination";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
+import { PaginationBasicExample } from "examples/pagination/basic";
+import paginationBasicCode from "examples/pagination/basic?raw";
+import { PaginationSizesExample } from "examples/pagination/sizes";
+import paginationSizesCode from "examples/pagination/sizes?raw";
+import { PaginationSiblingCountExample } from "examples/pagination/sibling-count";
+import paginationSiblingCountCode from "examples/pagination/sibling-count?raw";
 
 export const Route = createFileRoute("/docs/components/pagination")({
   component: PaginationPage,
@@ -32,18 +32,8 @@ function PaginationPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <PaginationRoot count={20} pageSize={2} defaultPage={1}>
-            <PaginationPrevTrigger />
-            <PaginationItems />
-            <PaginationNextTrigger />
-          </PaginationRoot>
-        }
-        code={`<PaginationRoot count={20} pageSize={2} defaultPage={1}>
-  <PaginationPrevTrigger />
-  <PaginationItems />
-  <PaginationNextTrigger />
-</PaginationRoot>`}
+        preview={<PaginationBasicExample />}
+        code={paginationBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -55,62 +45,8 @@ function PaginationPage() {
         Use the <Code>size</Code> prop to change the size of the pagination.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <PaginationRoot size="xs" count={20} pageSize={2} defaultPage={1}>
-              <PaginationPrevTrigger />
-              <PaginationItems />
-              <PaginationNextTrigger />
-            </PaginationRoot>
-            <PaginationRoot size="sm" count={20} pageSize={2} defaultPage={1}>
-              <PaginationPrevTrigger />
-              <PaginationItems />
-              <PaginationNextTrigger />
-            </PaginationRoot>
-            <PaginationRoot size="md" count={20} pageSize={2} defaultPage={1}>
-              <PaginationPrevTrigger />
-              <PaginationItems />
-              <PaginationNextTrigger />
-            </PaginationRoot>
-            <PaginationRoot size="lg" count={20} pageSize={2} defaultPage={1}>
-              <PaginationPrevTrigger />
-              <PaginationItems />
-              <PaginationNextTrigger />
-            </PaginationRoot>
-            <PaginationRoot size="xl" count={20} pageSize={2} defaultPage={1}>
-              <PaginationPrevTrigger />
-              <PaginationItems />
-              <PaginationNextTrigger />
-            </PaginationRoot>
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <PaginationRoot size="xs" count={20} pageSize={2} defaultPage={1}>
-    <PaginationPrevTrigger />
-    <PaginationItems />
-    <PaginationNextTrigger />
-  </PaginationRoot>
-  <PaginationRoot size="sm" count={20} pageSize={2} defaultPage={1}>
-    <PaginationPrevTrigger />
-    <PaginationItems />
-    <PaginationNextTrigger />
-  </PaginationRoot>
-  <PaginationRoot size="md" count={20} pageSize={2} defaultPage={1}>
-    <PaginationPrevTrigger />
-    <PaginationItems />
-    <PaginationNextTrigger />
-  </PaginationRoot>
-  <PaginationRoot size="lg" count={20} pageSize={2} defaultPage={1}>
-    <PaginationPrevTrigger />
-    <PaginationItems />
-    <PaginationNextTrigger />
-  </PaginationRoot>
-  <PaginationRoot size="xl" count={20} pageSize={2} defaultPage={1}>
-    <PaginationPrevTrigger />
-    <PaginationItems />
-    <PaginationNextTrigger />
-  </PaginationRoot>
-</div>`}
+        preview={<PaginationSizesExample />}
+        code={paginationSizesCode}
       />
       <Text>
         The pagination sizes are mapped to the <Code>Button</Code> component
@@ -124,28 +60,8 @@ function PaginationPage() {
         pages to show before and after the current page.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <PaginationRoot
-            siblingCount={2}
-            count={200}
-            pageSize={10}
-            defaultPage={10}
-          >
-            <PaginationPrevTrigger />
-            <PaginationItems />
-            <PaginationNextTrigger />
-          </PaginationRoot>
-        }
-        code={`<PaginationRoot
-  siblingCount={2}
-  count={200}
-  pageSize={10}
-  defaultPage={10}
->
-  <PaginationPrevTrigger />
-  <PaginationItems />
-  <PaginationNextTrigger />
-</PaginationRoot>`}
+        preview={<PaginationSiblingCountExample />}
+        code={paginationSiblingCountCode}
       />
     </>
   );

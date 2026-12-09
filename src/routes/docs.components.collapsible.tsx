@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
-import {
-  CollapsibleContent,
-  CollapsibleContext,
-  CollapsibleRoot,
-  CollapsibleTrigger,
-} from "hygge-ui/collapsible";
-import { Button } from "hygge-ui/button";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
+import { CollapsibleBasicExample } from "examples/collapsible/basic";
+import collapsibleBasicCode from "examples/collapsible/basic?raw";
+import { CollapsibleInitialOpenExample } from "examples/collapsible/initial-open";
+import collapsibleInitialOpenCode from "examples/collapsible/initial-open?raw";
+import { CollapsiblePartialHeightExample } from "examples/collapsible/partial-height";
+import collapsiblePartialHeightCode from "examples/collapsible/partial-height?raw";
+import { CollapsibleDisabledExample } from "examples/collapsible/disabled";
+import collapsibleDisabledCode from "examples/collapsible/disabled?raw";
 
 export const Route = createFileRoute("/docs/components/collapsible")({
   component: CollapsiblePage,
@@ -32,16 +33,8 @@ function CollapsiblePage() {
         className="mb-2"
       />
       <PagePreviewCodeTabs
-        preview={
-          <CollapsibleRoot>
-            <CollapsibleTrigger>Toggle</CollapsibleTrigger>
-            <CollapsibleContent>Content</CollapsibleContent>
-          </CollapsibleRoot>
-        }
-        code={`<CollapsibleRoot>
-  <CollapsibleTrigger>Toggle</CollapsibleTrigger>
-  <CollapsibleContent>Content</CollapsibleContent>
-</CollapsibleRoot>`}
+        preview={<CollapsibleBasicExample />}
+        code={collapsibleBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -54,16 +47,8 @@ function CollapsiblePage() {
         open state by default.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <CollapsibleRoot defaultOpen>
-            <CollapsibleTrigger>Toggle</CollapsibleTrigger>
-            <CollapsibleContent>Lorem ipsum</CollapsibleContent>
-          </CollapsibleRoot>
-        }
-        code={`<CollapsibleRoot defaultOpen>
-  <CollapsibleTrigger>Toggle</CollapsibleTrigger>
-  <CollapsibleContent>Lorem ipsum</CollapsibleContent>
-</CollapsibleRoot>`}
+        preview={<CollapsibleInitialOpenExample />}
+        code={collapsibleInitialOpenCode}
       />
       <Heading level={3} size="lg" className="mt-6 mb-2">
         Partial Height
@@ -73,68 +58,8 @@ function CollapsiblePage() {
         content when collapsed.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <CollapsibleRoot collapsedHeight="100px">
-            <CollapsibleContent>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-                faucibus ex sapien vitae pellentesque sem placerat. In id cursus
-                mi pretium tellus duis convallis. Tempus leo eu aenean sed diam
-                urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
-                egestas. Iaculis massa nisl malesuada lacinia integer nunc
-                posuere. Ut hendrerit semper vel class aptent taciti sociosqu.
-                Ad litora torquent per conubia nostra inceptos himenaeos.
-              </p>
-              <p className="mt-2">
-                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-                faucibus ex sapien vitae pellentesque sem placerat. In id cursus
-                mi pretium tellus duis convallis. Tempus leo eu aenean sed diam
-                urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
-                egestas. Iaculis massa nisl malesuada lacinia integer nunc
-                posuere. Ut hendrerit semper vel class aptent taciti sociosqu.
-                Ad litora torquent per conubia nostra inceptos himenaeos.
-              </p>
-            </CollapsibleContent>
-            <CollapsibleTrigger asChild>
-              <Button variant="outline" className="mt-2">
-                <CollapsibleContext>
-                  {(collapsible) =>
-                    collapsible.open ? "Show Less" : "Show More"
-                  }
-                </CollapsibleContext>
-              </Button>
-            </CollapsibleTrigger>
-          </CollapsibleRoot>
-        }
-        code={`<CollapsibleRoot collapsedHeight="100px">
-  <CollapsibleContent>
-    <p>
-      Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus
-      ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus
-      duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar
-      vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl
-      malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class
-      aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos
-      himenaeos.
-    </p>
-    <p className="mt-2">
-      Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus
-      ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus
-      duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar
-      vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl
-      malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class
-      aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos
-      himenaeos.
-    </p>
-  </CollapsibleContent>
-  <CollapsibleTrigger asChild>
-    <Button variant="outline" className="mt-2">
-      <CollapsibleContext>
-        {(collapsible) => (collapsible.open ? "Show Less" : "Show More")}
-      </CollapsibleContext>
-    </Button>
-  </CollapsibleTrigger>
-</CollapsibleRoot>`}
+        preview={<CollapsiblePartialHeightExample />}
+        code={collapsiblePartialHeightCode}
       />
       <Heading level={3} size="lg" className="mt-6 mb-2">
         Disabled
@@ -144,22 +69,8 @@ function CollapsiblePage() {
         toggled.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <CollapsibleRoot disabled>
-            <CollapsibleTrigger>Toggle (Disabled)</CollapsibleTrigger>
-            <CollapsibleContent>
-              This content cannot be toggled because the collapsible is disabled
-              using the <code>disabled</code> prop.
-            </CollapsibleContent>
-          </CollapsibleRoot>
-        }
-        code={`<CollapsibleRoot disabled>
-  <CollapsibleTrigger>Toggle (Disabled)</CollapsibleTrigger>
-  <CollapsibleContent>
-    This content cannot be toggled because the collapsible is disabled using
-    the <code>disabled</code> prop.
-  </CollapsibleContent>
-</CollapsibleRoot>`}
+        preview={<CollapsibleDisabledExample />}
+        code={collapsibleDisabledCode}
       />
     </>
   );

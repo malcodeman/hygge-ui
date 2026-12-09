@@ -1,10 +1,22 @@
-import { Field } from "hygge-ui/field";
 import { Heading } from "hygge-ui/heading";
-import { PinInput } from "hygge-ui/pin-input";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { PinInputBasicExample } from "examples/pin-input/basic";
+import pinInputBasicCode from "examples/pin-input/basic?raw";
+import { PinInputSizesExample } from "examples/pin-input/sizes";
+import pinInputSizesCode from "examples/pin-input/sizes?raw";
+import { PinInputOneTimeCodeExample } from "examples/pin-input/one-time-code";
+import pinInputOneTimeCodeCode from "examples/pin-input/one-time-code?raw";
+import { PinInputMaskExample } from "examples/pin-input/mask";
+import pinInputMaskCode from "examples/pin-input/mask?raw";
+import { PinInputPlaceholderExample } from "examples/pin-input/placeholder";
+import pinInputPlaceholderCode from "examples/pin-input/placeholder?raw";
+import { PinInputFieldExample } from "examples/pin-input/field";
+import pinInputFieldCode from "examples/pin-input/field?raw";
+import { PinInputAlphanumericExample } from "examples/pin-input/alphanumeric";
+import pinInputAlphanumericCode from "examples/pin-input/alphanumeric?raw";
 
 export const Route = createFileRoute("/docs/components/pin-input")({
   component: PinInputPage,
@@ -27,7 +39,10 @@ function PinInputPage() {
         className="mb-2"
         verified
       />
-      <PagePreviewCodeTabs preview={<PinInput />} code={`<PinInput />`} />
+      <PagePreviewCodeTabs
+        preview={<PinInputBasicExample />}
+        code={pinInputBasicCode}
+      />
       <Heading level={2} className="mt-10 mb-2">
         Examples
       </Heading>
@@ -38,22 +53,8 @@ function PinInputPage() {
         Use the <Code>size</Code> prop to change the size of the pin input.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <PinInput size="xs" />
-            <PinInput size="sm" />
-            <PinInput size="md" />
-            <PinInput size="lg" />
-            <PinInput size="xl" />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <PinInput size="xs" />
-  <PinInput size="sm" />
-  <PinInput size="md" />
-  <PinInput size="lg" />
-  <PinInput size="xl" />
-</div>`}
+        preview={<PinInputSizesExample />}
+        code={pinInputSizesCode}
       />
       <Text>
         The pin input sizes are mapped to the <Code>Input</Code> component
@@ -68,8 +69,8 @@ function PinInputPage() {
         helps improve the user experience when entering OTP codes.
       </Text>
       <PagePreviewCodeTabs
-        preview={<PinInput otp />}
-        code={`<PinInput otp />`}
+        preview={<PinInputOneTimeCodeExample />}
+        code={pinInputOneTimeCodeCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Mask
@@ -79,8 +80,8 @@ function PinInputPage() {
         to obscure the entered pin code.
       </Text>
       <PagePreviewCodeTabs
-        preview={<PinInput mask />}
-        code={`<PinInput mask />`}
+        preview={<PinInputMaskExample />}
+        code={pinInputMaskCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Placeholder
@@ -90,8 +91,8 @@ function PinInputPage() {
         component to add a placeholder to the pin input.
       </Text>
       <PagePreviewCodeTabs
-        preview={<PinInput placeholder="🥳" />}
-        code={`<PinInput placeholder="🥳" />`}
+        preview={<PinInputPlaceholderExample />}
+        code={pinInputPlaceholderCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Field
@@ -101,14 +102,8 @@ function PinInputPage() {
         <Code>PinInput</Code> components.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Field label="Enter otp">
-            <PinInput />
-          </Field>
-        }
-        code={`<Field label="Enter otp">
-  <PinInput />
-</Field>`}
+        preview={<PinInputFieldExample />}
+        code={pinInputFieldCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Alphanumeric
@@ -120,8 +115,8 @@ function PinInputPage() {
         <Code>alphabetic</Code>.
       </Text>
       <PagePreviewCodeTabs
-        preview={<PinInput type="alphanumeric" />}
-        code={`<PinInput type="alphanumeric" />`}
+        preview={<PinInputAlphanumericExample />}
+        code={pinInputAlphanumericCode}
       />
     </>
   );

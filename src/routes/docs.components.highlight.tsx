@@ -1,9 +1,14 @@
 import { Heading } from "hygge-ui/heading";
-import { Highlight } from "hygge-ui/highlight";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { HighlightBasicExample } from "examples/highlight/basic";
+import highlightBasicCode from "examples/highlight/basic?raw";
+import { HighlightMultipleExample } from "examples/highlight/multiple";
+import highlightMultipleCode from "examples/highlight/multiple?raw";
+import { HighlightColorExample } from "examples/highlight/color";
+import highlightColorCode from "examples/highlight/color?raw";
 
 export const Route = createFileRoute("/docs/components/highlight")({
   component: HighlightPage,
@@ -27,20 +32,8 @@ function HighlightPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <Text>
-            <Highlight
-              query="spotlight"
-              text="With the Highlight component, you can spotlight words."
-            />
-          </Text>
-        }
-        code={`<Text>
-  <Highlight
-    query="spotlight"
-    text="With the Highlight component, you can spotlight words."
-  />
-</Text>`}
+        preview={<HighlightBasicExample />}
+        code={highlightBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -53,22 +46,8 @@ function HighlightPage() {
         multiple substrings.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Heading>
-            <Highlight
-              query={["spotlight", "emphasize", "accentuate"]}
-              text="With the Highlight component, you can spotlight, emphasize and accentuate words."
-              colorPalette="teal"
-            />
-          </Heading>
-        }
-        code={`<Heading>
-  <Highlight
-    query={["spotlight", "emphasize", "accentuate"]}
-    text="With the Highlight component, you can spotlight, emphasize and accentuate words."
-    colorPalette="teal"
-  />
-</Heading>`}
+        preview={<HighlightMultipleExample />}
+        code={highlightMultipleCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Color
@@ -78,92 +57,8 @@ function HighlightPage() {
         highlighted text.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="grid grid-cols-[8ch_1fr] items-center gap-y-2">
-            <Text>gray</Text>
-            <Text>
-              <Highlight
-                query="highlighted"
-                text="This is some highlighted text."
-                colorPalette="gray"
-              />
-            </Text>
-            <Text>orange</Text>
-            <Text>
-              <Highlight
-                query="highlighted"
-                text="This is some highlighted text."
-                colorPalette="orange"
-              />
-            </Text>
-            <Text>teal</Text>
-            <Text>
-              <Highlight
-                query="highlighted"
-                text="This is some highlighted text."
-                colorPalette="teal"
-              />
-            </Text>
-            <Text>green</Text>
-            <Text>
-              <Highlight
-                query="highlighted"
-                text="This is some highlighted text."
-                colorPalette="green"
-              />
-            </Text>
-            <Text>red</Text>
-            <Text>
-              <Highlight
-                query="highlighted"
-                text="This is some highlighted text."
-                colorPalette="red"
-              />
-            </Text>
-          </div>
-        }
-        code={`<div className="grid grid-cols-[8ch_1fr] items-center gap-y-2">
-  <Text>gray</Text>
-  <Text>
-    <Highlight
-      query="highlighted"
-      text="This is some highlighted text."
-      colorPalette="gray"
-    />
-  </Text>
-  <Text>orange</Text>
-  <Text>
-    <Highlight
-      query="highlighted"
-      text="This is some highlighted text."
-      colorPalette="orange"
-    />
-  </Text>
-  <Text>teal</Text>
-  <Text>
-    <Highlight
-      query="highlighted"
-      text="This is some highlighted text."
-      colorPalette="teal"
-    />
-  </Text>
-  <Text>green</Text>
-  <Text>
-    <Highlight
-      query="highlighted"
-      text="This is some highlighted text."
-      colorPalette="green"
-    />
-  </Text>
-  <Text>red</Text>
-  <Text>
-    <Highlight
-      query="highlighted"
-      text="This is some highlighted text."
-      colorPalette="red"
-    />
-  </Text>
-</div>`}
+        preview={<HighlightColorExample />}
+        code={highlightColorCode}
       />
     </>
   );

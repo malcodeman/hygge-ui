@@ -6,6 +6,7 @@ A copy-paste React component library built on [Ark UI](https://ark-ui.com) and T
 
 - `src/hygge-ui/`: the library. One flat file per component (`button.tsx`, `dialog.tsx`, ...). Users copy these files into their own projects, so each file should stand alone apart from `./cn` and sibling components.
 - `src/routes/`: docs pages, one per component (`docs.components.<name>.tsx`). TanStack file-based routing: dots in the filename are URL segments.
+- `src/examples/<name>/<example>.tsx`: the docs examples, one file each. The page renders the exported component as the preview and shows the file's source (imported with `?raw`) as the code.
 - `src/app/`: docs-site chrome only (header, page header, preview/code tabs, sidebar nav). Not part of the library.
 - `src/globals.css`: design tokens (`@theme`), dark-mode variant, animations.
 - `src/routeTree.gen.ts`: **generated** by the TanStack router plugin. Never edit by hand.
@@ -17,7 +18,7 @@ A copy-paste React component library built on [Ark UI](https://ark-ui.com) and T
 - `hygge-ui/button` means `src/hygge-ui/button.tsx`, **not** an npm package.
 - `app/components/page-header` means `src/app/components/page-header.tsx`.
 
-Inside `src/hygge-ui/`, import siblings relatively (`./cn`, `./button`). In `src/routes/` and `src/app/`, use the `hygge-ui/...` and `app/...` paths.
+Inside `src/hygge-ui/`, import siblings relatively (`./cn`, `./button`). In `src/routes/`, `src/examples/` and `src/app/`, use the `hygge-ui/...` and `app/...` paths.
 
 Ark UI: import from the per-component subpath (`@ark-ui/react/dialog`), never the package root; lint enforces this. Collection helpers (`createListCollection`, `useListCollection`) come from the `select`, `combobox` or `collection` subpaths; `useFilter` comes from `@ark-ui/react/locale`.
 
@@ -42,10 +43,9 @@ Icons come from `react-icons/lu` (Lucide).
 ## Adding a component
 
 1. `src/hygge-ui/<name>.tsx`: the component.
-2. `src/routes/docs.components.<name>.tsx`: the docs page. Copy an existing page such as `docs.components.button.tsx`: `PageHeader` (title, description, GitHub link to the source file), then a `PagePreviewCodeTabs` for each example.
-3. `src/app/navigation-groups.tsx`: add the page to the `Components` group, keeping alphabetical order.
-
-The docs pages write each example twice: as JSX in `preview` and as a string in `code`. Keep the two identical when you edit either one.
+2. `src/examples/<name>/<example>.tsx`: one file per example, exporting `<Name><Example>Example`. Readers copy this file from the Code tab, so keep it self-contained: its own imports, data and hooks.
+3. `src/routes/docs.components.<name>.tsx`: the docs page. Copy an existing page such as `docs.components.button.tsx`: `PageHeader` (title, description, GitHub link to the source file), then for each example a `PagePreviewCodeTabs` with `preview={<ButtonSizesExample />}` and `code={buttonSizesCode}`, where `buttonSizesCode` is imported from `examples/button/sizes?raw`.
+4. `src/app/navigation-groups.tsx`: add the page to the `Components` group, keeping alphabetical order.
 
 Leave `PageHeader`'s `verified` prop to the maintainer: don't add or remove it.
 

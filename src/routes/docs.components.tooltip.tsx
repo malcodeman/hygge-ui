@@ -1,13 +1,26 @@
-import { Avatar } from "hygge-ui/avatar";
-import { Button } from "hygge-ui/button";
-import { Checkbox } from "hygge-ui/checkbox";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
-import { Tooltip } from "hygge-ui/tooltip";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
-import { useId } from "react";
+import { TooltipBasicExample } from "examples/tooltip/basic";
+import tooltipBasicCode from "examples/tooltip/basic?raw";
+import { TooltipArrowExample } from "examples/tooltip/arrow";
+import tooltipArrowCode from "examples/tooltip/arrow?raw";
+import { TooltipPlacementExample } from "examples/tooltip/placement";
+import tooltipPlacementCode from "examples/tooltip/placement?raw";
+import { TooltipOffsetExample } from "examples/tooltip/offset";
+import tooltipOffsetCode from "examples/tooltip/offset?raw";
+import { TooltipDelayExample } from "examples/tooltip/delay";
+import tooltipDelayCode from "examples/tooltip/delay?raw";
+import { TooltipInteractiveExample } from "examples/tooltip/interactive";
+import tooltipInteractiveCode from "examples/tooltip/interactive?raw";
+import { TooltipDisableExample } from "examples/tooltip/disable";
+import tooltipDisableCode from "examples/tooltip/disable?raw";
+import { TooltipWithAvatarExample } from "examples/tooltip/with-avatar";
+import tooltipWithAvatarCode from "examples/tooltip/with-avatar?raw";
+import { TooltipWithCheckboxExample } from "examples/tooltip/with-checkbox";
+import tooltipWithCheckboxCode from "examples/tooltip/with-checkbox?raw";
 
 export const Route = createFileRoute("/docs/components/tooltip")({
   component: TooltipPage,
@@ -21,9 +34,6 @@ export const Route = createFileRoute("/docs/components/tooltip")({
 });
 
 function TooltipPage() {
-  const avatarId = useId();
-  const checkboxId = useId();
-
   return (
     <>
       <PageHeader
@@ -34,18 +44,8 @@ function TooltipPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <Tooltip content="This is the tooltip content">
-            <Button variant="outline" size="sm">
-              Hover me
-            </Button>
-          </Tooltip>
-        }
-        code={`<Tooltip content="This is the tooltip content">
-  <Button variant="outline" size="sm">
-    Hover me
-  </Button>
-</Tooltip>`}
+        preview={<TooltipBasicExample />}
+        code={tooltipBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -57,18 +57,8 @@ function TooltipPage() {
         Use the <Code>showArrow</Code> prop to show an arrow on the tooltip.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Tooltip showArrow content="This is the tooltip content">
-            <Button variant="outline" size="sm">
-              Hover me
-            </Button>
-          </Tooltip>
-        }
-        code={`<Tooltip showArrow content="This is the tooltip content">
-  <Button variant="outline" size="sm">
-    Hover me
-  </Button>
-</Tooltip>`}
+        preview={<TooltipArrowExample />}
+        code={tooltipArrowCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Placement
@@ -78,24 +68,8 @@ function TooltipPage() {
         of the tooltip.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Tooltip
-            positioning={{ placement: "right-end" }}
-            content="This is the tooltip content"
-          >
-            <Button variant="outline" size="sm">
-              Hover me
-            </Button>
-          </Tooltip>
-        }
-        code={`<Tooltip
-  positioning={{ placement: "right-end" }}
-  content="This is the tooltip content"
->
-  <Button variant="outline" size="sm">
-    Hover me
-  </Button>
-</Tooltip>`}
+        preview={<TooltipPlacementExample />}
+        code={tooltipPlacementCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Offset
@@ -105,24 +79,8 @@ function TooltipPage() {
         tooltip.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Tooltip
-            positioning={{ offset: { mainAxis: 4, crossAxis: 4 } }}
-            content="This is the tooltip content"
-          >
-            <Button variant="outline" size="sm">
-              Hover me
-            </Button>
-          </Tooltip>
-        }
-        code={`<Tooltip
-  positioning={{ offset: { mainAxis: 4, crossAxis: 4 } }}
-  content="This is the tooltip content"
->
-  <Button variant="outline" size="sm">
-    Hover me
-  </Button>
-</Tooltip>`}
+        preview={<TooltipOffsetExample />}
+        code={tooltipOffsetCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Delay
@@ -132,26 +90,8 @@ function TooltipPage() {
         change the delay of the tooltip.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Tooltip
-            openDelay={500}
-            closeDelay={100}
-            content="This is the tooltip content"
-          >
-            <Button variant="outline" size="sm">
-              Delay (open: 500ms, close: 100ms)
-            </Button>
-          </Tooltip>
-        }
-        code={`<Tooltip
-  openDelay={500}
-  closeDelay={100}
-  content="This is the tooltip content"
->
-  <Button variant="outline" size="sm">
-    Delay (open: 500ms, close: 100ms)
-  </Button>
-</Tooltip>`}
+        preview={<TooltipDelayExample />}
+        code={tooltipDelayCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Interactive
@@ -161,18 +101,8 @@ function TooltipPage() {
         interacting with its content.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Tooltip interactive content="This is the tooltip content">
-            <Button variant="outline" size="sm">
-              Hover me
-            </Button>
-          </Tooltip>
-        }
-        code={`<Tooltip interactive content="This is the tooltip content">
-  <Button variant="outline" size="sm">
-    Hover me
-  </Button>
-</Tooltip>`}
+        preview={<TooltipInteractiveExample />}
+        code={tooltipInteractiveCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Disable
@@ -182,18 +112,8 @@ function TooltipPage() {
         disabled, the tooltip will not be shown.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Tooltip disabled content="This is the tooltip content">
-            <Button variant="outline" size="sm">
-              Hover me
-            </Button>
-          </Tooltip>
-        }
-        code={`<Tooltip disabled content="This is the tooltip content">
-  <Button variant="outline" size="sm">
-    Hover me
-  </Button>
-</Tooltip>`}
+        preview={<TooltipDisableExample />}
+        code={tooltipDisableCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         With Avatar
@@ -204,26 +124,8 @@ function TooltipPage() {
         <Code>Avatar</Code> component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Tooltip
-            ids={{ trigger: avatarId }}
-            content="Segun Adebayo is online"
-          >
-            <Avatar
-              ids={{ root: avatarId }}
-              src="https://bit.ly/sage-adebayo"
-            />
-          </Tooltip>
-        }
-        code={`<Tooltip
-  ids={{ trigger: avatarId }}
-  content="Segun Adebayo is online"
->
-  <Avatar
-    ids={{ root: avatarId }}
-    src="https://bit.ly/sage-adebayo"
-  />
-</Tooltip>`}
+        preview={<TooltipWithAvatarExample />}
+        code={tooltipWithAvatarCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         With Checkbox
@@ -233,20 +135,8 @@ function TooltipPage() {
         with a<Code>Checkbox</Code> component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Tooltip
-            ids={{ trigger: checkboxId }}
-            content="This is the tooltip content"
-          >
-            <Checkbox ids={{ root: checkboxId }} label="Welcome" />
-          </Tooltip>
-        }
-        code={`<Tooltip
-  ids={{ trigger: checkboxId }}
-  content="This is the tooltip content"
->
-  <Checkbox ids={{ root: checkboxId }} label="Welcome" />
-</Tooltip>`}
+        preview={<TooltipWithCheckboxExample />}
+        code={tooltipWithCheckboxCode}
       />
     </>
   );

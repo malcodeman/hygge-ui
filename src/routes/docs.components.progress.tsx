@@ -1,9 +1,20 @@
 import { Heading } from "hygge-ui/heading";
-import { Progress } from "hygge-ui/progress";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { ProgressBasicExample } from "examples/progress/basic";
+import progressBasicCode from "examples/progress/basic?raw";
+import { ProgressSizesExample } from "examples/progress/sizes";
+import progressSizesCode from "examples/progress/sizes?raw";
+import { ProgressColorExample } from "examples/progress/color";
+import progressColorCode from "examples/progress/color?raw";
+import { ProgressLabelExample } from "examples/progress/label";
+import progressLabelCode from "examples/progress/label?raw";
+import { ProgressValueTextExample } from "examples/progress/value-text";
+import progressValueTextCode from "examples/progress/value-text?raw";
+import { ProgressIndeterminateExample } from "examples/progress/indeterminate";
+import progressIndeterminateCode from "examples/progress/indeterminate?raw";
 
 export const Route = createFileRoute("/docs/components/progress")({
   component: ProgressPage,
@@ -27,8 +38,8 @@ function ProgressPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={<Progress value={50} className="max-w-xs" />}
-        code={`<Progress value={50} className="max-w-xs" />`}
+        preview={<ProgressBasicExample />}
+        code={progressBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -40,22 +51,8 @@ function ProgressPage() {
         Use the <Code>size</Code> prop to change the size of the progress bar.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex max-w-xs flex-col gap-2">
-            <Progress size="xs" value={50} />
-            <Progress size="sm" value={50} />
-            <Progress size="md" value={50} />
-            <Progress size="lg" value={50} />
-            <Progress size="xl" value={50} />
-          </div>
-        }
-        code={`<div className="flex max-w-xs flex-col gap-2">
-  <Progress size="xs" value={50} />
-  <Progress size="sm" value={50} />
-  <Progress size="md" value={50} />
-  <Progress size="lg" value={50} />
-  <Progress size="xl" value={50} />
-</div>`}
+        preview={<ProgressSizesExample />}
+        code={progressSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Color
@@ -65,32 +62,8 @@ function ProgressPage() {
         progress bar.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="grid grid-cols-[8ch_1fr] items-center gap-y-2">
-            <Text>gray</Text>
-            <Progress colorPalette="gray" value={50} className="w-32" />
-            <Text>orange</Text>
-            <Progress colorPalette="orange" value={50} className="w-32" />
-            <Text>teal</Text>
-            <Progress colorPalette="teal" value={50} className="w-32" />
-            <Text>green</Text>
-            <Progress colorPalette="green" value={50} className="w-32" />
-            <Text>red</Text>
-            <Progress colorPalette="red" value={50} className="w-32" />
-          </div>
-        }
-        code={`<div className="grid grid-cols-[8ch_1fr] items-center gap-y-2">
-  <Text>gray</Text>
-  <Progress colorPalette="gray" value={50} className="w-32" />
-  <Text>orange</Text>
-  <Progress colorPalette="orange" value={50} className="w-32" />
-  <Text>teal</Text>
-  <Progress colorPalette="teal" value={50} className="w-32" />
-  <Text>green</Text>
-  <Progress colorPalette="green" value={50} className="w-32" />
-  <Text>red</Text>
-  <Progress colorPalette="red" value={50} className="w-32" />
-</div>`}
+        preview={<ProgressColorExample />}
+        code={progressColorCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Label
@@ -99,8 +72,8 @@ function ProgressPage() {
         Use the <Code>label</Code> prop to add a label to the progress bar.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Progress label="Usage" value={40} className="max-w-xs" />}
-        code={`<Progress label="Usage" value={40} className="max-w-xs" />`}
+        preview={<ProgressLabelExample />}
+        code={progressLabelCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Value Text
@@ -110,8 +83,8 @@ function ProgressPage() {
         progress bar.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Progress showValueText value={40} className="max-w-xs" />}
-        code={`<Progress showValueText value={40} className="max-w-xs" />`}
+        preview={<ProgressValueTextExample />}
+        code={progressValueTextCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Indeterminate
@@ -121,8 +94,8 @@ function ProgressPage() {
         bar.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Progress value={null} className="max-w-xs" />}
-        code={`<Progress value={null} className="max-w-xs" />`}
+        preview={<ProgressIndeterminateExample />}
+        code={progressIndeterminateCode}
       />
     </>
   );

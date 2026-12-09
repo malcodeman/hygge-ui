@@ -1,8 +1,8 @@
-import { Button } from "hygge-ui/button";
-import { toaster } from "hygge-ui/toast";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { ToastBasicExample } from "examples/toast/basic";
+import toastBasicCode from "examples/toast/basic?raw";
 
 export const Route = createFileRoute("/docs/components/toast")({
   component: ToastPage,
@@ -25,32 +25,8 @@ function ToastPage() {
         className="mb-2"
       />
       <PagePreviewCodeTabs
-        preview={
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() =>
-              toaster.create({
-                description: "File saved successfully",
-                type: "info",
-              })
-            }
-          >
-            Show Toast
-          </Button>
-        }
-        code={`<Button
-  variant="outline"
-  size="sm"
-  onClick={() =>
-    toaster.create({
-      description: "File saved successfully",
-      type: "info",
-    })
-  }
->
-  Show Toast
-</Button>`}
+        preview={<ToastBasicExample />}
+        code={toastBasicCode}
       />
     </>
   );

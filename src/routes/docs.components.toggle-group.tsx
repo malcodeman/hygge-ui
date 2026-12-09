@@ -3,16 +3,14 @@ import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
-import { ToggleGroupItem, ToggleGroupRoot } from "hygge-ui/toggle-group";
-import {
-  LuAlignCenter,
-  LuAlignLeft,
-  LuAlignRight,
-  LuAlignJustify,
-  LuBold,
-  LuItalic,
-  LuUnderline,
-} from "react-icons/lu";
+import { ToggleGroupBasicExample } from "examples/toggle-group/basic";
+import toggleGroupBasicCode from "examples/toggle-group/basic?raw";
+import { ToggleGroupSizesExample } from "examples/toggle-group/sizes";
+import toggleGroupSizesCode from "examples/toggle-group/sizes?raw";
+import { ToggleGroupDisabledExample } from "examples/toggle-group/disabled";
+import toggleGroupDisabledCode from "examples/toggle-group/disabled?raw";
+import { ToggleGroupMultipleExample } from "examples/toggle-group/multiple";
+import toggleGroupMultipleCode from "examples/toggle-group/multiple?raw";
 
 export const Route = createFileRoute("/docs/components/toggle-group")({
   component: ToggleGroupPage,
@@ -29,36 +27,8 @@ function ToggleGroupPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <ToggleGroupRoot>
-            <ToggleGroupItem value="left">
-              <LuAlignLeft size={16} />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="center">
-              <LuAlignCenter size={16} />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="right">
-              <LuAlignRight size={16} />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="justify">
-              <LuAlignJustify size={16} />
-            </ToggleGroupItem>
-          </ToggleGroupRoot>
-        }
-        code={`<ToggleGroupRoot>
-  <ToggleGroupItem value="left">
-    <LuAlignLeft size={16} />
-  </ToggleGroupItem>
-  <ToggleGroupItem value="center">
-    <LuAlignCenter size={16} />
-  </ToggleGroupItem>
-  <ToggleGroupItem value="right">
-    <LuAlignRight size={16} />
-  </ToggleGroupItem>
-  <ToggleGroupItem value="justify">
-    <LuAlignJustify size={16} />
-  </ToggleGroupItem>
-</ToggleGroupRoot>`}
+        preview={<ToggleGroupBasicExample />}
+        code={toggleGroupBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -70,122 +40,8 @@ function ToggleGroupPage() {
         Use the <Code>size</Code> prop to change the size of the toggle group.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col items-start gap-2">
-            <ToggleGroupRoot size="xs">
-              <ToggleGroupItem value="left">
-                <LuAlignLeft size={16} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="center">
-                <LuAlignCenter size={16} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="right">
-                <LuAlignRight size={16} />
-              </ToggleGroupItem>
-            </ToggleGroupRoot>
-            <ToggleGroupRoot size="sm">
-              <ToggleGroupItem value="left">
-                <LuAlignLeft size={16} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="center">
-                <LuAlignCenter size={16} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="right">
-                <LuAlignRight size={16} />
-              </ToggleGroupItem>
-            </ToggleGroupRoot>
-            <ToggleGroupRoot size="md">
-              <ToggleGroupItem value="left">
-                <LuAlignLeft size={16} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="center">
-                <LuAlignCenter size={16} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="right">
-                <LuAlignRight size={16} />
-              </ToggleGroupItem>
-            </ToggleGroupRoot>
-            <ToggleGroupRoot size="lg">
-              <ToggleGroupItem value="left">
-                <LuAlignLeft size={16} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="center">
-                <LuAlignCenter size={16} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="right">
-                <LuAlignRight size={16} />
-              </ToggleGroupItem>
-            </ToggleGroupRoot>
-            <ToggleGroupRoot size="xl">
-              <ToggleGroupItem value="left">
-                <LuAlignLeft size={16} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="center">
-                <LuAlignCenter size={16} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="right">
-                <LuAlignRight size={16} />
-              </ToggleGroupItem>
-            </ToggleGroupRoot>
-          </div>
-        }
-        code={`<div className="flex flex-col items-start gap-2">
-  <ToggleGroupRoot size="xs">
-    <ToggleGroupItem value="left">
-      <LuAlignLeft size={16} />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="center">
-      <LuAlignCenter size={16} />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="right">
-      <LuAlignRight size={16} />
-    </ToggleGroupItem>
-  </ToggleGroupRoot>
-  <ToggleGroupRoot size="sm">
-    <ToggleGroupItem value="left">
-      <LuAlignLeft size={16} />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="center">
-      <LuAlignCenter size={16} />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="right">
-      <LuAlignRight size={16} />
-    </ToggleGroupItem>
-  </ToggleGroupRoot>
-  <ToggleGroupRoot size="md">
-    <ToggleGroupItem value="left">
-      <LuAlignLeft size={16} />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="center">
-      <LuAlignCenter size={16} />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="right">
-      <LuAlignRight size={16} />
-    </ToggleGroupItem>
-  </ToggleGroupRoot>
-  <ToggleGroupRoot size="lg">
-    <ToggleGroupItem value="left">
-      <LuAlignLeft size={16} />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="center">
-      <LuAlignCenter size={16} />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="right">
-      <LuAlignRight size={16} />
-    </ToggleGroupItem>
-  </ToggleGroupRoot>
-  <ToggleGroupRoot size="xl">
-    <ToggleGroupItem value="left">
-      <LuAlignLeft size={16} />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="center">
-      <LuAlignCenter size={16} />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="right">
-      <LuAlignRight size={16} />
-    </ToggleGroupItem>
-  </ToggleGroupRoot>
-</div>`}
+        preview={<ToggleGroupSizesExample />}
+        code={toggleGroupSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Disabled
@@ -194,30 +50,8 @@ function ToggleGroupPage() {
         Use the <Code>disabled</Code> prop to disable the toggle group.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <ToggleGroupRoot disabled>
-            <ToggleGroupItem value="left">
-              <LuAlignLeft size={16} />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="center">
-              <LuAlignCenter size={16} />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="right">
-              <LuAlignRight size={16} />
-            </ToggleGroupItem>
-          </ToggleGroupRoot>
-        }
-        code={`<ToggleGroupRoot disabled>
-  <ToggleGroupItem value="left">
-    <LuAlignLeft size={16} />
-  </ToggleGroupItem>
-  <ToggleGroupItem value="center">
-    <LuAlignCenter size={16} />
-  </ToggleGroupItem>
-  <ToggleGroupItem value="right">
-    <LuAlignRight size={16} />
-  </ToggleGroupItem>
-</ToggleGroupRoot>`}
+        preview={<ToggleGroupDisabledExample />}
+        code={toggleGroupDisabledCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Multiple
@@ -226,30 +60,8 @@ function ToggleGroupPage() {
         Use the <Code>multiple</Code> prop to allow multiple selections.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <ToggleGroupRoot multiple>
-            <ToggleGroupItem value="bold">
-              <LuBold size={16} />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="italic">
-              <LuItalic size={16} />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="underline">
-              <LuUnderline size={16} />
-            </ToggleGroupItem>
-          </ToggleGroupRoot>
-        }
-        code={`<ToggleGroupRoot multiple>
-  <ToggleGroupItem value="bold">
-    <LuBold size={16} />
-  </ToggleGroupItem>
-  <ToggleGroupItem value="italic">
-    <LuItalic size={16} />
-  </ToggleGroupItem>
-  <ToggleGroupItem value="underline">
-    <LuUnderline size={16} />
-  </ToggleGroupItem>
-</ToggleGroupRoot>`}
+        preview={<ToggleGroupMultipleExample />}
+        code={toggleGroupMultipleCode}
       />
     </>
   );
