@@ -1,10 +1,26 @@
-import { Avatar } from "hygge-ui/avatar";
 import { Heading } from "hygge-ui/heading";
-import { Rating } from "hygge-ui/rating";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { RatingBasicExample } from "examples/rating/basic";
+import ratingBasicCode from "examples/rating/basic?raw";
+import { RatingDefaultValueExample } from "examples/rating/default-value";
+import ratingDefaultValueCode from "examples/rating/default-value?raw";
+import { RatingSizesExample } from "examples/rating/sizes";
+import ratingSizesCode from "examples/rating/sizes?raw";
+import { RatingReadOnlyExample } from "examples/rating/read-only";
+import ratingReadOnlyCode from "examples/rating/read-only?raw";
+import { RatingLabelExample } from "examples/rating/label";
+import ratingLabelCode from "examples/rating/label?raw";
+import { RatingLabelPositionExample } from "examples/rating/label-position";
+import ratingLabelPositionCode from "examples/rating/label-position?raw";
+import { RatingHalfStartExample } from "examples/rating/half-start";
+import ratingHalfStartCode from "examples/rating/half-start?raw";
+import { RatingColorExample } from "examples/rating/color";
+import ratingColorCode from "examples/rating/color?raw";
+import { RatingTestimonialExample } from "examples/rating/testimonial";
+import ratingTestimonialCode from "examples/rating/testimonial?raw";
 
 export const Route = createFileRoute("/docs/components/rating")({
   component: RatingPage,
@@ -27,7 +43,10 @@ function RatingPage() {
         className="mb-2"
         verified
       />
-      <PagePreviewCodeTabs preview={<Rating />} code={`<Rating />`} />
+      <PagePreviewCodeTabs
+        preview={<RatingBasicExample />}
+        code={ratingBasicCode}
+      />
       <Heading level={2} className="mt-10 mb-2">
         Examples
       </Heading>
@@ -35,8 +54,8 @@ function RatingPage() {
         Basic
       </Heading>
       <PagePreviewCodeTabs
-        preview={<Rating count={5} defaultValue={3} />}
-        code={`<Rating count={5} defaultValue={3} />`}
+        preview={<RatingDefaultValueExample />}
+        code={ratingDefaultValueCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Sizes
@@ -46,22 +65,8 @@ function RatingPage() {
         component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Rating size="xs" />
-            <Rating size="sm" />
-            <Rating size="md" />
-            <Rating size="lg" />
-            <Rating size="xl" />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Rating size="xs" />
-  <Rating size="sm" />
-  <Rating size="md" />
-  <Rating size="lg" />
-  <Rating size="xl" />
-</div>`}
+        preview={<RatingSizesExample />}
+        code={ratingSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         ReadOnly
@@ -71,8 +76,8 @@ function RatingPage() {
         read-only.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Rating readOnly count={5} defaultValue={3} />}
-        code={`<Rating readOnly count={5} defaultValue={3} />`}
+        preview={<RatingReadOnlyExample />}
+        code={ratingReadOnlyCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Label
@@ -81,8 +86,8 @@ function RatingPage() {
         Use the <Code>label</Code> prop to add a label to the rating component.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Rating label="Rating" count={5} defaultValue={3} />}
-        code={`<Rating label="Rating" count={5} defaultValue={3} />`}
+        preview={<RatingLabelExample />}
+        code={ratingLabelCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Label Position
@@ -91,8 +96,8 @@ function RatingPage() {
         Here&apos;s an example of how to change the label position to the right.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Rating label="Rating" labelPlacement="end" />}
-        code={`<Rating label="Rating" labelPlacement="end" />`}
+        preview={<RatingLabelPositionExample />}
+        code={ratingLabelPositionCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Half Start
@@ -101,8 +106,8 @@ function RatingPage() {
         Use the <Code>allowHalf</Code> prop to allow half-star ratings.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Rating allowHalf count={5} defaultValue={3.5} />}
-        code={`<Rating allowHalf count={5} defaultValue={3.5} />`}
+        preview={<RatingHalfStartExample />}
+        code={ratingHalfStartCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Color
@@ -112,32 +117,8 @@ function RatingPage() {
         rating.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="grid grid-cols-[8ch_1fr] items-center gap-y-2">
-            <Text>gray</Text>
-            <Rating colorPalette="gray" count={5} defaultValue={3} />
-            <Text>orange</Text>
-            <Rating colorPalette="orange" count={5} defaultValue={3} />
-            <Text>teal</Text>
-            <Rating colorPalette="teal" count={5} defaultValue={3} />
-            <Text>green</Text>
-            <Rating colorPalette="green" count={5} defaultValue={3} />
-            <Text>red</Text>
-            <Rating colorPalette="red" count={5} defaultValue={3} />
-          </div>
-        }
-        code={`<div className="grid grid-cols-[8ch_1fr] items-center gap-y-2">
-  <Text>gray</Text>
-  <Rating colorPalette="gray" count={5} defaultValue={3} />
-  <Text>orange</Text>
-  <Rating colorPalette="orange" count={5} defaultValue={3} />
-  <Text>teal</Text>
-  <Rating colorPalette="teal" count={5} defaultValue={3} />
-  <Text>green</Text>
-  <Rating colorPalette="green" count={5} defaultValue={3} />
-  <Text>red</Text>
-  <Rating colorPalette="red" count={5} defaultValue={3} />
-</div>`}
+        preview={<RatingColorExample />}
+        code={ratingColorCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Testimonial
@@ -146,41 +127,8 @@ function RatingPage() {
         Use the rating component to show testimonials.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex max-w-sm flex-col gap-2">
-            <Rating count={5} defaultValue={5} readOnly colorPalette="orange" />
-            <Text className="text-fg-default">
-              Amer is a great software engineer. He is very professional and
-              knowledgeable.
-            </Text>
-            <div className="flex items-center gap-2">
-              <Avatar
-                src="https://randomuser.me/api/portraits/men/70.jpg"
-                size="md"
-              />
-              <div>
-                <Text className="text-fg-default">Matthew Jones</Text>
-                <Text>CTO, Company</Text>
-              </div>
-            </div>
-          </div>
-        }
-        code={`<div className="flex max-w-sm flex-col gap-2">
-  <Rating count={5} defaultValue={5} readOnly colorPalette="orange" />
-  <Text className="text-fg-default">
-    Amer is a great software engineer. He is very professional and knowledgeable.
-  </Text>
-  <div className="flex items-center gap-2">
-    <Avatar
-      src="https://randomuser.me/api/portraits/men/70.jpg"
-      size="md"
-    />
-    <div>
-      <Text className="text-fg-default">Matthew Jones</Text>
-      <Text>CTO, Company</Text>
-    </div>
-  </div>
-</div>`}
+        preview={<RatingTestimonialExample />}
+        code={ratingTestimonialCode}
       />
     </>
   );

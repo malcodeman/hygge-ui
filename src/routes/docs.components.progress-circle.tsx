@@ -1,9 +1,18 @@
 import { Heading } from "hygge-ui/heading";
-import { ProgressCircle } from "hygge-ui/progress-circle";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { ProgressCircleBasicExample } from "examples/progress-circle/basic";
+import progressCircleBasicCode from "examples/progress-circle/basic?raw";
+import { ProgressCircleSizesExample } from "examples/progress-circle/sizes";
+import progressCircleSizesCode from "examples/progress-circle/sizes?raw";
+import { ProgressCircleColorExample } from "examples/progress-circle/color";
+import progressCircleColorCode from "examples/progress-circle/color?raw";
+import { ProgressCircleValueTextExample } from "examples/progress-circle/value-text";
+import progressCircleValueTextCode from "examples/progress-circle/value-text?raw";
+import { ProgressCircleIndeterminateExample } from "examples/progress-circle/indeterminate";
+import progressCircleIndeterminateCode from "examples/progress-circle/indeterminate?raw";
 
 export const Route = createFileRoute("/docs/components/progress-circle")({
   component: ProgressCirclePage,
@@ -27,8 +36,8 @@ function ProgressCirclePage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={<ProgressCircle value={75} />}
-        code={`<ProgressCircle value={75} />`}
+        preview={<ProgressCircleBasicExample />}
+        code={progressCircleBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -40,22 +49,8 @@ function ProgressCirclePage() {
         Use the <Code>size</Code> prop to change the size of the progress bar.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex items-center gap-10">
-            <ProgressCircle size="xs" value={30} />
-            <ProgressCircle size="sm" value={30} />
-            <ProgressCircle size="md" value={30} />
-            <ProgressCircle size="lg" value={30} />
-            <ProgressCircle size="xl" value={30} />
-          </div>
-        }
-        code={`<div className="flex items-center gap-10">
-  <ProgressCircle size="xs" value={30} />
-  <ProgressCircle size="sm" value={30} />
-  <ProgressCircle size="md" value={30} />
-  <ProgressCircle size="lg" value={30} />
-  <ProgressCircle size="xl" value={30} />
-</div>`}
+        preview={<ProgressCircleSizesExample />}
+        code={progressCircleSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Color
@@ -65,32 +60,8 @@ function ProgressCirclePage() {
         progress circle.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="grid grid-cols-[8ch_1fr] items-center gap-y-2">
-            <Text>gray</Text>
-            <ProgressCircle colorPalette="gray" value={30} />
-            <Text>orange</Text>
-            <ProgressCircle colorPalette="orange" value={30} />
-            <Text>teal</Text>
-            <ProgressCircle colorPalette="teal" value={30} />
-            <Text>green</Text>
-            <ProgressCircle colorPalette="green" value={30} />
-            <Text>red</Text>
-            <ProgressCircle colorPalette="red" value={30} />
-          </div>
-        }
-        code={`<div className="grid grid-cols-[8ch_1fr] items-center gap-y-2">
-  <Text>gray</Text>
-  <ProgressCircle colorPalette="gray" value={30} />
-  <Text>orange</Text>
-  <ProgressCircle colorPalette="orange" value={30} />
-  <Text>teal</Text>
-  <ProgressCircle colorPalette="teal" value={30} />
-  <Text>green</Text>
-  <ProgressCircle colorPalette="green" value={30} />
-  <Text>red</Text>
-  <ProgressCircle colorPalette="red" value={30} />
-</div>`}
+        preview={<ProgressCircleColorExample />}
+        code={progressCircleColorCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Value Text
@@ -100,8 +71,8 @@ function ProgressCirclePage() {
         progress bar.
       </Text>
       <PagePreviewCodeTabs
-        preview={<ProgressCircle showValueText value={5} />}
-        code={`<ProgressCircle showValueText value={5} />`}
+        preview={<ProgressCircleValueTextExample />}
+        code={progressCircleValueTextCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Indeterminate
@@ -111,8 +82,8 @@ function ProgressCirclePage() {
         bar.
       </Text>
       <PagePreviewCodeTabs
-        preview={<ProgressCircle value={null} />}
-        code={`<ProgressCircle value={null} />`}
+        preview={<ProgressCircleIndeterminateExample />}
+        code={progressCircleIndeterminateCode}
       />
     </>
   );

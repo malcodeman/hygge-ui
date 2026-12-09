@@ -1,9 +1,12 @@
 import { Heading } from "hygge-ui/heading";
-import { PasswordInput } from "hygge-ui/password-input";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { PasswordInputBasicExample } from "examples/password-input/basic";
+import passwordInputBasicCode from "examples/password-input/basic?raw";
+import { PasswordInputSizesExample } from "examples/password-input/sizes";
+import passwordInputSizesCode from "examples/password-input/sizes?raw";
 
 export const Route = createFileRoute("/docs/components/password-input")({
   component: PasswordInputPage,
@@ -27,8 +30,8 @@ function PasswordInputPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={<PasswordInput />}
-        code={`<PasswordInput />`}
+        preview={<PasswordInputBasicExample />}
+        code={passwordInputBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -40,22 +43,8 @@ function PasswordInputPage() {
         Use the <Code>size</Code> prop to change the size of the input.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <PasswordInput size="xs" />
-            <PasswordInput size="sm" />
-            <PasswordInput size="md" />
-            <PasswordInput size="lg" />
-            <PasswordInput size="xl" />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <PasswordInput size="xs" />
-  <PasswordInput size="sm" />
-  <PasswordInput size="md" />
-  <PasswordInput size="lg" />
-  <PasswordInput size="xl" />
-</div>`}
+        preview={<PasswordInputSizesExample />}
+        code={passwordInputSizesCode}
       />
       <Text>
         The password input sizes are mapped to the <Code>Input</Code> component

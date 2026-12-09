@@ -1,10 +1,20 @@
-import { Button } from "hygge-ui/button";
 import { Heading } from "hygge-ui/heading";
-import { QrCode, QrCodeDownloadTrigger } from "hygge-ui/qr-code";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { QrCodeBasicExample } from "examples/qr-code/basic";
+import qrCodeBasicCode from "examples/qr-code/basic?raw";
+import { QrCodeSizesExample } from "examples/qr-code/sizes";
+import qrCodeSizesCode from "examples/qr-code/sizes?raw";
+import { QrCodeOverlayExample } from "examples/qr-code/overlay";
+import qrCodeOverlayCode from "examples/qr-code/overlay?raw";
+import { QrCodeFillExample } from "examples/qr-code/fill";
+import qrCodeFillCode from "examples/qr-code/fill?raw";
+import { QrCodeDownloadExample } from "examples/qr-code/download";
+import qrCodeDownloadCode from "examples/qr-code/download?raw";
+import { QrCodeLoadingExample } from "examples/qr-code/loading";
+import qrCodeLoadingCode from "examples/qr-code/loading?raw";
 
 export const Route = createFileRoute("/docs/components/qr-code")({
   component: QrCodePage,
@@ -28,8 +38,8 @@ function QrCodePage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={<QrCode value="https://www.hygge-ui.com" />}
-        code={`<QrCode value="https://www.hygge-ui.com" />`}
+        preview={<QrCodeBasicExample />}
+        code={qrCodeBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -41,26 +51,8 @@ function QrCodePage() {
         Use the <Code>size</Code> prop to change the size of the QR code.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <QrCode size="2xs" value="https://www.hygge-ui.com" />
-            <QrCode size="xs" value="https://www.hygge-ui.com" />
-            <QrCode size="sm" value="https://www.hygge-ui.com" />
-            <QrCode size="md" value="https://www.hygge-ui.com" />
-            <QrCode size="lg" value="https://www.hygge-ui.com" />
-            <QrCode size="xl" value="https://www.hygge-ui.com" />
-            <QrCode size="2xl" value="https://www.hygge-ui.com" />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <QrCode size="2xs" value="https://www.hygge-ui.com" />
-  <QrCode size="xs" value="https://www.hygge-ui.com" />
-  <QrCode size="sm" value="https://www.hygge-ui.com" />
-  <QrCode size="md" value="https://www.hygge-ui.com" />
-  <QrCode size="lg" value="https://www.hygge-ui.com" />
-  <QrCode size="xl" value="https://www.hygge-ui.com" />
-  <QrCode size="2xl" value="https://www.hygge-ui.com" />
-</div>`}
+        preview={<QrCodeSizesExample />}
+        code={qrCodeSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Overlay
@@ -70,20 +62,8 @@ function QrCodePage() {
         code. This is useful when you want to brand the QR code.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <QrCode
-            value="https://www.hygge-ui.com"
-            overlay={
-              <img src="https://ark-ui.com/icon-192.png" alt="Ark UI Logo" />
-            }
-          />
-        }
-        code={`<QrCode
-  value="https://www.hygge-ui.com"
-  overlay={
-    <img src="https://ark-ui.com/icon-192.png" alt="Ark UI Logo" />
-  }
-/>`}
+        preview={<QrCodeOverlayExample />}
+        code={qrCodeOverlayCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Fill
@@ -92,8 +72,8 @@ function QrCodePage() {
         Use the <Code>fill</Code> prop to set the fill color of the QR code.
       </Text>
       <PagePreviewCodeTabs
-        preview={<QrCode value="https://www.hygge-ui.com" fill="#eb5e41" />}
-        code={`<QrCode value="https://www.hygge-ui.com" fill="#eb5e41" />`}
+        preview={<QrCodeFillExample />}
+        code={qrCodeFillCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Download
@@ -102,26 +82,8 @@ function QrCodePage() {
         Use the <Code>QrCodeDownloadTrigger</Code> to download the QR code.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <QrCode value="https://www.hygge-ui.com">
-            <QrCodeDownloadTrigger
-              asChild
-              fileName="qr-code.png"
-              mimeType="image/png"
-            >
-              <Button size="sm">Download</Button>
-            </QrCodeDownloadTrigger>
-          </QrCode>
-        }
-        code={`<QrCode value="https://www.hygge-ui.com">
-  <QrCodeDownloadTrigger
-    asChild
-    fileName="qr-code.png"
-    mimeType="image/png"
-  >
-    <Button size="sm">Download</Button>
-  </QrCodeDownloadTrigger>
-</QrCode>`}
+        preview={<QrCodeDownloadExample />}
+        code={qrCodeDownloadCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Loading
@@ -130,8 +92,8 @@ function QrCodePage() {
         Pass the <Code>loading</Code> prop to show a spinner.
       </Text>
       <PagePreviewCodeTabs
-        preview={<QrCode value="https://www.hygge-ui.com" loading />}
-        code={`<QrCode value="https://www.hygge-ui.com" loading />`}
+        preview={<QrCodeLoadingExample />}
+        code={qrCodeLoadingCode}
       />
     </>
   );

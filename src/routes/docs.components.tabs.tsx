@@ -1,11 +1,18 @@
-import { TabsContent, TabsList, TabsRoot, TabsTrigger } from "hygge-ui/tabs";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
-import { LuFolder, LuSquareCheck, LuUser } from "react-icons/lu";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
-import { useEffect, useState } from "react";
+import { TabsBasicExample } from "examples/tabs/basic";
+import tabsBasicCode from "examples/tabs/basic?raw";
+import { TabsVariantsExample } from "examples/tabs/variants";
+import tabsVariantsCode from "examples/tabs/variants?raw";
+import { TabsLazyMountedExample } from "examples/tabs/lazy-mounted";
+import tabsLazyMountedCode from "examples/tabs/lazy-mounted?raw";
+import { TabsLinksExample } from "examples/tabs/links";
+import tabsLinksCode from "examples/tabs/links?raw";
+import { TabsDisabledTabExample } from "examples/tabs/disabled-tab";
+import tabsDisabledTabCode from "examples/tabs/disabled-tab?raw";
 
 export const Route = createFileRoute("/docs/components/tabs")({
   component: TabsPage,
@@ -18,21 +25,6 @@ export const Route = createFileRoute("/docs/components/tabs")({
   }),
 });
 
-function TickValue() {
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    const intervalId = window.setInterval(() => {
-      setValue((v) => v + 1);
-    }, 1000);
-    return () => {
-      window.clearInterval(intervalId);
-    };
-  }, []);
-
-  return <span>{value}</span>;
-}
-
 function TabsPage() {
   return (
     <>
@@ -44,41 +36,8 @@ function TabsPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <TabsRoot defaultValue="members">
-            <TabsList>
-              <TabsTrigger value="members">
-                <LuUser size={16} />
-                Members
-              </TabsTrigger>
-              <TabsTrigger value="projects">
-                <LuFolder size={16} />
-                Projects
-              </TabsTrigger>
-              <TabsTrigger value="settings">
-                <LuSquareCheck size={16} />
-                Settings
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="members">Manage your team members</TabsContent>
-            <TabsContent value="projects">Manage your projects</TabsContent>
-            <TabsContent value="settings">
-              Manage your tasks for freelancers
-            </TabsContent>
-          </TabsRoot>
-        }
-        code={`<TabsRoot defaultValue="members">
-  <TabsList>
-    <TabsTrigger value="members">Members</TabsTrigger>
-    <TabsTrigger value="projects">Projects</TabsTrigger>
-    <TabsTrigger value="settings">Settings</TabsTrigger>
-  </TabsList>
-  <TabsContent value="members">Manage your team members</TabsContent>
-  <TabsContent value="projects">Manage your projects</TabsContent>
-  <TabsContent value="settings">
-    Manage your tasks for freelancers
-  </TabsContent>
-</TabsRoot>`}
+        preview={<TabsBasicExample />}
+        code={tabsBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -91,144 +50,8 @@ function TabsPage() {
         tabs.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-4">
-            <TabsRoot variant="line" defaultValue="members">
-              <TabsList>
-                <TabsTrigger value="members">
-                  <LuUser size={16} />
-                  Members
-                </TabsTrigger>
-                <TabsTrigger value="projects">
-                  <LuFolder size={16} />
-                  Projects
-                </TabsTrigger>
-                <TabsTrigger value="settings">
-                  <LuSquareCheck size={16} />
-                  Settings
-                </TabsTrigger>
-              </TabsList>
-              <TabsContent value="members">
-                Manage your team members
-              </TabsContent>
-              <TabsContent value="projects">Manage your projects</TabsContent>
-              <TabsContent value="settings">
-                Manage your tasks for freelancers
-              </TabsContent>
-            </TabsRoot>
-            <TabsRoot variant="subtle" defaultValue="members">
-              <TabsList>
-                <TabsTrigger value="members">
-                  <LuUser size={16} />
-                  Members
-                </TabsTrigger>
-                <TabsTrigger value="projects">
-                  <LuFolder size={16} />
-                  Projects
-                </TabsTrigger>
-                <TabsTrigger value="settings">
-                  <LuSquareCheck size={16} />
-                  Settings
-                </TabsTrigger>
-              </TabsList>
-              <TabsContent value="members">
-                Manage your team members
-              </TabsContent>
-              <TabsContent value="projects">Manage your projects</TabsContent>
-              <TabsContent value="settings">
-                Manage your tasks for freelancers
-              </TabsContent>
-            </TabsRoot>
-            <TabsRoot variant="plain" defaultValue="members">
-              <TabsList>
-                <TabsTrigger value="members">
-                  <LuUser size={16} />
-                  Members
-                </TabsTrigger>
-                <TabsTrigger value="projects">
-                  <LuFolder size={16} />
-                  Projects
-                </TabsTrigger>
-                <TabsTrigger value="settings">
-                  <LuSquareCheck size={16} />
-                  Settings
-                </TabsTrigger>
-              </TabsList>
-              <TabsContent value="members">
-                Manage your team members
-              </TabsContent>
-              <TabsContent value="projects">Manage your projects</TabsContent>
-              <TabsContent value="settings">
-                Manage your tasks for freelancers
-              </TabsContent>
-            </TabsRoot>
-          </div>
-        }
-        code={`<div className="flex flex-col gap-4">
-  <TabsRoot variant="line" defaultValue="members">
-    <TabsList>
-      <TabsTrigger value="members">
-        <LuUser size={16} />
-        Members
-      </TabsTrigger>
-      <TabsTrigger value="projects">
-        <LuFolder size={16} />
-        Projects
-      </TabsTrigger>
-      <TabsTrigger value="settings">
-        <LuSquareCheck size={16} />
-        Settings
-      </TabsTrigger>
-    </TabsList>
-    <TabsContent value="members">Manage your team members</TabsContent>
-    <TabsContent value="projects">Manage your projects</TabsContent>
-    <TabsContent value="settings">
-      Manage your tasks for freelancers
-    </TabsContent>
-  </TabsRoot>
-  <TabsRoot variant="subtle" defaultValue="members">
-    <TabsList>
-      <TabsTrigger value="members">
-        <LuUser size={16} />
-        Members
-      </TabsTrigger>
-      <TabsTrigger value="projects">
-        <LuFolder size={16} />
-        Projects
-      </TabsTrigger>
-      <TabsTrigger value="settings">
-        <LuSquareCheck size={16} />
-        Settings
-      </TabsTrigger>
-    </TabsList>
-    <TabsContent value="members">Manage your team members</TabsContent>
-    <TabsContent value="projects">Manage your projects</TabsContent>
-    <TabsContent value="settings">
-      Manage your tasks for freelancers
-    </TabsContent>
-  </TabsRoot>
-  <TabsRoot variant="plain" defaultValue="members">
-    <TabsList>
-      <TabsTrigger value="members">
-        <LuUser size={16} />
-        Members
-      </TabsTrigger>
-      <TabsTrigger value="projects">
-        <LuFolder size={16} />
-        Projects
-      </TabsTrigger>
-      <TabsTrigger value="settings">
-        <LuSquareCheck size={16} />
-        Settings
-      </TabsTrigger>
-    </TabsList>
-    <TabsContent value="members">Manage your team members</TabsContent>
-    <TabsContent value="projects">Manage your projects</TabsContent>
-    <TabsContent value="settings">
-      Manage your tasks for freelancers
-    </TabsContent>
-  </TabsRoot>
-</div>`}
+        preview={<TabsVariantsExample />}
+        code={tabsVariantsCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Lazy Mounted
@@ -239,40 +62,8 @@ function TabsPage() {
         performance optimization.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <TabsRoot lazyMount unmountOnExit defaultValue="tab-1">
-            <TabsList>
-              <TabsTrigger value="tab-1">Tab 1</TabsTrigger>
-              <TabsTrigger value="tab-2">Tab 2</TabsTrigger>
-              <TabsTrigger value="tab-3">Tab 3</TabsTrigger>
-            </TabsList>
-            <TabsContent value="tab-1">
-              Tab 1: Content <TickValue />
-            </TabsContent>
-            <TabsContent value="tab-2">
-              Tab 2: Content <TickValue />
-            </TabsContent>
-            <TabsContent value="tab-3">
-              Tab 3: Content <TickValue />
-            </TabsContent>
-          </TabsRoot>
-        }
-        code={`<TabsRoot lazyMount unmountOnExit defaultValue="tab-1">
-  <TabsList>
-    <TabsTrigger value="tab-1">Tab 1</TabsTrigger>
-    <TabsTrigger value="tab-2">Tab 2</TabsTrigger>
-    <TabsTrigger value="tab-3">Tab 3</TabsTrigger>
-  </TabsList>
-  <TabsContent value="tab-1">
-    Tab 1: Content <TickValue />
-  </TabsContent>
-  <TabsContent value="tab-2">
-    Tab 2: Content <TickValue />
-  </TabsContent>
-  <TabsContent value="tab-3">
-    Tab 3: Content <TickValue />
-  </TabsContent>
-</TabsRoot>`}
+        preview={<TabsLazyMountedExample />}
+        code={tabsLazyMountedCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Links
@@ -283,32 +74,8 @@ function TabsPage() {
         will be navigated to.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <TabsRoot defaultValue="members">
-            <TabsList>
-              <TabsTrigger value="members" asChild>
-                <a href="#members">Members</a>
-              </TabsTrigger>
-              <TabsTrigger value="projects" asChild>
-                <a href="#projects">Projects</a>
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="members">Manage your team members</TabsContent>
-            <TabsContent value="projects">Manage your projects</TabsContent>
-          </TabsRoot>
-        }
-        code={`<TabsRoot defaultValue="members">
-  <TabsList>
-    <TabsTrigger value="members" asChild>
-      <a href="#members">Members</a>
-    </TabsTrigger>
-    <TabsTrigger value="projects" asChild>
-      <a href="#projects">Projects</a>
-    </TabsTrigger>
-  </TabsList>
-  <TabsContent value="members">Manage your team members</TabsContent>
-  <TabsContent value="projects">Manage your projects</TabsContent>
-</TabsRoot>`}
+        preview={<TabsLinksExample />}
+        code={tabsLinksCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Disabled Tab
@@ -318,40 +85,8 @@ function TabsPage() {
         component to disable a tab.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <TabsRoot defaultValue="members">
-            <TabsList>
-              <TabsTrigger value="members">
-                <LuUser size={16} />
-                Members
-              </TabsTrigger>
-              <TabsTrigger disabled value="projects">
-                <LuFolder size={16} />
-                Projects
-              </TabsTrigger>
-              <TabsTrigger value="settings">
-                <LuSquareCheck size={16} />
-                Settings
-              </TabsTrigger>
-            </TabsList>
-          </TabsRoot>
-        }
-        code={`<TabsRoot defaultValue="members">
-  <TabsList>
-    <TabsTrigger value="members">
-      <LuUser size={16} />
-      Members
-    </TabsTrigger>
-    <TabsTrigger disabled value="projects">
-      <LuFolder size={16} />
-      Projects
-    </TabsTrigger>
-    <TabsTrigger value="settings">
-      <LuSquareCheck size={16} />
-      Settings
-    </TabsTrigger>
-  </TabsList>
-</TabsRoot>`}
+        preview={<TabsDisabledTabExample />}
+        code={tabsDisabledTabCode}
       />
     </>
   );

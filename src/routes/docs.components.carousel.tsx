@@ -1,20 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
-import {
-  CarouselControl,
-  CarouselIndicator,
-  CarouselIndicatorGroup,
-  CarouselIndicators,
-  CarouselItem,
-  CarouselItemGroup,
-  CarouselNextTrigger,
-  CarouselPrevTrigger,
-  CarouselRoot,
-} from "hygge-ui/carousel";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
-import { LuClock, LuMouse, LuMoveHorizontal } from "react-icons/lu";
+import { CarouselBasicExample } from "examples/carousel/basic";
+import carouselBasicCode from "examples/carousel/basic?raw";
+import { CarouselIndicatorsExample } from "examples/carousel/indicators";
+import carouselIndicatorsCode from "examples/carousel/indicators?raw";
+import { CarouselThumbnailIndicatorsExample } from "examples/carousel/thumbnail-indicators";
+import carouselThumbnailIndicatorsCode from "examples/carousel/thumbnail-indicators?raw";
+import { CarouselSpacingExample } from "examples/carousel/spacing";
+import carouselSpacingCode from "examples/carousel/spacing?raw";
+import { CarouselVerticalExample } from "examples/carousel/vertical";
+import carouselVerticalCode from "examples/carousel/vertical?raw";
+import { CarouselMouseDragExample } from "examples/carousel/mouse-drag";
+import carouselMouseDragCode from "examples/carousel/mouse-drag?raw";
+import { CarouselAutoplayExample } from "examples/carousel/autoplay";
+import carouselAutoplayCode from "examples/carousel/autoplay?raw";
 
 export const Route = createFileRoute("/docs/components/carousel")({
   component: CarouselPage,
@@ -28,14 +30,6 @@ export const Route = createFileRoute("/docs/components/carousel")({
 });
 
 function CarouselPage() {
-  const images = [
-    { src: "https://picsum.photos/seed/1/500/300", alt: "Nature landscape" },
-    { src: "https://picsum.photos/seed/2/500/300", alt: "City skyline" },
-    { src: "https://picsum.photos/seed/3/500/300", alt: "Mountain view" },
-    { src: "https://picsum.photos/seed/4/500/300", alt: "Ocean sunset" },
-    { src: "https://picsum.photos/seed/5/500/300", alt: "Forest path" },
-  ];
-
   return (
     <>
       <PageHeader
@@ -46,48 +40,8 @@ function CarouselPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <CarouselRoot slideCount={images.length}>
-            <CarouselItemGroup>
-              {images.map((image, index) => (
-                <CarouselItem key={index} index={index}>
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className="h-full w-full object-cover"
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselItemGroup>
-            <CarouselControl>
-              <CarouselPrevTrigger />
-              <CarouselIndicators />
-              <CarouselNextTrigger />
-            </CarouselControl>
-          </CarouselRoot>
-        }
-        code={`<CarouselRoot slideCount={images.length}>
-  <CarouselItemGroup>
-    {images.map((image, index) => (
-      <CarouselItem key={index} index={index}>
-        <img
-          src={image.src}
-          alt={image.alt}
-          className="h-full w-full object-cover"
-        />
-      </CarouselItem>
-    ))}
-  </CarouselItemGroup>
-  <CarouselControl>
-    <CarouselPrevTrigger />
-    <CarouselIndicatorGroup>
-      {images.map((_, index) => (
-        <CarouselIndicator key={index} index={index} />
-      ))}
-    </CarouselIndicatorGroup>
-    <CarouselNextTrigger />
-  </CarouselControl>
-</CarouselRoot>`}
+        preview={<CarouselBasicExample />}
+        code={carouselBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -101,40 +55,8 @@ function CarouselPage() {
         to specific slides.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <CarouselRoot slideCount={images.length}>
-            <CarouselItemGroup>
-              {images.map((image, index) => (
-                <CarouselItem key={index} index={index}>
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className="h-full w-full object-cover"
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselItemGroup>
-            <CarouselControl>
-              <CarouselIndicators />
-            </CarouselControl>
-          </CarouselRoot>
-        }
-        code={`<CarouselRoot slideCount={images.length}>
-  <CarouselItemGroup>
-    {images.map((image, index) => (
-      <CarouselItem key={index} index={index}>
-        <img
-          src={image.src}
-          alt={image.alt}
-          className="h-full w-full object-cover"
-        />
-      </CarouselItem>
-    ))}
-  </CarouselItemGroup>
-  <CarouselControl>
-    <CarouselIndicators />
-  </CarouselControl>
-</CarouselRoot>`}
+        preview={<CarouselIndicatorsExample />}
+        code={carouselIndicatorsCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Thumbnail Indicators
@@ -144,72 +66,8 @@ function CarouselPage() {
         indicator.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <CarouselRoot slideCount={images.length}>
-            <CarouselItemGroup>
-              {images.map((image, index) => (
-                <CarouselItem key={index} index={index}>
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className="h-full w-full object-cover"
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselItemGroup>
-            <CarouselControl>
-              <CarouselPrevTrigger />
-              <CarouselIndicatorGroup>
-                {images.map((item, index) => (
-                  <CarouselIndicator
-                    key={index}
-                    index={index}
-                    className="data-current:outline-2 data-current:outline-current"
-                  >
-                    <img
-                      src={item.src}
-                      alt={item.alt}
-                      className="aspect-video w-20 object-cover"
-                    />
-                  </CarouselIndicator>
-                ))}
-              </CarouselIndicatorGroup>
-              <CarouselNextTrigger />
-            </CarouselControl>
-          </CarouselRoot>
-        }
-        code={`<CarouselRoot slideCount={images.length}>
-  <CarouselItemGroup>
-    {images.map((image, index) => (
-      <CarouselItem key={index} index={index}>
-        <img
-          src={image.src}
-          alt={image.alt}
-          className="h-full w-full object-cover"
-        />
-      </CarouselItem>
-    ))}
-  </CarouselItemGroup>
-  <CarouselControl>
-    <CarouselPrevTrigger />
-    <CarouselIndicatorGroup>
-      {images.map((item, index) => (
-        <CarouselIndicator
-          key={index}
-          index={index}
-          className="data-current:outline-2 data-current:outline-current"
-        >
-          <img
-            src={item.src}
-            alt={item.alt}
-            className="aspect-video w-20 object-cover"
-          />
-        </CarouselIndicator>
-      ))}
-    </CarouselIndicatorGroup>
-    <CarouselNextTrigger />
-  </CarouselControl>
-</CarouselRoot>`}
+        preview={<CarouselThumbnailIndicatorsExample />}
+        code={carouselThumbnailIndicatorsCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Spacing
@@ -218,54 +76,8 @@ function CarouselPage() {
         Use the <Code>spacing</Code> prop to control the spacing between slides.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <CarouselRoot
-            spacing="48px"
-            slidesPerPage={1.5}
-            slideCount={images.length}
-          >
-            <Text className="mb-2">Spacing: 48px</Text>
-            <CarouselItemGroup>
-              {images.map((image, index) => (
-                <CarouselItem key={index} index={index}>
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className="h-full w-full object-cover"
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselItemGroup>
-            <CarouselControl>
-              <CarouselPrevTrigger />
-              <CarouselIndicators />
-              <CarouselNextTrigger />
-            </CarouselControl>
-          </CarouselRoot>
-        }
-        code={`<CarouselRoot
-  spacing="48px"
-  slidesPerPage={1.5}
-  slideCount={images.length}
->
-  <Text className="mb-2">Spacing: 48px</Text>
-  <CarouselItemGroup>
-    {images.map((image, index) => (
-      <CarouselItem key={index} index={index}>
-        <img
-          src={image.src}
-          alt={image.alt}
-          className="h-full w-full object-cover"
-        />
-      </CarouselItem>
-    ))}
-  </CarouselItemGroup>
-  <CarouselControl>
-    <CarouselPrevTrigger />
-    <CarouselIndicators />
-    <CarouselNextTrigger />
-  </CarouselControl>
-</CarouselRoot>`}
+        preview={<CarouselSpacingExample />}
+        code={carouselSpacingCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Vertical
@@ -275,107 +87,19 @@ function CarouselPage() {
         transform your carousel into a vertical slider.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <CarouselRoot
-            orientation="vertical"
-            slideCount={images.length}
-            className="h-80"
-          >
-            <CarouselItemGroup>
-              {images.map((image, index) => (
-                <CarouselItem key={index} index={index}>
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className="h-full w-full object-cover"
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselItemGroup>
-            <CarouselControl>
-              <CarouselPrevTrigger />
-              <CarouselIndicators />
-              <CarouselNextTrigger />
-            </CarouselControl>
-          </CarouselRoot>
-        }
-        code={`<CarouselRoot
-  orientation="vertical"
-  slideCount={images.length}
-  className="h-80"
->
-  <CarouselItemGroup>
-    {images.map((image, index) => (
-      <CarouselItem key={index} index={index}>
-        <img
-          src={image.src}
-          alt={image.alt}
-          className="h-full w-full object-cover"
-        />
-      </CarouselItem>
-    ))}
-  </CarouselItemGroup>
-  <CarouselControl>
-    <CarouselPrevTrigger />
-    <CarouselIndicators />
-    <CarouselNextTrigger />
-  </CarouselControl>
-</CarouselRoot>`}
+        preview={<CarouselVerticalExample />}
+        code={carouselVerticalCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
-        Mose Drag
+        Mouse Drag
       </Heading>
       <Text className="mb-2">
         Use the <Code>allowMouseDrag</Code> prop to enable mouse dragging on the
         carousel.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <CarouselRoot allowMouseDrag slideCount={images.length}>
-            <Text className="inline-flex items-center gap-2">
-              <LuMouse size={16} /> <LuMoveHorizontal size={16} />
-              Click and drag to change slides
-            </Text>
-            <CarouselItemGroup>
-              {images.map((image, index) => (
-                <CarouselItem key={index} index={index}>
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className="h-full w-full object-cover"
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselItemGroup>
-            <CarouselControl>
-              <CarouselPrevTrigger />
-              <CarouselIndicators />
-              <CarouselNextTrigger />
-            </CarouselControl>
-          </CarouselRoot>
-        }
-        code={`<CarouselRoot allowMouseDrag slideCount={images.length}>
-  <Text className="inline-flex items-center gap-2">
-    <LuMouse size={16} /> <LuMoveHorizontal size={16} />
-    Click and drag to change slides
-  </Text>
-  <CarouselItemGroup>
-    {images.map((image, index) => (
-      <CarouselItem key={index} index={index}>
-        <img
-          src={image.src}
-          alt={image.alt}
-          className="h-full w-full object-cover"
-        />
-      </CarouselItem>
-    ))}
-  </CarouselItemGroup>
-  <CarouselControl>
-    <CarouselPrevTrigger />
-    <CarouselIndicators />
-    <CarouselNextTrigger />
-  </CarouselControl>
-</CarouselRoot>`}
+        preview={<CarouselMouseDragExample />}
+        code={carouselMouseDragCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Autoplay
@@ -385,52 +109,8 @@ function CarouselPage() {
         component to make the carousel automatically move between slides.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <CarouselRoot autoplay={{ delay: 2000 }} slideCount={images.length}>
-            <Text className="inline-flex items-center gap-2">
-              <LuClock size={16} /> {"autoplay={{ delay: 2000 }}"} or{" "}
-              {"autoplay={true}"}
-            </Text>
-            <CarouselItemGroup>
-              {images.map((image, index) => (
-                <CarouselItem key={index} index={index}>
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className="h-full w-full object-cover"
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselItemGroup>
-            <CarouselControl>
-              <CarouselPrevTrigger />
-              <CarouselIndicators />
-              <CarouselNextTrigger />
-            </CarouselControl>
-          </CarouselRoot>
-        }
-        code={`<CarouselRoot autoplay={{ delay: 2000 }} slideCount={images.length}>
-  <Text className="inline-flex items-center gap-2">
-    <LuClock size={16} /> {"autoplay={{ delay: 2000 }}"} or{" "}
-    {"autoplay={true}"}
-  </Text>
-  <CarouselItemGroup>
-    {images.map((image, index) => (
-      <CarouselItem key={index} index={index}>
-        <img
-          src={image.src}
-          alt={image.alt}
-          className="h-full w-full object-cover"
-        />
-      </CarouselItem>
-    ))}
-  </CarouselItemGroup>
-  <CarouselControl>
-    <CarouselPrevTrigger />
-    <CarouselIndicators />
-    <CarouselNextTrigger />
-  </CarouselControl>
-</CarouselRoot>`}
+        preview={<CarouselAutoplayExample />}
+        code={carouselAutoplayCode}
       />
     </>
   );

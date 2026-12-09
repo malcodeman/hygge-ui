@@ -1,10 +1,26 @@
-import { Button, ButtonGroup } from "hygge-ui/button";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
-import { LuArrowRight, LuChevronDown, LuMail } from "react-icons/lu";
+import { ButtonBasicExample } from "examples/button/basic";
+import buttonBasicCode from "examples/button/basic?raw";
+import { ButtonSizesExample } from "examples/button/sizes";
+import buttonSizesCode from "examples/button/sizes?raw";
+import { ButtonVariantsExample } from "examples/button/variants";
+import buttonVariantsCode from "examples/button/variants?raw";
+import { ButtonIconExample } from "examples/button/icon";
+import buttonIconCode from "examples/button/icon?raw";
+import { ButtonDisabledExample } from "examples/button/disabled";
+import buttonDisabledCode from "examples/button/disabled?raw";
+import { ButtonLoadingExample } from "examples/button/loading";
+import buttonLoadingCode from "examples/button/loading?raw";
+import { ButtonSpinnerPlacementExample } from "examples/button/spinner-placement";
+import buttonSpinnerPlacementCode from "examples/button/spinner-placement?raw";
+import { ButtonGroupExample } from "examples/button/group";
+import buttonGroupCode from "examples/button/group?raw";
+import { ButtonGroupAttachedExample } from "examples/button/group-attached";
+import buttonGroupAttachedCode from "examples/button/group-attached?raw";
 
 export const Route = createFileRoute("/docs/components/button")({
   component: ButtonPage,
@@ -28,8 +44,8 @@ function ButtonPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={<Button>Click me</Button>}
-        code={`<Button>Click me</Button>`}
+        preview={<ButtonBasicExample />}
+        code={buttonBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -41,22 +57,8 @@ function ButtonPage() {
         Use the <Code>size</Code> prop to change the size of the button.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="xs">Extra Small</Button>
-            <Button size="sm">Small</Button>
-            <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
-            <Button size="xl">Extra Large</Button>
-          </div>
-        }
-        code={`<div className="flex flex-wrap items-center gap-2">
-  <Button size="xs">Extra Small</Button>
-  <Button size="sm">Small</Button>
-  <Button size="md">Medium</Button>
-  <Button size="lg">Large</Button>
-  <Button size="xl">Extra Large</Button>
-</div>`}
+        preview={<ButtonSizesExample />}
+        code={buttonSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Variants
@@ -66,48 +68,16 @@ function ButtonPage() {
         button.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex gap-2">
-            <Button variant="solid">Solid</Button>
-            <Button variant="subtle">Subtle</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="ghost">Ghost</Button>
-            <Button variant="destructive">Destructive</Button>
-          </div>
-        }
-        code={`<div className="flex gap-2">
-  <Button variant="solid">Solid</Button>
-  <Button variant="subtle">Subtle</Button>
-  <Button variant="outline">Outline</Button>
-  <Button variant="ghost">Ghost</Button>
-  <Button variant="destructive">Destructive</Button>
-</div>`}
+        preview={<ButtonVariantsExample />}
+        code={buttonVariantsCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Icon
       </Heading>
       <Text className="mb-2">Use icons within a button.</Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex gap-2">
-            <Button variant="solid">
-              <LuMail size={16} />
-              Email
-            </Button>
-            <Button variant="outline">
-              Call us <LuArrowRight size={16} />
-            </Button>
-          </div>
-        }
-        code={`<div className="flex gap-2">
-  <Button variant="solid">
-    <LuMail size={16} />
-    Email
-  </Button>
-  <Button variant="outline">
-    Call us <LuArrowRight size={16} />
-  </Button>
-</div>`}
+        preview={<ButtonIconExample />}
+        code={buttonIconCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Disabled
@@ -116,8 +86,8 @@ function ButtonPage() {
         Use the <Code>disabled</Code> prop to disable the button.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Button disabled>Button</Button>}
-        code={`<Button disabled>Button</Button>`}
+        preview={<ButtonDisabledExample />}
+        code={buttonDisabledCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Loading
@@ -127,20 +97,8 @@ function ButtonPage() {
         a spinner and optional loading text.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex gap-2">
-            <Button loading>Click me</Button>
-            <Button loading loadingText="Saving...">
-              Click me
-            </Button>
-          </div>
-        }
-        code={`<div className="flex gap-2">
-  <Button loading>Click me</Button>
-  <Button loading loadingText="Saving...">
-    Click me
-  </Button>
-</div>`}
+        preview={<ButtonLoadingExample />}
+        code={buttonLoadingCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Spinner Placement
@@ -150,24 +108,8 @@ function ButtonPage() {
         position.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex gap-2">
-            <Button loading loadingText="Loading" spinnerPlacement="start">
-              Submit
-            </Button>
-            <Button loading loadingText="Loading" spinnerPlacement="end">
-              Continue
-            </Button>
-          </div>
-        }
-        code={`<div className="flex gap-2">
-  <Button loading loadingText="Loading" spinnerPlacement="start">
-    Submit
-  </Button>
-  <Button loading loadingText="Loading" spinnerPlacement="end">
-    Continue
-  </Button>
-</div>`}
+        preview={<ButtonSpinnerPlacementExample />}
+        code={buttonSpinnerPlacementCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Group
@@ -179,35 +121,15 @@ function ButtonPage() {
       </Text>
       <PagePreviewCodeTabs
         className="mb-2"
-        preview={
-          <ButtonGroup size="sm" variant="outline">
-            <Button>Save</Button>
-            <Button>Cancel</Button>
-          </ButtonGroup>
-        }
-        code={`<ButtonGroup size="sm" variant="outline">
-  <Button>Save</Button>
-  <Button>Cancel</Button>
-</ButtonGroup>`}
+        preview={<ButtonGroupExample />}
+        code={buttonGroupCode}
       />
       <Text className="mb-2">
         To flush the buttons, pass the <Code>attached</Code> prop.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <ButtonGroup size="sm" variant="outline" attached>
-            <Button variant="outline">Button</Button>
-            <Button variant="outline">
-              <LuChevronDown size={16} />
-            </Button>
-          </ButtonGroup>
-        }
-        code={`<ButtonGroup size="sm" variant="outline" attached>
-  <Button variant="outline">Button</Button>
-  <Button variant="outline">
-    <LuChevronDown size={16} />
-  </Button>
-</ButtonGroup>`}
+        preview={<ButtonGroupAttachedExample />}
+        code={buttonGroupAttachedCode}
       />
     </>
   );

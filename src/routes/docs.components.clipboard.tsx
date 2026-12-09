@@ -1,9 +1,12 @@
-import { Clipboard } from "hygge-ui/clipboard";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { ClipboardBasicExample } from "examples/clipboard/basic";
+import clipboardBasicCode from "examples/clipboard/basic?raw";
+import { ClipboardTimeoutExample } from "examples/clipboard/timeout";
+import clipboardTimeoutCode from "examples/clipboard/timeout?raw";
 
 export const Route = createFileRoute("/docs/components/clipboard")({
   component: ClipboardPage,
@@ -27,10 +30,8 @@ function ClipboardPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <Clipboard label="Copy this link" value="https://www.hygge-ui.com" />
-        }
-        code={`<Clipboard value="https://www.hygge-ui.com" />`}
+        preview={<ClipboardBasicExample />}
+        code={clipboardBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -43,8 +44,8 @@ function ClipboardPage() {
         message.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Clipboard value="https://www.hygge-ui.com" timeout={1000} />}
-        code={`<Clipboard value="https://www.hygge-ui.com" timeout={1000} />`}
+        preview={<ClipboardTimeoutExample />}
+        code={clipboardTimeoutCode}
       />
     </>
   );

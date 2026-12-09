@@ -1,11 +1,16 @@
-import { Button } from "hygge-ui/button";
 import { Heading } from "hygge-ui/heading";
-import { Highlight } from "hygge-ui/highlight";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
-import { LuArrowRight } from "react-icons/lu";
+import { HeadingBasicExample } from "examples/heading/basic";
+import headingBasicCode from "examples/heading/basic?raw";
+import { HeadingSizesExample } from "examples/heading/sizes";
+import headingSizesCode from "examples/heading/sizes?raw";
+import { HeadingHighlightExample } from "examples/heading/highlight";
+import headingHighlightCode from "examples/heading/highlight?raw";
+import { HeadingCompositionExample } from "examples/heading/composition";
+import headingCompositionCode from "examples/heading/composition?raw";
 
 export const Route = createFileRoute("/docs/components/heading")({
   component: HeadingPage,
@@ -29,8 +34,8 @@ function HeadingPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={<Heading>The quick brown fox jumps over the lazy dog</Heading>}
-        code={`<Heading>The quick brown fox jumps over the lazy dog</Heading>`}
+        preview={<HeadingBasicExample />}
+        code={headingBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -43,30 +48,8 @@ function HeadingPage() {
         component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Heading size="sm">Heading (sm)</Heading>
-            <Heading size="base">Heading (base)</Heading>
-            <Heading size="lg">Heading (lg)</Heading>
-            <Heading size="xl">Heading (xl)</Heading>
-            <Heading size="2xl">Heading (2xl)</Heading>
-            <Heading size="3xl">Heading (3xl)</Heading>
-            <Heading size="4xl">Heading (4xl)</Heading>
-            <Heading size="5xl">Heading (5xl)</Heading>
-            <Heading size="6xl">Heading (6xl)</Heading>
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Heading size="sm">Heading (sm)</Heading>
-  <Heading size="base">Heading (base)</Heading>
-  <Heading size="lg">Heading (lg)</Heading>
-  <Heading size="xl">Heading (xl)</Heading>
-  <Heading size="2xl">Heading (2xl)</Heading>
-  <Heading size="3xl">Heading (3xl)</Heading>
-  <Heading size="4xl">Heading (4xl)</Heading>
-  <Heading size="5xl">Heading (5xl)</Heading>
-  <Heading size="6xl">Heading (6xl)</Heading>
-</div>`}
+        preview={<HeadingSizesExample />}
+        code={headingSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Highlight
@@ -76,34 +59,8 @@ function HeadingPage() {
         <Code>Highlight</Code> component to highlight text.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div>
-            <Heading size="3xl">
-              <Highlight
-                query="with speed"
-                text="Create accessible React apps with speed"
-                colorPalette="teal"
-              />
-            </Heading>
-            <Text>
-              Hygge UI is a simple, modular and accessible component library
-              that gives you the building blocks you need.
-            </Text>
-          </div>
-        }
-        code={`<div>
-  <Heading size="3xl">
-    <Highlight
-      query="with speed"
-      text="Create accessible React apps with speed"
-      colorPalette="teal"
-    />
-  </Heading>
-  <Text>
-    Hygge UI is a simple, modular and accessible component library that gives
-    you the building blocks you need.
-  </Text>
-</div>`}
+        preview={<HeadingHighlightExample />}
+        code={headingHighlightCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Composition
@@ -112,26 +69,8 @@ function HeadingPage() {
         Use the <Code>Heading</Code> component to compose other components.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div>
-            <Heading size="2xl">Modern payments for Stores</Heading>
-            <Text className="mb-2">
-              PayMe helps startups get paid by anyone, anywhere in the world
-            </Text>
-            <Button>
-              Create account <LuArrowRight size={16} />
-            </Button>
-          </div>
-        }
-        code={`<div>
-  <Heading size="2xl">Modern payments for Stores</Heading>
-  <Text className="mb-2">
-    PayMe helps startups get paid by anyone, anywhere in the world
-  </Text>
-  <Button>
-    Create account <LuArrowRight size={16} />
-  </Button>
-</div>`}
+        preview={<HeadingCompositionExample />}
+        code={headingCompositionCode}
       />
     </>
   );

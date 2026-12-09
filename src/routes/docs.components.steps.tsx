@@ -1,19 +1,14 @@
-import { Button } from "hygge-ui/button";
-import {
-  StepsCompletedContent,
-  StepsContent,
-  StepsItem,
-  StepsList,
-  StepsNextTrigger,
-  StepsPrevTrigger,
-  StepsRoot,
-} from "hygge-ui/steps";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
-import { LuCalendar, LuUser, LuWallet } from "react-icons/lu";
+import { StepsBasicExample } from "examples/steps/basic";
+import stepsBasicCode from "examples/steps/basic?raw";
+import { StepsSizesExample } from "examples/steps/sizes";
+import stepsSizesCode from "examples/steps/sizes?raw";
+import { StepsIconExample } from "examples/steps/icon";
+import stepsIconCode from "examples/steps/icon?raw";
 
 export const Route = createFileRoute("/docs/components/steps")({
   component: StepsPage,
@@ -37,58 +32,8 @@ function StepsPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <StepsRoot count={3}>
-            <StepsList>
-              <StepsItem index={0} title="Step 1" />
-              <StepsItem index={1} title="Step 2" />
-              <StepsItem index={2} title="Step 3" />
-            </StepsList>
-            <StepsContent index={0}>Step 1 description</StepsContent>
-            <StepsContent index={1}>Step 2 description</StepsContent>
-            <StepsContent index={2}>Step 3 description</StepsContent>
-            <StepsCompletedContent>
-              All steps are complete!
-            </StepsCompletedContent>
-            <div className="flex gap-2">
-              <StepsPrevTrigger asChild>
-                <Button variant="outline" size="sm">
-                  Prev
-                </Button>
-              </StepsPrevTrigger>
-              <StepsNextTrigger asChild>
-                <Button variant="outline" size="sm">
-                  Next
-                </Button>
-              </StepsNextTrigger>
-            </div>
-          </StepsRoot>
-        }
-        code={`<StepsRoot count={3}>
-  <StepsList>
-    <StepsItem index={0} title="Step 1" />
-    <StepsItem index={1} title="Step 2" />
-    <StepsItem index={2} title="Step 3" />
-  </StepsList>
-  <StepsContent index={0}>Step 1 description</StepsContent>
-  <StepsContent index={1}>Step 2 description</StepsContent>
-  <StepsContent index={2}>Step 3 description</StepsContent>
-  <StepsCompletedContent>
-    All steps are complete!
-  </StepsCompletedContent>
-  <div className="flex gap-2">
-    <StepsPrevTrigger asChild>
-      <Button variant="outline" size="sm">
-        Prev
-      </Button>
-    </StepsPrevTrigger>
-    <StepsNextTrigger asChild>
-      <Button variant="outline" size="sm">
-        Next
-      </Button>
-    </StepsNextTrigger>
-  </div>
-</StepsRoot>`}
+        preview={<StepsBasicExample />}
+        code={stepsBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -101,212 +46,8 @@ function StepsPage() {
         component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <StepsRoot size="xs" count={3}>
-              <StepsList>
-                <StepsItem index={0} title="Step 1" />
-                <StepsItem index={1} title="Step 2" />
-                <StepsItem index={2} title="Step 3" />
-              </StepsList>
-              <StepsContent index={0}>Step 1 description</StepsContent>
-              <StepsContent index={1}>Step 2 description</StepsContent>
-              <StepsContent index={2}>Step 3 description</StepsContent>
-              <StepsCompletedContent>
-                All steps are complete!
-              </StepsCompletedContent>
-              <div className="flex gap-2">
-                <StepsPrevTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    Prev
-                  </Button>
-                </StepsPrevTrigger>
-                <StepsNextTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    Next
-                  </Button>
-                </StepsNextTrigger>
-              </div>
-            </StepsRoot>
-            <StepsRoot size="sm" count={3}>
-              <StepsList>
-                <StepsItem index={0} title="Step 1" />
-                <StepsItem index={1} title="Step 2" />
-                <StepsItem index={2} title="Step 3" />
-              </StepsList>
-              <StepsContent index={0}>Step 1 description</StepsContent>
-              <StepsContent index={1}>Step 2 description</StepsContent>
-              <StepsContent index={2}>Step 3 description</StepsContent>
-              <StepsCompletedContent>
-                All steps are complete!
-              </StepsCompletedContent>
-              <div className="flex gap-2">
-                <StepsPrevTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    Prev
-                  </Button>
-                </StepsPrevTrigger>
-                <StepsNextTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    Next
-                  </Button>
-                </StepsNextTrigger>
-              </div>
-            </StepsRoot>
-            <StepsRoot size="md" count={3}>
-              <StepsList>
-                <StepsItem index={0} title="Step 1" />
-                <StepsItem index={1} title="Step 2" />
-                <StepsItem index={2} title="Step 3" />
-              </StepsList>
-              <StepsContent index={0}>Step 1 description</StepsContent>
-              <StepsContent index={1}>Step 2 description</StepsContent>
-              <StepsContent index={2}>Step 3 description</StepsContent>
-              <StepsCompletedContent>
-                All steps are complete!
-              </StepsCompletedContent>
-              <div className="flex gap-2">
-                <StepsPrevTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    Prev
-                  </Button>
-                </StepsPrevTrigger>
-                <StepsNextTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    Next
-                  </Button>
-                </StepsNextTrigger>
-              </div>
-            </StepsRoot>
-            <StepsRoot size="lg" count={3}>
-              <StepsList>
-                <StepsItem index={0} title="Step 1" />
-                <StepsItem index={1} title="Step 2" />
-                <StepsItem index={2} title="Step 3" />
-              </StepsList>
-              <StepsContent index={0}>Step 1 description</StepsContent>
-              <StepsContent index={1}>Step 2 description</StepsContent>
-              <StepsContent index={2}>Step 3 description</StepsContent>
-              <StepsCompletedContent>
-                All steps are complete!
-              </StepsCompletedContent>
-              <div className="flex gap-2">
-                <StepsPrevTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    Prev
-                  </Button>
-                </StepsPrevTrigger>
-                <StepsNextTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    Next
-                  </Button>
-                </StepsNextTrigger>
-              </div>
-            </StepsRoot>
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <StepsRoot size="xs" count={3}>
-    <StepsList>
-      <StepsItem index={0} title="Step 1" />
-      <StepsItem index={1} title="Step 2" />
-      <StepsItem index={2} title="Step 3" />
-    </StepsList>
-    <StepsContent index={0}>Step 1 description</StepsContent>
-    <StepsContent index={1}>Step 2 description</StepsContent>
-    <StepsContent index={2}>Step 3 description</StepsContent>
-    <StepsCompletedContent>
-      All steps are complete!
-    </StepsCompletedContent>
-    <div className="flex gap-2">
-      <StepsPrevTrigger asChild>
-        <Button variant="outline" size="sm">
-          Prev
-        </Button>
-      </StepsPrevTrigger>
-      <StepsNextTrigger asChild>
-        <Button variant="outline" size="sm">
-          Next
-        </Button>
-      </StepsNextTrigger>
-    </div>
-  </StepsRoot>
-  <StepsRoot size="sm" count={3}>
-    <StepsList>
-      <StepsItem index={0} title="Step 1" />
-      <StepsItem index={1} title="Step 2" />
-      <StepsItem index={2} title="Step 3" />
-    </StepsList>
-    <StepsContent index={0}>Step 1 description</StepsContent>
-    <StepsContent index={1}>Step 2 description</StepsContent>
-    <StepsContent index={2}>Step 3 description</StepsContent>
-    <StepsCompletedContent>
-      All steps are complete!
-    </StepsCompletedContent>
-    <div className="flex gap-2">
-      <StepsPrevTrigger asChild>
-        <Button variant="outline" size="sm">
-          Prev
-        </Button>
-      </StepsPrevTrigger>
-      <StepsNextTrigger asChild>
-        <Button variant="outline" size="sm">
-          Next
-        </Button>
-      </StepsNextTrigger>
-    </div>
-  </StepsRoot>
-  <StepsRoot size="md" count={3}>
-    <StepsList>
-      <StepsItem index={0} title="Step 1" />
-      <StepsItem index={1} title="Step 2" />
-      <StepsItem index={2} title="Step 3" />
-    </StepsList>
-    <StepsContent index={0}>Step 1 description</StepsContent>
-    <StepsContent index={1}>Step 2 description</StepsContent>
-    <StepsContent index={2}>Step 3 description</StepsContent>
-    <StepsCompletedContent>
-      All steps are complete!
-    </StepsCompletedContent>
-    <div className="flex gap-2">
-      <StepsPrevTrigger asChild>
-        <Button variant="outline" size="sm">
-          Prev
-        </Button>
-      </StepsPrevTrigger>
-      <StepsNextTrigger asChild>
-        <Button variant="outline" size="sm">
-          Next
-        </Button>
-      </StepsNextTrigger>
-    </div>
-  </StepsRoot>
-  <StepsRoot size="lg" count={3}>
-    <StepsList>
-      <StepsItem index={0} title="Step 1" />
-      <StepsItem index={1} title="Step 2" />
-      <StepsItem index={2} title="Step 3" />
-    </StepsList>
-    <StepsContent index={0}>Step 1 description</StepsContent>
-    <StepsContent index={1}>Step 2 description</StepsContent>
-    <StepsContent index={2}>Step 3 description</StepsContent>
-    <StepsCompletedContent>
-      All steps are complete!
-    </StepsCompletedContent>
-    <div className="flex gap-2">
-      <StepsPrevTrigger asChild>
-        <Button variant="outline" size="sm">
-          Prev
-        </Button>
-      </StepsPrevTrigger>
-      <StepsNextTrigger asChild>
-        <Button variant="outline" size="sm">
-          Next
-        </Button>
-      </StepsNextTrigger>
-    </div>
-  </StepsRoot>
-</div>`}
+        preview={<StepsSizesExample />}
+        code={stepsSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Icon
@@ -316,58 +57,8 @@ function StepsPage() {
         to display an icon.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <StepsRoot count={3}>
-            <StepsList>
-              <StepsItem index={0} icon={<LuUser />} />
-              <StepsItem index={1} icon={<LuWallet />} />
-              <StepsItem index={2} icon={<LuCalendar />} />
-            </StepsList>
-            <StepsContent index={0}>Contact Details</StepsContent>
-            <StepsContent index={1}>Payment</StepsContent>
-            <StepsContent index={2}>Book an Appointment</StepsContent>
-            <StepsCompletedContent>
-              All steps are complete!
-            </StepsCompletedContent>
-            <div className="flex gap-2">
-              <StepsPrevTrigger asChild>
-                <Button variant="outline" size="sm">
-                  Prev
-                </Button>
-              </StepsPrevTrigger>
-              <StepsNextTrigger asChild>
-                <Button variant="outline" size="sm">
-                  Next
-                </Button>
-              </StepsNextTrigger>
-            </div>
-          </StepsRoot>
-        }
-        code={`<StepsRoot count={3}>
-  <StepsList>
-    <StepsItem index={0} icon={<LuUser />} />
-    <StepsItem index={1} icon={<LuWallet />} />
-    <StepsItem index={2} icon={<LuCalendar />} />
-  </StepsList>
-  <StepsContent index={0}>Contact Details</StepsContent>
-  <StepsContent index={1}>Payment</StepsContent>
-  <StepsContent index={2}>Book an Appointment</StepsContent>
-  <StepsCompletedContent>
-    All steps are complete!
-  </StepsCompletedContent>
-  <div className="flex gap-2">
-    <StepsPrevTrigger asChild>
-      <Button variant="outline" size="sm">
-        Prev
-      </Button>
-    </StepsPrevTrigger>
-    <StepsNextTrigger asChild>
-      <Button variant="outline" size="sm">
-        Next
-      </Button>
-    </StepsNextTrigger>
-  </div>
-</StepsRoot>`}
+        preview={<StepsIconExample />}
+        code={stepsIconCode}
       />
     </>
   );

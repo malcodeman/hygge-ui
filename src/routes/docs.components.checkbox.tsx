@@ -1,12 +1,18 @@
-import { Button } from "hygge-ui/button";
-import { Checkbox } from "hygge-ui/checkbox";
-import { Field } from "hygge-ui/field";
 import { Heading } from "hygge-ui/heading";
-import { Input } from "hygge-ui/input";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { CheckboxBasicExample } from "examples/checkbox/basic";
+import checkboxBasicCode from "examples/checkbox/basic?raw";
+import { CheckboxSizesExample } from "examples/checkbox/sizes";
+import checkboxSizesCode from "examples/checkbox/sizes?raw";
+import { CheckboxStatesExample } from "examples/checkbox/states";
+import checkboxStatesCode from "examples/checkbox/states?raw";
+import { CheckboxLabelPositionExample } from "examples/checkbox/label-position";
+import checkboxLabelPositionCode from "examples/checkbox/label-position?raw";
+import { CheckboxCompositionExample } from "examples/checkbox/composition";
+import checkboxCompositionCode from "examples/checkbox/composition?raw";
 
 export const Route = createFileRoute("/docs/components/checkbox")({
   component: CheckboxPage,
@@ -30,8 +36,8 @@ function CheckboxPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={<Checkbox label="Accept terms and conditions" />}
-        code={`<Checkbox label="Accept terms and conditions" />`}
+        preview={<CheckboxBasicExample />}
+        code={checkboxBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -44,18 +50,8 @@ function CheckboxPage() {
         to change the size of the checkbox.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Checkbox size="sm" label="Checkbox sm" />
-            <Checkbox size="md" label="Checkbox md" />
-            <Checkbox size="lg" label="Checkbox lg" />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Checkbox size="sm" label="Checkbox sm" />
-  <Checkbox size="md" label="Checkbox md" />
-  <Checkbox size="lg" label="Checkbox lg" />
-</div>`}
+        preview={<CheckboxSizesExample />}
+        code={checkboxSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         States
@@ -66,20 +62,8 @@ function CheckboxPage() {
         checkbox.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Checkbox label="Disabled" disabled />
-            <Checkbox label="Disabled" defaultChecked disabled />
-            <Checkbox label="Readonly" readOnly />
-            <Checkbox label="Invalid" invalid />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Checkbox label="Disabled" disabled />
-  <Checkbox label="Disabled" defaultChecked disabled />
-  <Checkbox label="Readonly" readOnly />
-  <Checkbox label="Invalid" invalid />
-</div>`}
+        preview={<CheckboxStatesExample />}
+        code={checkboxStatesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Label Position
@@ -88,13 +72,8 @@ function CheckboxPage() {
         Here&apos;s an example of how to change the label position to the left.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Checkbox
-            label="Accept terms and conditions"
-            labelPlacement="start"
-          />
-        }
-        code={`<Checkbox label="Accept terms and conditions" labelPlacement="start" />`}
+        preview={<CheckboxLabelPositionExample />}
+        code={checkboxLabelPositionCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Composition
@@ -104,28 +83,8 @@ function CheckboxPage() {
         component.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex max-w-xs flex-col items-start gap-2">
-            <Field label="Username">
-              <Input placeholder="username" />
-            </Field>
-            <Field label="Password">
-              <Input placeholder="password" />
-            </Field>
-            <Checkbox label="Remember me" />
-            <Button>Submit</Button>
-          </div>
-        }
-        code={`<div className="flex max-w-xs flex-col items-start gap-2">
-  <Field label="Username">
-    <Input placeholder="username" />
-  </Field>
-  <Field label="Password">
-    <Input placeholder="password" />
-  </Field>
-  <Checkbox label="Remember me" />
-  <Button>Submit</Button>
-</div>`}
+        preview={<CheckboxCompositionExample />}
+        code={checkboxCompositionCode}
       />
     </>
   );

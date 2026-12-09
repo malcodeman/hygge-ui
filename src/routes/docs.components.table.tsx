@@ -2,8 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
 import { Heading } from "hygge-ui/heading";
-import { Table, TableCell, TableColumnHeader } from "hygge-ui/table";
 import { Code, Text } from "hygge-ui/text";
+import { TableBasicExample } from "examples/table/basic";
+import tableBasicCode from "examples/table/basic?raw";
+import { TableHighlightOnHoverExample } from "examples/table/highlight-on-hover";
+import tableHighlightOnHoverCode from "examples/table/highlight-on-hover?raw";
 
 export const Route = createFileRoute("/docs/components/table")({
   component: TablePage,
@@ -16,14 +19,6 @@ export const Route = createFileRoute("/docs/components/table")({
   }),
 });
 
-const products = [
-  { id: 1, name: "Laptop", category: "Electronics", price: 999.99 },
-  { id: 2, name: "Coffee Maker", category: "Home Appliances", price: 49.99 },
-  { id: 3, name: "Desk Chair", category: "Furniture", price: 150.0 },
-  { id: 4, name: "Smartphone", category: "Electronics", price: 799.99 },
-  { id: 5, name: "Headphones", category: "Accessories", price: 199.99 },
-];
-
 function TablePage() {
   return (
     <>
@@ -34,44 +29,8 @@ function TablePage() {
         className="mb-2"
       />
       <PagePreviewCodeTabs
-        preview={
-          <Table>
-            <thead>
-              <tr>
-                <TableColumnHeader>Product</TableColumnHeader>
-                <TableColumnHeader>Category</TableColumnHeader>
-                <TableColumnHeader>Price</TableColumnHeader>
-              </tr>
-            </thead>
-            <tbody>
-              {products.map((product) => (
-                <tr key={product.id}>
-                  <TableCell>{product.name}</TableCell>
-                  <TableCell>{product.category}</TableCell>
-                  <TableCell>{product.price}</TableCell>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        }
-        code={`<Table>
-  <thead>
-    <tr>
-      <TableColumnHeader>Product</TableColumnHeader>
-      <TableColumnHeader>Category</TableColumnHeader>
-      <TableColumnHeader>Price</TableColumnHeader>
-    </tr>
-  </thead>
-  <tbody>
-    {products.map((product) => (
-      <tr key={product.id}>
-        <TableCell>{product.name}</TableCell>
-        <TableCell>{product.category}</TableCell>
-        <TableCell>{product.price}</TableCell>
-      </tr>
-    ))}
-  </tbody>
-</Table>`}
+        preview={<TableBasicExample />}
+        code={tableBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -83,44 +42,8 @@ function TablePage() {
         Use the <Code>interactive</Code> prop to highlight rows on hover.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Table interactive>
-            <thead>
-              <tr>
-                <TableColumnHeader>Product</TableColumnHeader>
-                <TableColumnHeader>Category</TableColumnHeader>
-                <TableColumnHeader>Price</TableColumnHeader>
-              </tr>
-            </thead>
-            <tbody>
-              {products.map((product) => (
-                <tr key={product.id}>
-                  <TableCell>{product.name}</TableCell>
-                  <TableCell>{product.category}</TableCell>
-                  <TableCell>{product.price}</TableCell>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        }
-        code={`<Table interactive>
-  <thead>
-    <tr>
-      <TableColumnHeader>Product</TableColumnHeader>
-      <TableColumnHeader>Category</TableColumnHeader>
-      <TableColumnHeader>Price</TableColumnHeader>
-    </tr>
-  </thead>
-  <tbody>
-    {products.map((product) => (
-      <tr key={product.id}>
-        <TableCell>{product.name}</TableCell>
-        <TableCell>{product.category}</TableCell>
-        <TableCell>{product.price}</TableCell>
-      </tr>
-    ))}
-  </tbody>
-</Table>`}
+        preview={<TableHighlightOnHoverExample />}
+        code={tableHighlightOnHoverCode}
       />
     </>
   );

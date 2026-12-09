@@ -1,11 +1,18 @@
-import { Field } from "hygge-ui/field";
 import { Heading } from "hygge-ui/heading";
-import { Input } from "hygge-ui/input";
 import { Code, Text } from "hygge-ui/text";
-import { Textarea } from "hygge-ui/textarea";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { FieldBasicExample } from "examples/field/basic";
+import fieldBasicCode from "examples/field/basic?raw";
+import { FieldErrorTextExample } from "examples/field/error-text";
+import fieldErrorTextCode from "examples/field/error-text?raw";
+import { FieldHelperTextExample } from "examples/field/helper-text";
+import fieldHelperTextCode from "examples/field/helper-text?raw";
+import { FieldDisabledExample } from "examples/field/disabled";
+import fieldDisabledCode from "examples/field/disabled?raw";
+import { FieldTextareaExample } from "examples/field/textarea";
+import fieldTextareaCode from "examples/field/textarea?raw";
 
 export const Route = createFileRoute("/docs/components/field")({
   component: FieldPage,
@@ -29,14 +36,8 @@ function FieldPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={
-          <Field label="Email">
-            <Input placeholder="me@example.com" />
-          </Field>
-        }
-        code={`<Field label="Email">
-  <Input placeholder="me@example.com" />
-</Field>`}
+        preview={<FieldBasicExample />}
+        code={fieldBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -49,14 +50,8 @@ function FieldPage() {
         to indicate that the field is invalid.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Field errorText="This is an error text" label="Email" invalid>
-            <Input placeholder="me@example.com" />
-          </Field>
-        }
-        code={`<Field errorText="This is an error text" label="Email" invalid>
-  <Input placeholder="me@example.com" />
-</Field>`}
+        preview={<FieldErrorTextExample />}
+        code={fieldErrorTextCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Helper text
@@ -66,14 +61,8 @@ function FieldPage() {
         field.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Field helperText="This is a helper text" label="Email">
-            <Input placeholder="me@example.com" />
-          </Field>
-        }
-        code={`<Field helperText="This is a helper text" label="Email">
-  <Input placeholder="me@example.com" />
-</Field>`}
+        preview={<FieldHelperTextExample />}
+        code={fieldHelperTextCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Disabled
@@ -82,14 +71,8 @@ function FieldPage() {
         Use the <Code>disabled</Code> prop to disable the field.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Field label="Email" disabled>
-            <Input placeholder="me@example.com" />
-          </Field>
-        }
-        code={`<Field label="Email" disabled>
-  <Input placeholder="me@example.com" />
-</Field>`}
+        preview={<FieldDisabledExample />}
+        code={fieldDisabledCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Textarea
@@ -98,14 +81,8 @@ function FieldPage() {
         Here's how to use the field component with a textarea.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Field label="Email">
-            <Textarea placeholder="me@example.com" />
-          </Field>
-        }
-        code={`<Field label="Email">
-  <Textarea placeholder="me@example.com" />
-</Field>`}
+        preview={<FieldTextareaExample />}
+        code={fieldTextareaCode}
       />
     </>
   );

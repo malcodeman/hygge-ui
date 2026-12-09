@@ -1,9 +1,14 @@
-import { Alert } from "hygge-ui/alert";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { AlertBasicExample } from "examples/alert/basic";
+import alertBasicCode from "examples/alert/basic?raw";
+import { AlertDescriptionExample } from "examples/alert/description";
+import alertDescriptionCode from "examples/alert/description?raw";
+import { AlertStatusExample } from "examples/alert/status";
+import alertStatusCode from "examples/alert/status?raw";
 
 export const Route = createFileRoute("/docs/components/alert")({
   component: AlertPage,
@@ -27,8 +32,8 @@ function AlertPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={<Alert title="This is the alert title" />}
-        code={`<Alert title="This is the alert title" />`}
+        preview={<AlertBasicExample />}
+        code={alertBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -41,20 +46,8 @@ function AlertPage() {
         the alert.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <Alert
-            status="error"
-            showIndicator
-            title="Invalid Fields"
-            description="Your form has some errors. Please fix them and try again."
-          />
-        }
-        code={`<Alert
-  status="error"
-  showIndicator
-  title="Invalid Fields"
-  description="Your form has some errors. Please fix them and try again."
-/>`}
+        preview={<AlertDescriptionExample />}
+        code={alertDescriptionCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Status
@@ -66,52 +59,8 @@ function AlertPage() {
         <Code>info</Code> statuses.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Alert
-              status="error"
-              showIndicator
-              description="There was an error processing your request"
-            />
-            <Alert
-              status="info"
-              showIndicator
-              description="Hygge UI is going live on August 30th. Get ready!"
-            />
-            <Alert
-              status="warning"
-              showIndicator
-              description="Seems your account is about expire, upgrade now"
-            />
-            <Alert
-              status="success"
-              showIndicator
-              description="Data uploaded to the server. Fire on!"
-            />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Alert
-    status="error"
-    showIndicator
-    description="There was an error processing your request"
-  />
-  <Alert
-    status="info"
-    showIndicator
-    description="Hygge UI is going live on August 30th. Get ready!"
-  />
-  <Alert
-    status="warning"
-    showIndicator
-    description="Seems your account is about expire, upgrade now"
-  />
-  <Alert
-    status="success"
-    showIndicator
-    description="Data uploaded to the server. Fire on!"
-  />
-</div>`}
+        preview={<AlertStatusExample />}
+        code={alertStatusCode}
       />
     </>
   );

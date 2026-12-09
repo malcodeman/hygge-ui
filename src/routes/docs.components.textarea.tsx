@@ -1,10 +1,22 @@
-import { Field } from "hygge-ui/field";
 import { Heading } from "hygge-ui/heading";
 import { Code, Text } from "hygge-ui/text";
-import { Textarea } from "hygge-ui/textarea";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
+import { TextareaBasicExample } from "examples/textarea/basic";
+import textareaBasicCode from "examples/textarea/basic?raw";
+import { TextareaVariantsExample } from "examples/textarea/variants";
+import textareaVariantsCode from "examples/textarea/variants?raw";
+import { TextareaSizesExample } from "examples/textarea/sizes";
+import textareaSizesCode from "examples/textarea/sizes?raw";
+import { TextareaHelperTextExample } from "examples/textarea/helper-text";
+import textareaHelperTextCode from "examples/textarea/helper-text?raw";
+import { TextareaErrorTextExample } from "examples/textarea/error-text";
+import textareaErrorTextCode from "examples/textarea/error-text?raw";
+import { TextareaFieldExample } from "examples/textarea/field";
+import textareaFieldCode from "examples/textarea/field?raw";
+import { TextareaDisabledExample } from "examples/textarea/disabled";
+import textareaDisabledCode from "examples/textarea/disabled?raw";
 
 export const Route = createFileRoute("/docs/components/textarea")({
   component: TextareaPage,
@@ -28,8 +40,8 @@ function TextareaPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={<Textarea placeholder="Comment..." />}
-        code={`<Textarea placeholder="Comment..." />`}
+        preview={<TextareaBasicExample />}
+        code={textareaBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -42,16 +54,8 @@ function TextareaPage() {
         textarea.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Textarea variant="subtle" placeholder="Subtle" />
-            <Textarea variant="outline" placeholder="Outline" />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Textarea variant="subtle" placeholder="Subtle" />
-  <Textarea variant="outline" placeholder="Outline" />
-</div>`}
+        preview={<TextareaVariantsExample />}
+        code={textareaVariantsCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Sizes
@@ -60,22 +64,8 @@ function TextareaPage() {
         Use the <Code>size</Code> prop to change the size of the input.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Textarea placeholder="size - xs" size="xs" />
-            <Textarea placeholder="size - sm" size="sm" />
-            <Textarea placeholder="size - md" size="md" />
-            <Textarea placeholder="size - lg" size="lg" />
-            <Textarea placeholder="size - xl" size="xl" />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Textarea placeholder="size - xs" size="xs" />
-  <Textarea placeholder="size - sm" size="sm" />
-  <Textarea placeholder="size - md" size="md" />
-  <Textarea placeholder="size - lg" size="lg" />
-  <Textarea placeholder="size - xl" size="xl" />
-</div>`}
+        preview={<TextareaSizesExample />}
+        code={textareaSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Helper Text
@@ -85,24 +75,8 @@ function TextareaPage() {
         text.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex gap-10">
-            <Field required label="Comment" helperText="Max 500 characters.">
-              <Textarea placeholder="Start typing..." />
-            </Field>
-            <Field required label="Comment" helperText="Max 500 characters.">
-              <Textarea placeholder="Start typing..." variant="outline" />
-            </Field>
-          </div>
-        }
-        code={`<div className="flex gap-10">
-  <Field required label="Comment" helperText="Max 500 characters.">
-    <Textarea placeholder="Start typing..." />
-  </Field>
-  <Field required label="Comment" helperText="Max 500 characters.">
-    <Textarea placeholder="Start typing..." variant="outline" />
-  </Field>
-</div>`}
+        preview={<TextareaHelperTextExample />}
+        code={textareaHelperTextCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Error Text
@@ -112,24 +86,8 @@ function TextareaPage() {
         text.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex gap-10">
-            <Field invalid label="Comment" helperText="Field is required.">
-              <Textarea placeholder="Start typing..." />
-            </Field>
-            <Field invalid label="Comment" helperText="Field is required.">
-              <Textarea placeholder="Start typing..." variant="outline" />
-            </Field>
-          </div>
-        }
-        code={`<div className="flex gap-10">
-  <Field invalid label="Comment" helperText="Field is required.">
-    <Textarea placeholder="Start typing..." />
-  </Field>
-  <Field invalid label="Comment" helperText="Field is required.">
-    <Textarea placeholder="Start typing..." variant="outline" />
-  </Field>
-</div>`}
+        preview={<TextareaErrorTextExample />}
+        code={textareaErrorTextCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Field
@@ -139,24 +97,8 @@ function TextareaPage() {
         label, helper text, and error text.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex gap-10">
-            <Field required label="Email">
-              <Textarea placeholder="me@example.com" />
-            </Field>
-            <Field required label="Email">
-              <Textarea placeholder="me@example.com" variant="outline" />
-            </Field>
-          </div>
-        }
-        code={`<div className="flex gap-10">
-  <Field required label="Email">
-    <Input placeholder="me@example.com" />
-  </Field>
-  <Field required label="Email">
-    <Input placeholder="me@example.com" variant="outline" />
-  </Field>
-</div>`}
+        preview={<TextareaFieldExample />}
+        code={textareaFieldCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Disabled
@@ -165,8 +107,8 @@ function TextareaPage() {
         Use the <Code>disabled</Code> prop to disable the textarea.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Textarea disabled placeholder="disabled" />}
-        code={`<Textarea disabled placeholder="disabled" />`}
+        preview={<TextareaDisabledExample />}
+        code={textareaDisabledCode}
       />
     </>
   );

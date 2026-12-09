@@ -1,11 +1,36 @@
-import { Field } from "hygge-ui/field";
 import { Heading } from "hygge-ui/heading";
-import { Input, InputGroup } from "hygge-ui/input";
 import { Code, Text } from "hygge-ui/text";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "app/components/page-header";
 import { PagePreviewCodeTabs } from "app/components/page-preview-code-tabs";
-import { LuUser } from "react-icons/lu";
+import { InputBasicExample } from "examples/input/basic";
+import inputBasicCode from "examples/input/basic?raw";
+import { InputVariantsExample } from "examples/input/variants";
+import inputVariantsCode from "examples/input/variants?raw";
+import { InputSizesExample } from "examples/input/sizes";
+import inputSizesCode from "examples/input/sizes?raw";
+import { InputHelperTextExample } from "examples/input/helper-text";
+import inputHelperTextCode from "examples/input/helper-text?raw";
+import { InputErrorTextExample } from "examples/input/error-text";
+import inputErrorTextCode from "examples/input/error-text?raw";
+import { InputFieldExample } from "examples/input/field";
+import inputFieldCode from "examples/input/field?raw";
+import { InputStartIconExample } from "examples/input/start-icon";
+import inputStartIconCode from "examples/input/start-icon?raw";
+import { InputStartTextExample } from "examples/input/start-text";
+import inputStartTextCode from "examples/input/start-text?raw";
+import { InputStartAndEndTextExample } from "examples/input/start-and-end-text";
+import inputStartAndEndTextCode from "examples/input/start-and-end-text?raw";
+import { InputSelectExample } from "examples/input/select";
+import inputSelectCode from "examples/input/select?raw";
+import { InputStartAddonExample } from "examples/input/start-addon";
+import inputStartAddonCode from "examples/input/start-addon?raw";
+import { InputEndAddonExample } from "examples/input/end-addon";
+import inputEndAddonCode from "examples/input/end-addon?raw";
+import { InputStartAndEndAddonExample } from "examples/input/start-and-end-addon";
+import inputStartAndEndAddonCode from "examples/input/start-and-end-addon?raw";
+import { InputDisabledExample } from "examples/input/disabled";
+import inputDisabledCode from "examples/input/disabled?raw";
 
 export const Route = createFileRoute("/docs/components/input")({
   component: InputPage,
@@ -29,8 +54,8 @@ function InputPage() {
         verified
       />
       <PagePreviewCodeTabs
-        preview={<Input placeholder="Enter your email" />}
-        code={`<Input placeholder="Enter your email" />`}
+        preview={<InputBasicExample />}
+        code={inputBasicCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Examples
@@ -43,16 +68,8 @@ function InputPage() {
         input.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Input variant="subtle" placeholder="Subtle" />
-            <Input variant="outline" placeholder="Outline" />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Input variant="subtle" placeholder="Subtle" />
-  <Input variant="outline" placeholder="Outline" />
-</div>`}
+        preview={<InputVariantsExample />}
+        code={inputVariantsCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Sizes
@@ -61,22 +78,8 @@ function InputPage() {
         Use the <Code>size</Code> prop to change the size of the input.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex flex-col gap-2">
-            <Input placeholder="size - xs" size="xs" />
-            <Input placeholder="size - sm" size="sm" />
-            <Input placeholder="size - md" size="md" />
-            <Input placeholder="size - lg" size="lg" />
-            <Input placeholder="size - xl" size="xl" />
-          </div>
-        }
-        code={`<div className="flex flex-col gap-2">
-  <Input placeholder="size - xs" size="xs" />
-  <Input placeholder="size - sm" size="sm" />
-  <Input placeholder="size - md" size="md" />
-  <Input placeholder="size - lg" size="lg" />
-  <Input placeholder="size - xl" size="xl" />
-</div>`}
+        preview={<InputSizesExample />}
+        code={inputSizesCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Helper Text
@@ -85,32 +88,8 @@ function InputPage() {
         Pair the input with the <Code>Field</Code> component to add helper text.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex gap-10">
-            <Field
-              required
-              label="Email"
-              helperText="We'll never share your email."
-            >
-              <Input placeholder="Enter your email" />
-            </Field>
-            <Field
-              required
-              label="Email"
-              helperText="We'll never share your email."
-            >
-              <Input placeholder="Enter your email" variant="outline" />
-            </Field>
-          </div>
-        }
-        code={`<div className="flex gap-10">
-  <Field required label="Email" helperText="We'll never share your email.">
-    <Input placeholder="Enter your email" />
-  </Field>
-  <Field required label="Email" helperText="We'll never share your email.">
-    <Input placeholder="Enter your email" variant="outline" />
-  </Field>
-</div>`}
+        preview={<InputHelperTextExample />}
+        code={inputHelperTextCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Error Text
@@ -119,24 +98,8 @@ function InputPage() {
         Pair the input with the <Code>Field</Code> component to add error text.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex gap-10">
-            <Field invalid label="Email" helperText="This field is required.">
-              <Input placeholder="Enter your email" />
-            </Field>
-            <Field invalid label="Email" helperText="This field is required.">
-              <Input placeholder="Enter your email" variant="outline" />
-            </Field>
-          </div>
-        }
-        code={`<div className="flex gap-10">
-  <Field invalid label="Email" helperText="This field is required.">
-    <Input placeholder="Enter your email" />
-  </Field>
-  <Field invalid label="Email" helperText="This field is required.">
-    <Input placeholder="Enter your email" variant="outline" />
-  </Field>
-</div>`}
+        preview={<InputErrorTextExample />}
+        code={inputErrorTextCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Field
@@ -146,24 +109,8 @@ function InputPage() {
         helper text, and error text.
       </Text>
       <PagePreviewCodeTabs
-        preview={
-          <div className="flex gap-10">
-            <Field required label="Email">
-              <Input placeholder="me@example.com" />
-            </Field>
-            <Field required label="Email">
-              <Input placeholder="me@example.com" variant="outline" />
-            </Field>
-          </div>
-        }
-        code={`<div className="flex gap-10">
-  <Field required label="Email">
-    <Input placeholder="me@example.com" />
-  </Field>
-  <Field required label="Email">
-    <Input placeholder="me@example.com" variant="outline" />
-  </Field>
-</div>`}
+        preview={<InputFieldExample />}
+        code={inputFieldCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Element
@@ -177,71 +124,29 @@ function InputPage() {
         Start Icon
       </Heading>
       <PagePreviewCodeTabs
-        preview={
-          <InputGroup startElement={<LuUser size={16} />}>
-            <Input placeholder="Username" />
-          </InputGroup>
-        }
-        code={`<InputGroup startElement={<LuUser size={16} />}>
-  <Input placeholder="Username" />
-</InputGroup>`}
+        preview={<InputStartIconExample />}
+        code={inputStartIconCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Start Text
       </Heading>
       <PagePreviewCodeTabs
-        preview={
-          <InputGroup startElement="https://">
-            <Input placeholder="yoursite.com" className="ps-[7ch]" />
-          </InputGroup>
-        }
-        code={`<InputGroup startElement="https://">
-  <Input placeholder="yoursite.com" className="ps-[7ch]" />
-</InputGroup>`}
+        preview={<InputStartTextExample />}
+        code={inputStartTextCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Start and End Text
       </Heading>
       <PagePreviewCodeTabs
-        preview={
-          <InputGroup startElement="$" endElement="USD">
-            <Input placeholder="0.00" />
-          </InputGroup>
-        }
-        code={`<InputGroup startElement="$" endElement="USD">
-  <Input placeholder="0.00" />
-</InputGroup>`}
+        preview={<InputStartAndEndTextExample />}
+        code={inputStartAndEndTextCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Select
       </Heading>
       <PagePreviewCodeTabs
-        preview={
-          <InputGroup
-            startElement="https://"
-            endElement={
-              <select defaultValue=".com">
-                <option value=".com">.com</option>
-                <option value=".org">.org</option>
-                <option value=".net">.net</option>
-              </select>
-            }
-          >
-            <Input placeholder="yoursite.com" className="ps-[7ch] pe-20" />
-          </InputGroup>
-        }
-        code={`<InputGroup
-  startElement="https://"
-  endElement={
-    <select defaultValue=".com">
-      <option value=".com">.com</option>
-      <option value=".org">.org</option>
-      <option value=".net">.net</option>
-    </select>
-  }
->
-  <Input placeholder="yoursite.com" className="ps-[7ch] pe-20" />
-</InputGroup>`}
+        preview={<InputSelectExample />}
+        code={inputSelectCode}
       />
       <Heading level={2} className="mt-10 mb-2">
         Addon
@@ -255,40 +160,22 @@ function InputPage() {
         Start Addon
       </Heading>
       <PagePreviewCodeTabs
-        preview={
-          <InputGroup startAddon="https://">
-            <Input placeholder="yoursite.com" />
-          </InputGroup>
-        }
-        code={`<InputGroup startAddon="https://">
-  <Input placeholder="yoursite.com" />
-</InputGroup>`}
+        preview={<InputStartAddonExample />}
+        code={inputStartAddonCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         End Addon
       </Heading>
       <PagePreviewCodeTabs
-        preview={
-          <InputGroup endAddon=".com">
-            <Input placeholder="yoursite" />
-          </InputGroup>
-        }
-        code={`<InputGroup endAddon=".com">
-  <Input placeholder="yoursite" />
-</InputGroup>`}
+        preview={<InputEndAddonExample />}
+        code={inputEndAddonCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Start and End Addon
       </Heading>
       <PagePreviewCodeTabs
-        preview={
-          <InputGroup startAddon="$" endAddon="USD">
-            <Input placeholder="0.00" variant="outline" />
-          </InputGroup>
-        }
-        code={`<InputGroup startAddon="$" endAddon="USD">
-  <Input placeholder="0.00" />
-</InputGroup>`}
+        preview={<InputStartAndEndAddonExample />}
+        code={inputStartAndEndAddonCode}
       />
       <Heading level={3} size="lg" className="mt-10 mb-2">
         Disabled
@@ -297,8 +184,8 @@ function InputPage() {
         Use the <Code>disabled</Code> prop to disable the input.
       </Text>
       <PagePreviewCodeTabs
-        preview={<Input disabled placeholder="disabled" />}
-        code={`<Input disabled placeholder="disabled" />`}
+        preview={<InputDisabledExample />}
+        code={inputDisabledCode}
       />
     </>
   );
