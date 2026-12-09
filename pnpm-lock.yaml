@@ -11,6 +11,9 @@ importers:
       '@ark-ui/react':
         specifier: ^5.39.3
         version: 5.39.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@internationalized/date':
+        specifier: ^3.12.4
+        version: 3.12.4
       '@tanstack/react-router':
         specifier: ^1.170.42
         version: 1.170.42(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
