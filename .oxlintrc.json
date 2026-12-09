@@ -1,9 +1,23 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": null,
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
   "categories": {},
   "rules": {
-    "no-unused-vars": ["error"]
+    "no-unused-vars": ["error"],
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/jsx-key": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "@ark-ui/react",
+            "message": "Import from the per-component subpath instead, e.g. @ark-ui/react/dialog."
+          }
+        ]
+      }
+    ]
   },
   "settings": {
     "jsx-a11y": {

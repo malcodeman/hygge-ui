@@ -19,21 +19,13 @@ A copy-paste React component library built on [Ark UI](https://ark-ui.com) and T
 
 Inside `src/hygge-ui/`, import siblings relatively (`./cn`, `./button`). In `src/routes/` and `src/app/`, use the `hygge-ui/...` and `app/...` paths.
 
-Ark UI: always import from the per-component subpath, never the package root.
-
-```ts
-import { Dialog } from "@ark-ui/react/dialog"; // yes
-import { Portal } from "@ark-ui/react/portal"; // yes
-import { Dialog } from "@ark-ui/react"; // no
-```
-
-Collection helpers (`createListCollection`, `useListCollection`) come from the `select`, `combobox` or `collection` subpaths; `useFilter` comes from `@ark-ui/react/locale`.
+Ark UI: import from the per-component subpath (`@ark-ui/react/dialog`), never the package root; lint enforces this. Collection helpers (`createListCollection`, `useListCollection`) come from the `select`, `combobox` or `collection` subpaths; `useFilter` comes from `@ark-ui/react/locale`.
 
 Icons come from `react-icons/lu` (Lucide).
 
 ## Component conventions
 
-- Plain function components; React 19, so `ref` is a regular prop (no `forwardRef`).
+- Plain function components.
 - Variants and sizes go through `cva`. Merge classes with `cn()` from `./cn`, and put the caller's `className` last so it can override.
 - Spread `...rest` onto the underlying element.
 - Compound components export one function per part, prefixed with the component name: `PopoverRoot`, `PopoverTrigger`, `PopoverContent`, `PopoverTitle`, ... Each part wraps the matching `Ark<Name>.<Part>`.
