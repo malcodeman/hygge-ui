@@ -4,7 +4,7 @@ import {
 } from "@ark-ui/react/date-picker";
 import { Portal } from "@ark-ui/react/portal";
 import { createContext, useContext } from "react";
-import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import { LuChevronLeft, LuChevronRight, LuX } from "react-icons/lu";
 import { cn } from "./cn";
 import { Button, buttonVariants } from "./button";
 import { Input } from "./input";
@@ -31,6 +31,24 @@ export function DatePickerRoot(props: DatePickerRootProps) {
   return (
     <DatePickerStyleContext.Provider value={{ variant, size }}>
       <ArkDatePicker.Root
+        {...rest}
+        className={cn("flex flex-col gap-1", className)}
+      />
+    </DatePickerStyleContext.Provider>
+  );
+}
+
+type DatePickerRootProviderProps = {
+  variant?: Variant;
+  size?: Size;
+} & ArkDatePicker.RootProviderProps;
+
+export function DatePickerRootProvider(props: DatePickerRootProviderProps) {
+  const { variant = "outline", size = "md", className, ...rest } = props;
+
+  return (
+    <DatePickerStyleContext.Provider value={{ variant, size }}>
+      <ArkDatePicker.RootProvider
         {...rest}
         className={cn("flex flex-col gap-1", className)}
       />
@@ -97,25 +115,32 @@ export function DatePickerIndicatorGroup(
 const indicatorClassName =
   "text-fg-muted hover:text-fg-default focus-visible:outline-fg-default inline-flex cursor-pointer items-center justify-center rounded-sm p-1 transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4";
 
-export function DatePickerTrigger(props: ArkDatePicker.TriggerProps) {
-  const { className, ...rest } = props;
+type DatePickerTriggerProps = {
+  /** Skip the built-in icon styles, e.g. when rendering a custom button with `asChild`. */
+  unstyled?: boolean;
+} & ArkDatePicker.TriggerProps;
+
+export function DatePickerTrigger(props: DatePickerTriggerProps) {
+  const { unstyled = false, className, ...rest } = props;
 
   return (
     <ArkDatePicker.Trigger
       {...rest}
-      className={cn(indicatorClassName, className)}
+      className={cn(!unstyled && indicatorClassName, className)}
     />
   );
 }
 
 export function DatePickerClearTrigger(props: ArkDatePicker.ClearTriggerProps) {
-  const { className, ...rest } = props;
+  const { className, children, ...rest } = props;
 
   return (
     <ArkDatePicker.ClearTrigger
       {...rest}
       className={cn(indicatorClassName, className)}
-    />
+    >
+      {children ?? <LuX />}
+    </ArkDatePicker.ClearTrigger>
   );
 }
 
@@ -186,30 +211,99 @@ export function DatePickerView(props: ArkDatePicker.ViewProps) {
   );
 }
 
-export function DatePickerHeader(props: ArkDatePicker.ViewControlProps) {
+export function DatePickerViewControl(props: ArkDatePicker.ViewControlProps) {
   const { className, ...rest } = props;
 
   return (
     <ArkDatePicker.ViewControl
       {...rest}
-      className={cn("flex items-center justify-between", className)}
+      className={cn("flex items-center justify-between gap-2", className)}
+    />
+  );
+}
+
+export function DatePickerPrevTrigger(props: ArkDatePicker.PrevTriggerProps) {
+  const { className, children, ...rest } = props;
+
+  return (
+    <ArkDatePicker.PrevTrigger
+      {...rest}
+      className={cn(buttonVariants({ variant: "ghost" }), className)}
     >
-      <ArkDatePicker.PrevTrigger asChild>
-        <Button variant="ghost">
-          <LuChevronLeft size={16} />
-        </Button>
-      </ArkDatePicker.PrevTrigger>
-      <ArkDatePicker.ViewTrigger asChild>
-        <Button variant="ghost">
-          <ArkDatePicker.RangeText />
-        </Button>
-      </ArkDatePicker.ViewTrigger>
-      <ArkDatePicker.NextTrigger asChild>
-        <Button variant="ghost">
-          <LuChevronRight size={16} />
-        </Button>
-      </ArkDatePicker.NextTrigger>
-    </ArkDatePicker.ViewControl>
+      {children ?? <LuChevronLeft size={16} />}
+    </ArkDatePicker.PrevTrigger>
+  );
+}
+
+export function DatePickerNextTrigger(props: ArkDatePicker.NextTriggerProps) {
+  const { className, children, ...rest } = props;
+
+  return (
+    <ArkDatePicker.NextTrigger
+      {...rest}
+      className={cn(buttonVariants({ variant: "ghost" }), className)}
+    >
+      {children ?? <LuChevronRight size={16} />}
+    </ArkDatePicker.NextTrigger>
+  );
+}
+
+export function DatePickerRangeText(props: ArkDatePicker.RangeTextProps) {
+  const { className, ...rest } = props;
+
+  return (
+    <ArkDatePicker.RangeText
+      {...rest}
+      className={cn("text-fg-default text-sm font-semibold", className)}
+    />
+  );
+}
+
+export function DatePickerViewTrigger(props: ArkDatePicker.ViewTriggerProps) {
+  const { className, children, ...rest } = props;
+
+  return (
+    <ArkDatePicker.ViewTrigger
+      {...rest}
+      className={cn(buttonVariants({ variant: "ghost" }), className)}
+    >
+      {children ?? <DatePickerRangeText />}
+    </ArkDatePicker.ViewTrigger>
+  );
+}
+
+export function DatePickerHeader(props: ArkDatePicker.ViewControlProps) {
+  return (
+    <DatePickerViewControl {...props}>
+      <DatePickerPrevTrigger />
+      <DatePickerViewTrigger />
+      <DatePickerNextTrigger />
+    </DatePickerViewControl>
+  );
+}
+
+const selectClassName =
+  "text-fg-default bg-bg-default border-border-default focus-visible:outline-fg-default h-9 cursor-pointer rounded-sm border px-2 text-sm focus-visible:outline-2 focus-visible:-outline-offset-1";
+
+export function DatePickerMonthSelect(props: ArkDatePicker.MonthSelectProps) {
+  const { className, ...rest } = props;
+
+  return (
+    <ArkDatePicker.MonthSelect
+      {...rest}
+      className={cn(selectClassName, className)}
+    />
+  );
+}
+
+export function DatePickerYearSelect(props: ArkDatePicker.YearSelectProps) {
+  const { className, ...rest } = props;
+
+  return (
+    <ArkDatePicker.YearSelect
+      {...rest}
+      className={cn(selectClassName, className)}
+    />
   );
 }
 

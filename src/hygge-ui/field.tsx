@@ -42,6 +42,10 @@ export function FieldErrorText(props: ArkField.ErrorTextProps) {
   );
 }
 
+export function FieldContext(props: ArkField.ContextProps) {
+  return <ArkField.Context {...props} />;
+}
+
 type FieldProps = {
   label?: React.ReactNode;
   helperText?: React.ReactNode;

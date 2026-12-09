@@ -21,11 +21,13 @@ const presets: { label: string; value: DatePickerDateRangePreset }[] = [
   { label: "Last 30 days", value: "last30Days" },
   { label: "This month", value: "thisMonth" },
   { label: "Last month", value: "lastMonth" },
+  { label: "This year", value: "thisYear" },
+  { label: "Last year", value: "lastYear" },
 ];
 
 export function DatePickerPresetsExample() {
   return (
-    <DatePickerRoot selectionMode="range" className="max-w-xs">
+    <DatePickerRoot selectionMode="range" className="max-w-lg">
       <DatePickerLabel>Select range</DatePickerLabel>
       <DatePickerControl>
         <DatePickerInput index={0} />
@@ -36,26 +38,34 @@ export function DatePickerPresetsExample() {
           </DatePickerTrigger>
         </DatePickerIndicatorGroup>
       </DatePickerControl>
-      <div className="flex flex-wrap gap-2">
-        {presets.map((preset) => (
-          <DatePickerPresetTrigger key={preset.value} value={preset.value}>
-            {preset.label}
-          </DatePickerPresetTrigger>
-        ))}
-      </div>
-      <DatePickerContent>
-        <DatePickerView view="day">
-          <DatePickerHeader />
-          <DatePickerDayTable />
-        </DatePickerView>
-        <DatePickerView view="month">
-          <DatePickerHeader />
-          <DatePickerMonthTable />
-        </DatePickerView>
-        <DatePickerView view="year">
-          <DatePickerHeader />
-          <DatePickerYearTable />
-        </DatePickerView>
+      <DatePickerContent className="w-fit max-w-dvw overflow-auto">
+        <div className="flex flex-col gap-3 p-1 sm:flex-row sm:gap-6 sm:p-2">
+          <div className="flex min-w-full flex-col gap-1.5 sm:min-w-35 sm:gap-2">
+            {presets.map((preset) => (
+              <DatePickerPresetTrigger
+                key={preset.value}
+                value={preset.value}
+                className="w-full"
+              >
+                {preset.label}
+              </DatePickerPresetTrigger>
+            ))}
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <DatePickerView view="day">
+              <DatePickerHeader />
+              <DatePickerDayTable />
+            </DatePickerView>
+            <DatePickerView view="month">
+              <DatePickerHeader />
+              <DatePickerMonthTable />
+            </DatePickerView>
+            <DatePickerView view="year">
+              <DatePickerHeader />
+              <DatePickerYearTable />
+            </DatePickerView>
+          </div>
+        </div>
       </DatePickerContent>
     </DatePickerRoot>
   );
