@@ -54,13 +54,16 @@ Leave `PageHeader`'s `verified` prop to the maintainer: don't add or remove it.
 Package manager: pnpm.
 
 ```sh
-pnpm dev         # docs site on http://localhost:3000
-pnpm typecheck   # tsc --noEmit (CI)
-pnpm lint        # oxlint (CI)
-pnpm build       # prerenders every docs page; fails if any page throws
+pnpm dev           # docs site on http://localhost:3000
+pnpm check         # typecheck + lint + format:check + build, same as CI
+pnpm typecheck     # tsc --noEmit
+pnpm lint          # oxlint
+pnpm format        # prettier --write .
+pnpm format:check  # prettier --check .
+pnpm build         # prerenders every docs page; fails if any page throws
 ```
 
-There is no test suite. Before calling a change done, run `pnpm typecheck` and `pnpm lint`. When docs pages change, also run `pnpm build`. Format with `pnpm exec prettier --write <files>`.
+There is no test suite. Before calling a change done, run `pnpm check`.
 
 ## Known stale bits
 

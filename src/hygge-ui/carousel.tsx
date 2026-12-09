@@ -1,4 +1,7 @@
-import { Carousel as ArkCarousel, useCarouselContext } from "@ark-ui/react/carousel";
+import {
+  Carousel as ArkCarousel,
+  useCarouselContext,
+} from "@ark-ui/react/carousel";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import { cn } from "./cn";
 import { Button } from "./button";
