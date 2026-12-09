@@ -11,6 +11,10 @@ import { CollapsiblePartialHeightExample } from "examples/collapsible/partial-he
 import collapsiblePartialHeightCode from "examples/collapsible/partial-height?raw";
 import { CollapsibleDisabledExample } from "examples/collapsible/disabled";
 import collapsibleDisabledCode from "examples/collapsible/disabled?raw";
+import { CollapsibleLazyMountedExample } from "examples/collapsible/lazy-mounted";
+import collapsibleLazyMountedCode from "examples/collapsible/lazy-mounted?raw";
+import { CollapsibleHideModeExample } from "examples/collapsible/hide-mode";
+import collapsibleHideModeCode from "examples/collapsible/hide-mode?raw";
 
 export const Route = createFileRoute("/docs/components/collapsible")({
   component: CollapsiblePage,
@@ -31,6 +35,7 @@ function CollapsiblePage() {
         description="Used to expand and collapse additional content."
         githubLink="https://github.com/malcodeman/hygge-ui/blob/main/src/hygge-ui/collapsible.tsx"
         className="mb-2"
+        verified
       />
       <PagePreviewCodeTabs
         preview={<CollapsibleBasicExample />}
@@ -71,6 +76,30 @@ function CollapsiblePage() {
       <PagePreviewCodeTabs
         preview={<CollapsibleDisabledExample />}
         code={collapsibleDisabledCode}
+      />
+      <Heading level={3} size="lg" className="mt-6 mb-2">
+        Lazy Mounted
+      </Heading>
+      <Text className="mb-2">
+        Use the <Code>unmountOnExit</Code> prop to make the content unmount when
+        collapsed.
+      </Text>
+      <PagePreviewCodeTabs
+        preview={<CollapsibleLazyMountedExample />}
+        code={collapsibleLazyMountedCode}
+      />
+      <Heading level={3} size="lg" className="mt-6 mb-2">
+        Hide Mode
+      </Heading>
+      <Text className="mb-2">
+        Use <Code>hideMode="activity"</Code> to keep collapsed content mounted
+        while React pauses the effects in its subtree. The default,{" "}
+        <Code>display-none</Code>, hides the content but leaves its effects
+        running.
+      </Text>
+      <PagePreviewCodeTabs
+        preview={<CollapsibleHideModeExample />}
+        code={collapsibleHideModeCode}
       />
     </>
   );
