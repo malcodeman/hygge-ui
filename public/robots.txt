@@ -1,0 +1,5 @@
+# Hygge UI docs: https://www.hygge-ui.com
+# Every page is public documentation, so all crawlers may index the whole site.
+
+User-agent: *
+Allow: /
