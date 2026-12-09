@@ -2,6 +2,7 @@ import {
   DatePicker as ArkDatePicker,
   type DateValue,
 } from "@ark-ui/react/date-picker";
+import { cva, type VariantProps } from "class-variance-authority";
 import { LuCalendar, LuChevronLeft, LuChevronRight, LuX } from "react-icons/lu";
 import { cn } from "./cn";
 import { Button } from "./button";
@@ -20,7 +21,30 @@ function formatDate(date: DateValue) {
   });
 }
 
-type Props = {
+const valueContainerVariants = cva(
+  "text-fg-default/50 flex w-full flex-wrap items-center gap-1 rounded-sm border transition-colors",
+  {
+    variants: {
+      variant: {
+        subtle: "bg-fg-default/8 border-transparent",
+        outline: "border-border-default",
+      },
+      size: {
+        xs: "h-8 px-1 text-xs",
+        sm: "h-9 px-2 text-sm",
+        md: "h-10 px-2 text-sm",
+        lg: "h-11 px-3 text-base",
+        xl: "h-12 px-3 text-base",
+      },
+    },
+    defaultVariants: {
+      variant: "outline",
+      size: "md",
+    },
+  },
+);
+
+type Props = VariantProps<typeof valueContainerVariants> & {
   label?: React.ReactNode;
   presets?: {
     label: React.ReactNode;
@@ -38,6 +62,8 @@ export function DatePicker(props: Props) {
     disabled,
     invalid,
     numOfMonths = 1,
+    size = "md",
+    variant = "outline",
     ...rest
   } = props;
 
@@ -65,13 +91,10 @@ export function DatePicker(props: Props) {
           <ArkDatePicker.Context>
             {(datePicker) => (
               <div
-                className={cn(
-                  "border-border-default text-fg-default/50 flex h-10 w-full flex-wrap items-center gap-1 rounded-sm border px-2 text-sm transition-colors",
-                  {
-                    "cursor-not-allowed opacity-50": disabled,
-                    "border-[#fd5454]": invalid,
-                  },
-                )}
+                className={cn(valueContainerVariants({ variant, size }), {
+                  "cursor-not-allowed opacity-50": disabled,
+                  "border-[#fd5454]": invalid,
+                })}
               >
                 {datePicker.value.length === 0
                   ? placeholder
@@ -96,17 +119,17 @@ export function DatePicker(props: Props) {
         ) : (
           <>
             <ArkDatePicker.Input index={0} asChild>
-              <Input className="w-auto" variant="outline" />
+              <Input className="w-auto" variant={variant} size={size} />
             </ArkDatePicker.Input>
             {selectionMode === "range" ? (
               <ArkDatePicker.Input index={1} asChild>
-                <Input className="w-auto" variant="outline" />
+                <Input className="w-auto" variant={variant} size={size} />
               </ArkDatePicker.Input>
             ) : null}
           </>
         )}
         <ArkDatePicker.Trigger asChild>
-          <Button variant="outline">
+          <Button variant={variant} size={size}>
             <LuCalendar size={16} />
           </Button>
         </ArkDatePicker.Trigger>
@@ -171,7 +194,7 @@ export function DatePicker(props: Props) {
                                 <ArkDatePicker.TableCell key={id} value={day}>
                                   <ArkDatePicker.TableCellTrigger
                                     asChild
-                                    className="data-in-range:bg-[#f1f0ef] data-outside-range:hidden data-selected:border-transparent data-selected:bg-[#21201C] data-selected:text-white data-selected:hover:bg-[#21201C] data-in-range:dark:bg-[#292928] data-selected:dark:bg-[#eeeeec] data-selected:dark:text-[#191918] data-selected:dark:hover:bg-[#eeeeec]"
+                                    className="data-disabled:cursor-not-allowed data-disabled:opacity-50 data-in-range:bg-[#f1f0ef] data-outside-range:invisible data-selected:border-transparent data-selected:bg-[#21201C] data-selected:text-white data-selected:hover:bg-[#21201C] data-unavailable:line-through data-in-range:dark:bg-[#292928] data-selected:dark:bg-[#eeeeec] data-selected:dark:text-[#191918] data-selected:dark:hover:bg-[#eeeeec]"
                                   >
                                     <Button variant="ghost" className="size-10">
                                       {day.day}
@@ -219,7 +242,7 @@ export function DatePicker(props: Props) {
                                     >
                                       <ArkDatePicker.TableCellTrigger
                                         asChild
-                                        className="data-in-range:bg-[#f1f0ef] data-outside-range:hidden data-selected:border-transparent data-selected:bg-[#21201C] data-selected:text-white data-selected:hover:bg-[#21201C] data-in-range:dark:bg-[#292928] data-selected:dark:bg-[#eeeeec] data-selected:dark:text-[#191918] data-selected:dark:hover:bg-[#eeeeec]"
+                                        className="data-disabled:cursor-not-allowed data-disabled:opacity-50 data-in-range:bg-[#f1f0ef] data-outside-range:invisible data-selected:border-transparent data-selected:bg-[#21201C] data-selected:text-white data-selected:hover:bg-[#21201C] data-unavailable:line-through data-in-range:dark:bg-[#292928] data-selected:dark:bg-[#eeeeec] data-selected:dark:text-[#191918] data-selected:dark:hover:bg-[#eeeeec]"
                                       >
                                         <Button
                                           variant="ghost"
@@ -273,7 +296,10 @@ export function DatePicker(props: Props) {
                                   key={id}
                                   value={month.value}
                                 >
-                                  <ArkDatePicker.TableCellTrigger asChild>
+                                  <ArkDatePicker.TableCellTrigger
+                                    asChild
+                                    className="data-disabled:cursor-not-allowed data-disabled:opacity-50"
+                                  >
                                     <Button variant="ghost">
                                       {month.label}
                                     </Button>
@@ -320,7 +346,10 @@ export function DatePicker(props: Props) {
                                   key={id}
                                   value={year.value}
                                 >
-                                  <ArkDatePicker.TableCellTrigger asChild>
+                                  <ArkDatePicker.TableCellTrigger
+                                    asChild
+                                    className="data-disabled:cursor-not-allowed data-disabled:opacity-50"
+                                  >
                                     <Button variant="ghost">
                                       {year.label}
                                     </Button>
