@@ -1,5 +1,5 @@
 import { Link, useMatchRoute } from "@tanstack/react-router";
-import { cn } from "./cn";
+import { cn } from "hygge-ui/cn";
 
 export function NavLink(props: React.ComponentPropsWithoutRef<typeof Link>) {
   const { className, href, ...rest } = props;

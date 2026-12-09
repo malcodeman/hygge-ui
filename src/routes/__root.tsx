@@ -3,7 +3,7 @@ import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Toaster } from "hygge-ui/toast";
-import { NavLink } from "hygge-ui/nav-link";
+import { NavLink } from "app/components/nav-link";
 import { Heading } from "hygge-ui/heading";
 import {
   Outlet,
