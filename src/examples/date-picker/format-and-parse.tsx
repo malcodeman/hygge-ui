@@ -1,6 +1,20 @@
-import { DatePicker } from "hygge-ui/date-picker";
+import {
+  DatePickerContent,
+  DatePickerControl,
+  DatePickerDayTable,
+  DatePickerHeader,
+  DatePickerIndicatorGroup,
+  DatePickerInput,
+  DatePickerLabel,
+  DatePickerMonthTable,
+  DatePickerRoot,
+  DatePickerTrigger,
+  DatePickerView,
+  DatePickerYearTable,
+} from "hygge-ui/date-picker";
 import type { DateValue } from "@ark-ui/react/date-picker";
 import { CalendarDate } from "@internationalized/date";
+import { LuCalendar } from "react-icons/lu";
 
 function format(date: DateValue) {
   const day = date.day.toString().padStart(2, "0");
@@ -50,11 +64,35 @@ function parse(value: string) {
 
 export function DatePickerFormatAndParseExample() {
   return (
-    <DatePicker
+    <DatePickerRoot
       format={format}
       parse={parse}
       placeholder="dd/mm/yy"
-      label="Label"
-    />
+      className="max-w-xs"
+    >
+      <DatePickerLabel>Label</DatePickerLabel>
+      <DatePickerControl>
+        <DatePickerInput />
+        <DatePickerIndicatorGroup>
+          <DatePickerTrigger>
+            <LuCalendar />
+          </DatePickerTrigger>
+        </DatePickerIndicatorGroup>
+      </DatePickerControl>
+      <DatePickerContent>
+        <DatePickerView view="day">
+          <DatePickerHeader />
+          <DatePickerDayTable />
+        </DatePickerView>
+        <DatePickerView view="month">
+          <DatePickerHeader />
+          <DatePickerMonthTable />
+        </DatePickerView>
+        <DatePickerView view="year">
+          <DatePickerHeader />
+          <DatePickerYearTable />
+        </DatePickerView>
+      </DatePickerContent>
+    </DatePickerRoot>
   );
 }
