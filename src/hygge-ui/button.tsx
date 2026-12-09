@@ -11,11 +11,11 @@ export const buttonVariants = cva(
         solid:
           "border-transparent bg-[#21201c] text-white not-disabled:hover:bg-[#21201c]/88 dark:bg-[#eeeeec] dark:text-[#21201c] not-disabled:dark:hover:bg-[#eeeeec]/88",
         subtle:
-          "text-fg-default border-transparent bg-[#21201c]/8 not-disabled:hover:bg-[#21201c]/16 dark:bg-[#eeeeec]/8 dark:not-disabled:hover:bg-[#eeeeec]/16",
+          "text-fg-default bg-fg-default/8 not-disabled:hover:bg-fg-default/16 border-transparent",
         outline:
-          "border-border-default text-fg-default not-disabled:hover:bg-[#21201c]/8 not-disabled:hover:dark:bg-[#eeeeec]/8",
+          "border-border-default text-fg-default not-disabled:hover:bg-fg-default/8",
         ghost:
-          "text-fg-default border-transparent not-disabled:hover:bg-[#21201c]/8 not-disabled:hover:dark:bg-[#eeeeec]/8",
+          "text-fg-default not-disabled:hover:bg-fg-default/8 border-transparent",
         destructive:
           "border-transparent bg-[#dc2626] text-white not-disabled:hover:bg-[#dc2626]/88 dark:bg-[#dc2626]",
       },

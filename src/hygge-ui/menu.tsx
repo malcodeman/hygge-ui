@@ -47,7 +47,7 @@ export function MenuTriggerItem(props: ArkMenu.TriggerItemProps) {
       {...rest}
       className={cn(
         "flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1.5 text-sm font-medium transition-colors data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent",
-        "text-fg-muted hover:bg-[#f1f0ef] hover:text-[#21201C] data-highlighted:bg-[#f1f0ef] data-highlighted:text-[#21201C] dark:hover:bg-[#2a2a28] dark:hover:text-[#eeeeec] dark:data-highlighted:bg-[#2a2a28] dark:data-highlighted:text-[#eeeeec]",
+        "text-fg-muted hover:text-fg-default data-highlighted:text-fg-default hover:bg-[#f1f0ef] data-highlighted:bg-[#f1f0ef] dark:hover:bg-[#2a2a28] dark:data-highlighted:bg-[#2a2a28]",
         className,
       )}
     />
@@ -69,7 +69,7 @@ export function MenuContent(props: ArkMenu.ContentProps) {
           )}
         >
           {showArrow ? (
-            <ArkMenu.Arrow className="[--arrow-background:white] [--arrow-size:8px] dark:[--arrow-background:#191918]">
+            <ArkMenu.Arrow className="[--arrow-background:var(--color-bg-default)] [--arrow-size:8px]">
               <ArkMenu.ArrowTip className="border-border-subtle border-t border-l" />
             </ArkMenu.Arrow>
           ) : null}
@@ -103,7 +103,7 @@ export function MenuItem(props: ArkMenu.ItemProps) {
       {...rest}
       className={cn(
         "flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1.5 text-sm font-medium transition-colors data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent",
-        "text-fg-muted hover:bg-[#f1f0ef] hover:text-[#21201C] data-highlighted:bg-[#f1f0ef] data-highlighted:text-[#21201C] dark:hover:bg-[#2a2a28] dark:hover:text-[#eeeeec] dark:data-highlighted:bg-[#2a2a28] dark:data-highlighted:text-[#eeeeec]",
+        "text-fg-muted hover:text-fg-default data-highlighted:text-fg-default hover:bg-[#f1f0ef] data-highlighted:bg-[#f1f0ef] dark:hover:bg-[#2a2a28] dark:data-highlighted:bg-[#2a2a28]",
         className,
       )}
     />

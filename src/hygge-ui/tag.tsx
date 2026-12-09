@@ -8,11 +8,11 @@ const tagVariants = cva(
       colorPalette: {
         gray: "text-fg-default border-border-default bg-[#efeeec] dark:bg-[#232322]",
         orange:
-          "border-[#f97316] bg-[#ffedd5] text-[#92310a] dark:border-[#fb923c] dark:bg-[#3b1106] dark:text-[#fdba74]",
+          "bg-orange-subtle text-orange-fg border-[#f97316] dark:border-[#fb923c]",
         teal: "border-[#14b8a6] bg-[#ccfbf1] text-[#0c5d56] dark:border-[#2dd4bf] dark:bg-[#032726] dark:text-[#5eead4]",
         green:
-          "border-[#22c55e] bg-[#dcfce7] text-[#116932] dark:border-[#4ade80] dark:bg-[#042713] dark:text-[#86efac]",
-        red: "border-[#ef4444] bg-[#fee2e2] text-[#991919] dark:border-[#f87171] dark:bg-[#300c0c] dark:text-[#fca5a5]",
+          "bg-green-subtle text-green-fg border-[#22c55e] dark:border-[#4ade80]",
+        red: "bg-red-subtle text-red-fg border-[#ef4444] dark:border-[#f87171]",
       },
       size: {
         xs: "px-1 py-0.5 text-xs",

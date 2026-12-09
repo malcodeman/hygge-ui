@@ -19,7 +19,7 @@ const progressCircleVariants = cva("[--thickness:4px]", {
 const progressRangeVariants = cva("transition-all", {
   variants: {
     colorPalette: {
-      gray: "stroke-[#21201C] dark:stroke-[#eeeeec]",
+      gray: "stroke-fg-default",
       orange: "stroke-[#ea580c] dark:stroke-[#f97316]",
       teal: "stroke-[#0d9488] dark:stroke-[#0d9488]",
       green: "stroke-[#16a34a] dark:stroke-[#16a34a]",
@@ -59,7 +59,7 @@ export function ProgressCircle(props: Props) {
         />
       </ArkProgress.Circle>
       {showValueText ? (
-        <div className="absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute inset-s-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
           <ArkProgress.ValueText className="text-fg-muted text-sm/6 font-semibold" />
         </div>
       ) : null}

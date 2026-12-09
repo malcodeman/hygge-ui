@@ -8,10 +8,7 @@ export function Skeleton(props: SkeletonProps) {
   return (
     <div
       {...rest}
-      className={cn(
-        "animate-pulse rounded-sm bg-[#21201c]/8 dark:bg-[#eeeeec]/8",
-        className,
-      )}
+      className={cn("bg-fg-default/8 animate-pulse rounded-sm", className)}
     />
   );
 }
@@ -25,7 +22,7 @@ export function SkeletonCircle(props: SkeletonCircleProps) {
     <div
       {...rest}
       className={cn(
-        "shrink-0 animate-pulse rounded-full bg-[#21201c]/8 dark:bg-[#eeeeec]/8",
+        "bg-fg-default/8 shrink-0 animate-pulse rounded-full",
         className,
       )}
     />
@@ -49,7 +46,7 @@ export function SkeletonText(props: SkeletonTextProps) {
           <div
             key={index}
             className={cn(
-              "h-4 w-full animate-pulse rounded-sm bg-[#21201c]/8 dark:bg-[#eeeeec]/8",
+              "bg-fg-default/8 h-4 w-full animate-pulse rounded-sm",
               {
                 "max-w-[80%]": applyMaxWidth,
               },

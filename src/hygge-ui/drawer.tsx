@@ -6,7 +6,7 @@ import { cn } from "./cn";
 
 const drawerContentVariants = cva(
   [
-    "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[96svh] w-full flex-col shadow-[0_0_0_1px_#E9E8E6] outline-none dark:shadow-[0_0_0_1px_#2a2a28]",
+    "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[96svh] w-full flex-col shadow-[0_0_0_1px_var(--color-border-subtle)] outline-none",
     "transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
     "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-12 after:bg-inherit after:content-['']",
     "data-[state=closed]:animate-drawer-slide-out-bottom data-[state=open]:animate-drawer-slide-in-bottom",

@@ -18,8 +18,7 @@ export function Table(props: TableProps) {
         "w-full text-sm",
         {
           "[&_td]:border-r [&_th]:border-r": showColumnBorder,
-          "[&_tbody_tr]:hover:bg-[#21201c]/8 [&_tbody_tr]:dark:hover:bg-[#eeeeec]/8":
-            interactive,
+          "[&_tbody_tr]:hover:bg-fg-default/8": interactive,
           "[&_thead]:bg-bg-default [&_thead]:sticky [&_thead]:top-0 [&_thead]:z-1":
             stickyHeader,
         },

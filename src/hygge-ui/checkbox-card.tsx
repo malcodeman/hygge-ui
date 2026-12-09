@@ -16,7 +16,7 @@ export function CheckboxCard(props: Props) {
       {...rest}
       className={cn(
         "border-border-subtle flex w-full cursor-pointer justify-between gap-2 rounded-sm border p-2 transition-colors data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default",
-        "data-[state=checked]:border-[#21201C] dark:data-[state=checked]:border-[#eeeeec]",
+        "data-[state=checked]:border-fg-default",
         "data-invalid:border-[#dc2626] data-[state=checked]:data-invalid:border-[#dc2626]",
         className,
       )}
@@ -34,7 +34,7 @@ export function CheckboxCard(props: Props) {
       <ArkCheckbox.Control
         className={cn(
           "border-border-subtle inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border transition-colors",
-          "data-[state=checked]:border-[#21201C] data-[state=checked]:bg-[#21201C] dark:data-[state=checked]:border-[#eeeeec] dark:data-[state=checked]:bg-[#eeeeec]",
+          "data-[state=checked]:border-fg-default data-[state=checked]:bg-[#21201C] dark:data-[state=checked]:bg-[#eeeeec]",
           "data-invalid:border-[#dc2626] data-[state=checked]:data-invalid:border-[#dc2626] data-[state=checked]:data-invalid:bg-[#dc2626]",
         )}
       >

@@ -5,11 +5,11 @@ import { cn } from "./cn";
 const separatorVariants = cva(undefined, {
   variants: {
     colorPalette: {
-      gray: `border-[#E9E8E6] dark:border-[#2a2a28]`,
-      orange: `border-[#ffedd5] dark:border-[#3b1106]`,
+      gray: `border-border-subtle`,
+      orange: `border-orange-subtle`,
       teal: `border-[#ccfbf1] dark:border-[#032726]`,
-      green: `border-[#dcfce7] dark:border-[#042713]`,
-      red: `border-[#fee2e2] dark:border-[#300c0c]`,
+      green: `border-green-subtle`,
+      red: `border-red-subtle`,
     },
     size: {
       xs: "",

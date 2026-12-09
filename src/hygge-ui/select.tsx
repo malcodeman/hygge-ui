@@ -68,11 +68,11 @@ export function SelectLabel(props: ArkSelect.LabelProps) {
 }
 
 const selectTriggerVariants = cva(
-  "text-fg-default inline-flex w-full cursor-pointer items-center justify-between rounded-sm border p-2 text-sm focus:outline-2 focus:-outline-offset-1 focus:outline-[#21201C] disabled:cursor-not-allowed disabled:opacity-50 data-invalid:border-[#fd5454] data-invalid:focus:outline-[#fd5454] dark:focus:outline-[#eeeeec]",
+  "text-fg-default focus:outline-fg-default inline-flex w-full cursor-pointer items-center justify-between rounded-sm border p-2 text-sm focus:outline-2 focus:-outline-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-invalid:border-[#fd5454] data-invalid:focus:outline-[#fd5454]",
   {
     variants: {
       variant: {
-        subtle: "border-transparent bg-[#21201c]/8 dark:bg-[#eeeeec]/8",
+        subtle: "bg-fg-default/8 border-transparent",
         outline: "border-border-default",
       },
       size: {
@@ -123,9 +123,7 @@ export function SelectValueText(props: ArkSelect.ValueTextProps) {
   return (
     <ArkSelect.ValueText
       className={cn(
-        value.length === 0
-          ? "text-[#21201C]/50 dark:text-[#eeeeec]/50"
-          : "text-fg-default",
+        value.length === 0 ? "text-fg-default/50" : "text-fg-default",
         className,
       )}
       {...rest}
@@ -159,7 +157,7 @@ export function SelectItem(props: ArkSelect.ItemProps) {
       {...rest}
       className={cn(
         "flex cursor-pointer items-center justify-between gap-1 rounded-sm p-2 text-sm font-medium transition-colors",
-        "text-fg-muted hover:bg-[#f1f0ef] hover:text-[#21201C] data-highlighted:bg-[#f1f0ef] data-highlighted:text-[#21201C] dark:hover:bg-[#2a2a28] dark:hover:text-[#eeeeec] dark:data-highlighted:bg-[#2a2a28] dark:data-highlighted:text-[#eeeeec]",
+        "text-fg-muted hover:text-fg-default data-highlighted:text-fg-default hover:bg-[#f1f0ef] data-highlighted:bg-[#f1f0ef] dark:hover:bg-[#2a2a28] dark:data-highlighted:bg-[#2a2a28]",
         className,
       )}
     >

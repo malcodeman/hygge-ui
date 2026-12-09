@@ -53,7 +53,7 @@ const radioGroupItemVariants = cva(
   {
     variants: {
       color: {
-        gray: "data-[state=checked]:border-[#21201C] dark:data-[state=checked]:border-[#eeeeec]",
+        gray: "data-[state=checked]:border-fg-default",
         orange: "data-[state=checked]:border-[#eb5e41]",
         teal: "data-[state=checked]:border-[#0d9488]",
         green: "data-[state=checked]:border-[#38a169]",

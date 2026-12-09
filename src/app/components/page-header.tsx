@@ -17,10 +17,7 @@ export function PageHeader(props: Props) {
       <div className="mb-2 flex items-center gap-2">
         <Heading size="2xl">{title}</Heading>
         {verified ? (
-          <LuShieldCheck
-            className="text-[#116932] dark:text-[#86efac]"
-            size={24}
-          />
+          <LuShieldCheck className="text-green-fg" size={24} />
         ) : null}
       </div>
       <Text>{description}</Text>

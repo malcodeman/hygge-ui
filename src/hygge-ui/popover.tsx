@@ -46,7 +46,7 @@ export function PopoverContent(props: PopoverContentProps) {
           )}
         >
           {showArrow ? (
-            <ArkPopover.Arrow className="[--arrow-background:white] [--arrow-size:8px] dark:[--arrow-background:#191918]">
+            <ArkPopover.Arrow className="[--arrow-background:var(--color-bg-default)] [--arrow-size:8px]">
               <ArkPopover.ArrowTip className="border-border-subtle border-t border-l" />
             </ArkPopover.Arrow>
           ) : null}

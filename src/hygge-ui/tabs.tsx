@@ -32,7 +32,7 @@ export function TabsList(props: ArkTabs.ListProps) {
       className={cn(
         "relative flex gap-4",
         {
-          "shadow-[inset_0_-1px_0_#cfceca] dark:shadow-[inset_0_-1px_0_#494844]":
+          "shadow-[inset_0_-1px_0_var(--color-border-default)]":
             variant === "line",
         },
         className,
@@ -56,8 +56,7 @@ export function TabsTrigger(props: ArkTabs.TriggerProps) {
       className={cn(
         "data-selected:text-fg-default focus-visible:outline-fg-default text-fg-muted flex cursor-pointer items-center gap-2 p-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-1 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         {
-          "rounded-sm data-selected:bg-[#21201c]/8 dark:data-selected:bg-[#eeeeec]/8":
-            variant === "subtle",
+          "data-selected:bg-fg-default/8 rounded-sm": variant === "subtle",
         },
         className,
       )}

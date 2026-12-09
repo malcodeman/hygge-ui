@@ -4,11 +4,11 @@ import { Children, cloneElement, isValidElement } from "react";
 import { cn } from "./cn";
 
 const inputVariants = cva(
-  "text-fg-default focus-visible:outline-fg-default w-full rounded-sm border bg-transparent transition-colors placeholder:text-[#21201C]/50 focus-visible:relative focus-visible:outline-2 focus-visible:-outline-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-invalid:border-[#fd5454] data-invalid:focus:outline-[#fd5454] dark:placeholder:text-[#eeeeec]/50",
+  "text-fg-default focus-visible:outline-fg-default placeholder:text-fg-default/50 w-full rounded-sm border bg-transparent transition-colors focus-visible:relative focus-visible:outline-2 focus-visible:-outline-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-invalid:border-[#fd5454] data-invalid:focus:outline-[#fd5454]",
   {
     variants: {
       variant: {
-        subtle: "border-transparent bg-[#21201c]/8 dark:bg-[#eeeeec]/8",
+        subtle: "bg-fg-default/8 border-transparent",
         outline: "border-border-default",
       },
       size: {
@@ -89,7 +89,7 @@ export function InputGroup(props: InputGroupProps) {
       {startAddon ? (
         <div
           className={cn(
-            "border-border-default flex items-center self-stretch rounded-s-sm rounded-e-none border bg-[#21201c]/8 px-3 text-sm dark:bg-[#eeeeec]/8",
+            "border-border-default bg-fg-default/8 flex items-center self-stretch rounded-s-sm rounded-e-none border px-3 text-sm",
           )}
         >
           {startAddon}
@@ -120,7 +120,7 @@ export function InputGroup(props: InputGroupProps) {
       {endAddon ? (
         <div
           className={cn(
-            "border-border-default flex items-center self-stretch rounded-s-none rounded-e-sm border bg-[#21201c]/8 px-3 text-sm dark:bg-[#eeeeec]/8",
+            "border-border-default bg-fg-default/8 flex items-center self-stretch rounded-s-none rounded-e-sm border px-3 text-sm",
           )}
         >
           {endAddon}

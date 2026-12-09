@@ -41,7 +41,7 @@ export function Checkbox(props: Props) {
         className={cn(
           checkboxVariants({ size }),
           "border-border-subtle inline-flex shrink-0 items-center justify-center rounded-sm border transition-colors",
-          "data-[state=checked]:border-[#21201C] data-[state=checked]:bg-[#21201C] dark:data-[state=checked]:border-[#eeeeec] dark:data-[state=checked]:bg-[#eeeeec]",
+          "data-[state=checked]:border-fg-default data-[state=checked]:bg-[#21201C] dark:data-[state=checked]:bg-[#eeeeec]",
           "data-invalid:border-[#dc2626] data-[state=checked]:data-invalid:border-[#dc2626] data-[state=checked]:data-invalid:bg-[#dc2626]",
         )}
       >

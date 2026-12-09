@@ -25,25 +25,13 @@ export function Toaster() {
   ) {
     switch (type) {
       case "success":
-        return (
-          <LuCircleCheck
-            size={16}
-            className="text-[#116932] dark:text-[#86efac]"
-          />
-        );
+        return <LuCircleCheck size={16} className="text-green-fg" />;
       case "error":
-        return (
-          <LuCircleAlert
-            size={16}
-            className="text-[#991919] dark:text-[#fca5a5]"
-          />
-        );
+        return <LuCircleAlert size={16} className="text-red-fg" />;
       case "loading":
         return <LuLoaderCircle size={16} className="animate-spin" />;
       case "info":
-        return (
-          <LuInfo size={16} className="text-[#173da6] dark:text-[#a3cfff]" />
-        );
+        return <LuInfo size={16} className="text-blue-fg" />;
       default:
         return null;
     }

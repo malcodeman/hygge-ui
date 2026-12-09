@@ -6,7 +6,7 @@ import { cn } from "./cn";
 
 const dialogContentVariants = cva(
   [
-    "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[calc(100vh-2rem)] w-full flex-col rounded-lg shadow-[0_0_0_1px_#E9E8E6] outline-none dark:shadow-[0_0_0_1px_#2a2a28]",
+    "bg-bg-default relative z-[calc(50+var(--layer-index,0))] flex max-h-[calc(100vh-2rem)] w-full flex-col rounded-lg shadow-[0_0_0_1px_var(--color-border-subtle)] outline-none",
     "data-[state=closed]:animate-scale-fade-out data-[state=open]:animate-scale-fade-in",
     "translate-x-[calc(-1*var(--scrollbar-width,0)/2)]",
     "transition-[transform,scale] duration-100 ease-in-out data-has-nested:scale-[calc(1-var(--nested-layer-count)*0.05)]",

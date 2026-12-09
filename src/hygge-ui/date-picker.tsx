@@ -66,7 +66,7 @@ export function DatePicker(props: Props) {
             {(datePicker) => (
               <div
                 className={cn(
-                  "border-border-default flex h-10 w-full flex-wrap items-center gap-1 rounded-sm border px-2 text-sm text-[#21201C]/50 transition-colors dark:text-[#eeeeec]/50",
+                  "border-border-default text-fg-default/50 flex h-10 w-full flex-wrap items-center gap-1 rounded-sm border px-2 text-sm transition-colors",
                   {
                     "cursor-not-allowed opacity-50": disabled,
                     "border-[#fd5454]": invalid,

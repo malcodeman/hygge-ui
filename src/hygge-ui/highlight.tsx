@@ -1,4 +1,7 @@
-import { Highlight as ArkHighlight, type HighlightProps } from "@ark-ui/react/highlight";
+import {
+  Highlight as ArkHighlight,
+  type HighlightProps,
+} from "@ark-ui/react/highlight";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 
@@ -6,12 +9,10 @@ const highlightVariants = cva("rounded-sm p-1", {
   variants: {
     colorPalette: {
       gray: "text-fg-default bg-[#EFEEEC] dark:bg-[#232322]",
-      orange:
-        "bg-[#ffedd5] text-[#92310a] dark:bg-[#3b1106] dark:text-[#fdba74]",
+      orange: "bg-orange-subtle text-orange-fg",
       teal: "bg-[#ccfbf1] text-[#0c5d56] dark:bg-[#032726] dark:text-[#5eead4]",
-      green:
-        "bg-[#dcfce7] text-[#116932] dark:bg-[#042713] dark:text-[#86efac]",
-      red: "bg-[#fee2e2] text-[#991919] dark:bg-[#300c0c] dark:text-[#fca5a5]",
+      green: "bg-green-subtle text-green-fg",
+      red: "bg-red-subtle text-red-fg",
     },
   },
   defaultVariants: {

@@ -92,7 +92,7 @@ export function StepsItem(props: StepsItemProps) {
           <span className={cn(titleVariants({ size }))}>{title}</span>
         ) : null}
       </ArkSteps.Trigger>
-      <ArkSteps.Separator className="h-px grow bg-[#cfceca] dark:bg-[#494844]" />
+      <ArkSteps.Separator className="bg-border-default h-px grow" />
     </ArkSteps.Item>
   );
 }
