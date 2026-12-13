@@ -245,16 +245,16 @@ export function DatePickerHeader(props: ArkDatePicker.ViewControlProps) {
   );
 }
 
-const selectClassName =
-  "text-fg-default bg-bg-default border-border-default focus-visible:outline-fg-default h-9 cursor-pointer rounded-sm border px-2 text-sm focus-visible:outline-2 focus-visible:-outline-offset-1";
-
 export function DatePickerMonthSelect(props: ArkDatePicker.MonthSelectProps) {
   const { className, ...rest } = props;
 
   return (
     <ArkDatePicker.MonthSelect
       {...rest}
-      className={cn(selectClassName, className)}
+      className={cn(
+        "text-fg-default bg-bg-default border-border-default focus-visible:outline-fg-default h-9 cursor-pointer rounded-sm border px-2 text-sm focus-visible:outline-2 focus-visible:-outline-offset-1",
+        className,
+      )}
     />
   );
 }
@@ -265,7 +265,10 @@ export function DatePickerYearSelect(props: ArkDatePicker.YearSelectProps) {
   return (
     <ArkDatePicker.YearSelect
       {...rest}
-      className={cn(selectClassName, className)}
+      className={cn(
+        "text-fg-default bg-bg-default border-border-default focus-visible:outline-fg-default h-9 cursor-pointer rounded-sm border px-2 text-sm focus-visible:outline-2 focus-visible:-outline-offset-1",
+        className,
+      )}
     />
   );
 }
