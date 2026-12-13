@@ -38,24 +38,6 @@ export function DatePickerRoot(props: DatePickerRootProps) {
   );
 }
 
-type DatePickerRootProviderProps = {
-  variant?: Variant;
-  size?: Size;
-} & ArkDatePicker.RootProviderProps;
-
-export function DatePickerRootProvider(props: DatePickerRootProviderProps) {
-  const { variant = "outline", size = "md", className, ...rest } = props;
-
-  return (
-    <DatePickerStyleContext.Provider value={{ variant, size }}>
-      <ArkDatePicker.RootProvider
-        {...rest}
-        className={cn("flex flex-col gap-1", className)}
-      />
-    </DatePickerStyleContext.Provider>
-  );
-}
-
 export function DatePickerLabel(props: ArkDatePicker.LabelProps) {
   const { className, ...rest } = props;
 

@@ -19,8 +19,6 @@ import { DatePickerDefaultValueExample } from "examples/date-picker/default-valu
 import datePickerDefaultValueCode from "examples/date-picker/default-value?raw";
 import { DatePickerControlledExample } from "examples/date-picker/controlled";
 import datePickerControlledCode from "examples/date-picker/controlled?raw";
-import { DatePickerRootProviderExample } from "examples/date-picker/root-provider";
-import datePickerRootProviderCode from "examples/date-picker/root-provider?raw";
 import { DatePickerRangeExample } from "examples/date-picker/range";
 import datePickerRangeCode from "examples/date-picker/range?raw";
 import { DatePickerMultipleExample } from "examples/date-picker/multiple";
@@ -178,18 +176,6 @@ function DatePickerPage() {
       <PagePreviewCodeTabs
         preview={<DatePickerControlledExample />}
         code={datePickerControlledCode}
-      />
-      <Heading level={3} size="lg" className="mt-6 mb-2">
-        Store
-      </Heading>
-      <Text className="mb-2">
-        An alternative way to control the date picker is to use the{" "}
-        <Code>DatePickerRootProvider</Code> component and the{" "}
-        <Code>useDatePicker</Code> store hook.
-      </Text>
-      <PagePreviewCodeTabs
-        preview={<DatePickerRootProviderExample />}
-        code={datePickerRootProviderCode}
       />
       <Heading level={3} size="lg" className="mt-6 mb-2">
         Range Selection
