@@ -304,8 +304,7 @@ type DatePickerDayTableProps = {
 export function DatePickerDayTable(props: DatePickerDayTableProps) {
   const { offset = 0, className, ...rest } = props;
   const datePicker = useDatePickerContext();
-  const { weeks, visibleRange } =
-    offset === 0 ? datePicker : datePicker.getOffset({ months: offset });
+  const { weeks, visibleRange } = datePicker.getOffset({ months: offset });
 
   return (
     <ArkDatePicker.Table
