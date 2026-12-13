@@ -115,24 +115,17 @@ export function DatePickerClearTrigger(props: ArkDatePicker.ClearTriggerProps) {
 }
 
 export function DatePickerValueText(props: ArkDatePicker.ValueTextProps) {
-  const { className, placeholder, children, ...rest } = props;
+  const { className, ...rest } = props;
   const { value } = useDatePickerContext();
-
-  if (value.length === 0) {
-    return (
-      <span {...rest} className={cn("text-fg-default/50", className)}>
-        {placeholder}
-      </span>
-    );
-  }
 
   return (
     <ArkDatePicker.ValueText
+      className={cn(
+        value.length === 0 ? "text-fg-default/50" : "text-fg-default",
+        className,
+      )}
       {...rest}
-      className={cn("text-fg-default", className)}
-    >
-      {children}
-    </ArkDatePicker.ValueText>
+    />
   );
 }
 
