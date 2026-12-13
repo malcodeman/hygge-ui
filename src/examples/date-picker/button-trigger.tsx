@@ -20,7 +20,7 @@ export function DatePickerButtonTriggerExample() {
     <DatePickerRoot className="max-w-xs">
       <DatePickerLabel>Date of birth</DatePickerLabel>
       <DatePickerControl>
-        <DatePickerTrigger asChild unstyled>
+        <DatePickerTrigger asChild>
           <Button
             variant="outline"
             className="w-full justify-start font-normal"

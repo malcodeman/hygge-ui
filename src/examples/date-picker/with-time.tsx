@@ -72,7 +72,7 @@ export function DatePickerWithTimeExample() {
     >
       <DatePickerLabel>Date and time</DatePickerLabel>
       <DatePickerControl>
-        <DatePickerTrigger asChild unstyled>
+        <DatePickerTrigger asChild>
           <Button
             variant="outline"
             className="w-full justify-between font-normal"

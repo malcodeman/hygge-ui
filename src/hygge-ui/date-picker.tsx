@@ -94,23 +94,8 @@ export function DatePickerIndicatorGroup(
   );
 }
 
-const indicatorClassName =
-  "text-fg-muted hover:text-fg-default focus-visible:outline-fg-default inline-flex cursor-pointer items-center justify-center rounded-sm p-1 transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4";
-
-type DatePickerTriggerProps = {
-  /** Skip the built-in icon styles, e.g. when rendering a custom button with `asChild`. */
-  unstyled?: boolean;
-} & ArkDatePicker.TriggerProps;
-
-export function DatePickerTrigger(props: DatePickerTriggerProps) {
-  const { unstyled = false, className, ...rest } = props;
-
-  return (
-    <ArkDatePicker.Trigger
-      {...rest}
-      className={cn(!unstyled && indicatorClassName, className)}
-    />
-  );
+export function DatePickerTrigger(props: ArkDatePicker.TriggerProps) {
+  return <ArkDatePicker.Trigger {...props} />;
 }
 
 export function DatePickerClearTrigger(props: ArkDatePicker.ClearTriggerProps) {
@@ -119,7 +104,10 @@ export function DatePickerClearTrigger(props: ArkDatePicker.ClearTriggerProps) {
   return (
     <ArkDatePicker.ClearTrigger
       {...rest}
-      className={cn(indicatorClassName, className)}
+      className={cn(
+        "text-fg-muted hover:text-fg-default focus-visible:outline-fg-default inline-flex cursor-pointer items-center justify-center rounded-sm p-1 transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4",
+        className,
+      )}
     >
       {children ?? <LuX />}
     </ArkDatePicker.ClearTrigger>

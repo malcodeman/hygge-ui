@@ -20,7 +20,7 @@ export function DatePickerOutsideIconExample() {
       <DatePickerLabel>Date of birth</DatePickerLabel>
       <DatePickerControl>
         <DatePickerInput />
-        <DatePickerTrigger asChild unstyled>
+        <DatePickerTrigger asChild>
           <Button variant="outline" aria-label="Open calendar">
             <LuCalendar size={16} />
           </Button>
