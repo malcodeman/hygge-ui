@@ -22,7 +22,7 @@ export function DatePickerDefaultViewExample() {
         <DatePickerInput />
         <DatePickerIndicatorGroup>
           <DatePickerTrigger>
-            <LuCalendar />
+            <LuCalendar size={16} />
           </DatePickerTrigger>
         </DatePickerIndicatorGroup>
       </DatePickerControl>

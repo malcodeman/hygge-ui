@@ -20,10 +20,10 @@ export function DatePickerInputGroupExample() {
       <DatePickerLabel>Date</DatePickerLabel>
       <DatePickerControl>
         <InputGroup
-          startElement={<LuCalendar />}
+          startElement={<LuCalendar size={16} />}
           endElement={
             <DatePickerTrigger>
-              <LuChevronsUpDown />
+              <LuChevronsUpDown size={16} />
             </DatePickerTrigger>
           }
         >

@@ -29,7 +29,7 @@ export function DatePickerClearIconExample() {
                 <DatePickerClearTrigger />
               ) : (
                 <DatePickerTrigger>
-                  <LuCalendar />
+                  <LuCalendar size={16} />
                 </DatePickerTrigger>
               )
             }

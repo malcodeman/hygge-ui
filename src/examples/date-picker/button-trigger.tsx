@@ -30,7 +30,7 @@ export function DatePickerButtonTriggerExample() {
         </DatePickerTrigger>
         <DatePickerIndicatorGroup>
           <DatePickerTrigger>
-            <LuCalendar />
+            <LuCalendar size={16} />
           </DatePickerTrigger>
         </DatePickerIndicatorGroup>
       </DatePickerControl>

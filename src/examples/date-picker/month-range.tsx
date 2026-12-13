@@ -27,7 +27,7 @@ export function DatePickerMonthRangeExample() {
         <DatePickerInput index={1} />
         <DatePickerIndicatorGroup>
           <DatePickerTrigger>
-            <LuCalendar />
+            <LuCalendar size={16} />
           </DatePickerTrigger>
         </DatePickerIndicatorGroup>
       </DatePickerControl>

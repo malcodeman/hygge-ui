@@ -72,7 +72,7 @@ export function DatePickerInput(props: ArkDatePicker.InputProps) {
       <Input
         variant={variant}
         size={size}
-        className={cn("last-of-type:pe-10", className)}
+        className={cn("last-of-type:pe-16", className)}
       />
     </ArkDatePicker.Input>
   );
@@ -86,16 +86,23 @@ export function DatePickerIndicatorGroup(
   return (
     <div
       {...rest}
-      className={cn(
-        "absolute inset-e-0 flex h-full items-center gap-1 px-2",
-        className,
-      )}
+      className={cn("absolute inset-e-0 flex gap-1 px-3", className)}
     />
   );
 }
 
 export function DatePickerTrigger(props: ArkDatePicker.TriggerProps) {
-  return <ArkDatePicker.Trigger {...props} />;
+  const { className, ...rest } = props;
+
+  return (
+    <ArkDatePicker.Trigger
+      {...rest}
+      className={cn(
+        "cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
+        className,
+      )}
+    />
+  );
 }
 
 export function DatePickerClearTrigger(props: ArkDatePicker.ClearTriggerProps) {
@@ -105,11 +112,11 @@ export function DatePickerClearTrigger(props: ArkDatePicker.ClearTriggerProps) {
     <ArkDatePicker.ClearTrigger
       {...rest}
       className={cn(
-        "text-fg-muted hover:text-fg-default focus-visible:outline-fg-default inline-flex cursor-pointer items-center justify-center rounded-sm p-1 transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4",
+        "cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
     >
-      {children ?? <LuX />}
+      {children ?? <LuX size={16} />}
     </ArkDatePicker.ClearTrigger>
   );
 }

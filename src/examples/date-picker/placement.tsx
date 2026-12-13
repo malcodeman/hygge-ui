@@ -25,7 +25,7 @@ export function DatePickerPlacementExample() {
         <DatePickerInput />
         <DatePickerIndicatorGroup>
           <DatePickerTrigger>
-            <LuCalendar />
+            <LuCalendar size={16} />
           </DatePickerTrigger>
         </DatePickerIndicatorGroup>
       </DatePickerControl>

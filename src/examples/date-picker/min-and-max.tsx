@@ -27,7 +27,7 @@ export function DatePickerMinAndMaxExample() {
         <DatePickerInput />
         <DatePickerIndicatorGroup>
           <DatePickerTrigger>
-            <LuCalendar />
+            <LuCalendar size={16} />
           </DatePickerTrigger>
         </DatePickerIndicatorGroup>
       </DatePickerControl>

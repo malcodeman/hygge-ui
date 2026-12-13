@@ -31,7 +31,7 @@ export function DatePickerFormExample() {
             <DatePickerInput required />
             <DatePickerIndicatorGroup>
               <DatePickerTrigger>
-                <LuCalendar />
+                <LuCalendar size={16} />
               </DatePickerTrigger>
             </DatePickerIndicatorGroup>
           </DatePickerControl>

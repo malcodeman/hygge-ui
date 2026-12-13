@@ -40,7 +40,7 @@ export function DatePickerPersianCalendarExample() {
         <DatePickerInput />
         <DatePickerIndicatorGroup>
           <DatePickerTrigger>
-            <LuCalendar />
+            <LuCalendar size={16} />
           </DatePickerTrigger>
         </DatePickerIndicatorGroup>
       </DatePickerControl>
