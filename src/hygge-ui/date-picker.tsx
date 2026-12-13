@@ -6,7 +6,7 @@ import { Portal } from "@ark-ui/react/portal";
 import { createContext, useContext } from "react";
 import { LuChevronLeft, LuChevronRight, LuX } from "react-icons/lu";
 import { cn } from "./cn";
-import { Button, buttonVariants } from "./button";
+import { buttonVariants } from "./button";
 import { Input } from "./input";
 
 type Variant = "subtle" | "outline";
@@ -270,8 +270,20 @@ export function DatePickerYearSelect(props: ArkDatePicker.YearSelectProps) {
   );
 }
 
-const cellTriggerClassName =
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-selected:bg-fg-default data-selected:text-bg-default data-selected:hover:bg-fg-default data-selected:border-transparent";
+function TableCellTrigger(props: ArkDatePicker.TableCellTriggerProps) {
+  const { className, ...rest } = props;
+
+  return (
+    <ArkDatePicker.TableCellTrigger
+      {...rest}
+      className={cn(
+        buttonVariants({ variant: "ghost" }),
+        "data-selected:bg-fg-default data-selected:text-bg-default data-selected:hover:bg-fg-default data-disabled:cursor-not-allowed data-disabled:opacity-50 data-selected:border-transparent",
+        className,
+      )}
+    />
+  );
+}
 
 type DatePickerDayTableProps = {
   offset?: number;
@@ -309,17 +321,9 @@ export function DatePickerDayTable(props: DatePickerDayTableProps) {
                 value={day}
                 visibleRange={visibleRange}
               >
-                <ArkDatePicker.TableCellTrigger
-                  asChild
-                  className={cn(
-                    cellTriggerClassName,
-                    "data-in-range:bg-fg-default/8 data-outside-range:invisible data-unavailable:line-through",
-                  )}
-                >
-                  <Button variant="ghost" className="size-10">
-                    {day.day}
-                  </Button>
-                </ArkDatePicker.TableCellTrigger>
+                <TableCellTrigger className="data-in-range:bg-fg-default/8 size-10 data-outside-range:invisible data-unavailable:line-through">
+                  {day.day}
+                </TableCellTrigger>
               </ArkDatePicker.TableCell>
             ))}
           </ArkDatePicker.TableRow>
@@ -345,14 +349,9 @@ export function DatePickerMonthTable(props: ArkDatePicker.TableProps) {
             <ArkDatePicker.TableRow key={id}>
               {months.map((month, id) => (
                 <ArkDatePicker.TableCell key={id} value={month.value}>
-                  <ArkDatePicker.TableCellTrigger
-                    asChild
-                    className={cellTriggerClassName}
-                  >
-                    <Button variant="ghost" className="w-full">
-                      {month.label}
-                    </Button>
-                  </ArkDatePicker.TableCellTrigger>
+                  <TableCellTrigger className="w-full">
+                    {month.label}
+                  </TableCellTrigger>
                 </ArkDatePicker.TableCell>
               ))}
             </ArkDatePicker.TableRow>
@@ -376,14 +375,9 @@ export function DatePickerYearTable(props: ArkDatePicker.TableProps) {
           <ArkDatePicker.TableRow key={id}>
             {years.map((year, id) => (
               <ArkDatePicker.TableCell key={id} value={year.value}>
-                <ArkDatePicker.TableCellTrigger
-                  asChild
-                  className={cellTriggerClassName}
-                >
-                  <Button variant="ghost" className="w-full">
-                    {year.label}
-                  </Button>
-                </ArkDatePicker.TableCellTrigger>
+                <TableCellTrigger className="w-full">
+                  {year.label}
+                </TableCellTrigger>
               </ArkDatePicker.TableCell>
             ))}
           </ArkDatePicker.TableRow>
