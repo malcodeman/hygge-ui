@@ -289,8 +289,8 @@ function TableCellTrigger(props: ArkDatePicker.TableCellTriggerProps) {
     <ArkDatePicker.TableCellTrigger
       {...rest}
       className={cn(
-        buttonVariants({ variant: "ghost" }),
-        "data-selected:bg-fg-default data-selected:text-bg-default data-selected:hover:bg-fg-default data-disabled:cursor-not-allowed data-disabled:opacity-50 data-selected:border-transparent",
+        "text-fg-default focus-visible:outline-fg-default inline-flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-sm px-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-1",
+        "not-data-disabled:not-data-selected:hover:bg-fg-default/8 data-selected:bg-fg-default data-selected:text-bg-default data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
     />
@@ -332,7 +332,7 @@ export function DatePickerDayTable(props: DatePickerDayTableProps) {
                 value={day}
                 visibleRange={visibleRange}
               >
-                <TableCellTrigger className="data-in-range:bg-fg-default/8 size-10 data-outside-range:invisible data-unavailable:line-through">
+                <TableCellTrigger className="data-in-range:bg-fg-default/8 size-10 data-unavailable:line-through">
                   {day.day}
                 </TableCellTrigger>
               </ArkDatePicker.TableCell>
