@@ -99,6 +99,8 @@ export function DatePickerTrigger(props: ArkDatePicker.TriggerProps) {
       {...rest}
       className={cn(
         "cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
+        !rest.asChild &&
+          "text-fg-muted not-disabled:hover:text-fg-default transition-colors",
         className,
       )}
     />
@@ -112,7 +114,7 @@ export function DatePickerClearTrigger(props: ArkDatePicker.ClearTriggerProps) {
     <ArkDatePicker.ClearTrigger
       {...rest}
       className={cn(
-        "cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
+        "text-fg-muted not-disabled:hover:text-fg-default cursor-pointer transition-colors disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
     >
