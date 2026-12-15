@@ -78,9 +78,10 @@ export function Toaster(props: ToasterProps) {
               ) : null}
               {toast.description ? (
                 <ArkToast.Description
-                  className={cn("text-fg-muted text-sm font-medium", {
-                    "flex items-start gap-2": !toast.title,
-                  })}
+                  className={cn(
+                    "text-fg-muted text-sm font-medium",
+                    toast.title ? null : "flex items-start gap-2",
+                  )}
                 >
                   {toast.title ? null : icon}
                   {toast.description}
