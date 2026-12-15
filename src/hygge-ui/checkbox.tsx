@@ -1,5 +1,5 @@
 import { Checkbox as ArkCheckbox } from "@ark-ui/react/checkbox";
-import { LuCheck } from "react-icons/lu";
+import { LuCheck, LuMinus } from "react-icons/lu";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 
@@ -42,6 +42,7 @@ export function Checkbox(props: Props) {
           checkboxVariants({ size }),
           "border-border-subtle inline-flex shrink-0 items-center justify-center rounded-sm border transition-colors",
           "data-[state=checked]:border-fg-default data-[state=checked]:bg-[#21201C] dark:data-[state=checked]:bg-[#eeeeec]",
+          "data-[state=indeterminate]:border-fg-default data-[state=indeterminate]:bg-fg-default",
           "data-invalid:border-[#dc2626] data-[state=checked]:data-invalid:border-[#dc2626] data-[state=checked]:data-invalid:bg-[#dc2626]",
         )}
       >
@@ -52,6 +53,9 @@ export function Checkbox(props: Props) {
           )}
         >
           <LuCheck size={16} />
+        </ArkCheckbox.Indicator>
+        <ArkCheckbox.Indicator indeterminate className="text-bg-default">
+          <LuMinus size={16} />
         </ArkCheckbox.Indicator>
       </ArkCheckbox.Control>
       <ArkCheckbox.HiddenInput />
