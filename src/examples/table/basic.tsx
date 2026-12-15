@@ -1,4 +1,11 @@
-import { Table, TableCell, TableColumnHeader } from "hygge-ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableColumnHeader,
+  TableHeader,
+  TableRow,
+} from "hygge-ui/table";
 
 const products = [
   { id: 1, name: "Laptop", category: "Electronics", price: 999.99 },
@@ -10,23 +17,23 @@ const products = [
 
 export function TableBasicExample() {
   return (
-    <Table>
-      <thead>
-        <tr>
+    <Table size="sm">
+      <TableHeader>
+        <TableRow>
           <TableColumnHeader>Product</TableColumnHeader>
           <TableColumnHeader>Category</TableColumnHeader>
-          <TableColumnHeader>Price</TableColumnHeader>
-        </tr>
-      </thead>
-      <tbody>
+          <TableColumnHeader className="text-end">Price</TableColumnHeader>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
         {products.map((product) => (
-          <tr key={product.id}>
+          <TableRow key={product.id}>
             <TableCell>{product.name}</TableCell>
             <TableCell>{product.category}</TableCell>
-            <TableCell>{product.price}</TableCell>
-          </tr>
+            <TableCell className="text-end">{product.price}</TableCell>
+          </TableRow>
         ))}
-      </tbody>
+      </TableBody>
     </Table>
   );
 }
