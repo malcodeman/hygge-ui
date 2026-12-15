@@ -39,15 +39,15 @@ function renderIcon(
 ) {
   switch (type) {
     case "success":
-      return <LuCircleCheck className="text-green-fg size-5" />;
+      return <LuCircleCheck size={16} className="text-green-fg shrink-0" />;
     case "error":
-      return <LuCircleAlert className="text-red-fg size-5 shrink-0" />;
+      return <LuCircleAlert size={16} className="text-red-fg shrink-0" />;
     case "warning":
-      return <LuTriangleAlert className="text-orange-fg size-5 shrink-0" />;
+      return <LuTriangleAlert size={16} className="text-orange-fg shrink-0" />;
     case "loading":
-      return <LuLoaderCircle className="size-5 shrink-0 animate-spin" />;
+      return <LuLoaderCircle size={16} className="shrink-0 animate-spin" />;
     case "info":
-      return <LuInfo className="text-blue-fg size-5 shrink-0" />;
+      return <LuInfo size={16} className="text-blue-fg shrink-0" />;
     default:
       return null;
   }
@@ -71,7 +71,7 @@ export function Toaster(props: ToasterProps) {
               )}
             >
               {toast.title ? (
-                <ArkToast.Title className="text-fg-default flex items-start gap-2 text-sm font-semibold">
+                <ArkToast.Title className="text-fg-default flex items-center gap-2 text-sm font-semibold">
                   {icon}
                   {toast.title}
                 </ArkToast.Title>
@@ -80,7 +80,7 @@ export function Toaster(props: ToasterProps) {
                 <ArkToast.Description
                   className={cn(
                     "text-fg-muted text-sm font-medium",
-                    toast.title ? null : "flex items-start gap-2",
+                    toast.title ? null : "flex items-center gap-2",
                   )}
                 >
                   {toast.title ? null : icon}
