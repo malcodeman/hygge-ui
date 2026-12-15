@@ -4,6 +4,7 @@ import {
   Toast as ArkToast,
   createToaster,
   type CreateToasterReturn,
+  type ToastType,
 } from "@ark-ui/react/toast";
 import {
   LuCircleAlert,
@@ -27,16 +28,7 @@ type ToasterProps = {
   toaster?: CreateToasterReturn;
 };
 
-function renderIcon(
-  type:
-    | "success"
-    | "error"
-    | "warning"
-    | "loading"
-    | "info"
-    | (string & {})
-    | undefined,
-) {
+function renderIcon(type: ToastType | undefined) {
   switch (type) {
     case "success":
       return <LuCircleCheck size={16} className="text-green-fg shrink-0" />;
