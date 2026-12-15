@@ -8,14 +8,13 @@ export function ToastClosableExample() {
       size="sm"
       onClick={() =>
         toaster.create({
-          title: "Message sent",
-          description: "Your message has been delivered.",
-          type: "success",
+          description: "File saved successfully",
+          type: "info",
           closable: true,
         })
       }
     >
-      Show Closable Toast
+      Show Toast
     </Button>
   );
 }

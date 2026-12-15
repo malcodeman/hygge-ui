@@ -8,13 +8,12 @@ export function ToastDurationExample() {
       size="sm"
       onClick={() =>
         toaster.create({
-          description: "This toast closes after 10 seconds",
-          type: "info",
-          duration: 10000,
+          description: "File saved successfully",
+          duration: 6000,
         })
       }
     >
-      Show Toast For 10s
+      Show Toast
     </Button>
   );
 }

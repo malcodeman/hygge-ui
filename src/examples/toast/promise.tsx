@@ -1,41 +1,30 @@
 import { Button } from "hygge-ui/button";
 import { toaster } from "hygge-ui/toast";
 
-function saveSettings() {
-  return new Promise<void>((resolve, reject) => {
-    setTimeout(() => {
-      if (Math.random() > 0.3) {
-        resolve();
-      } else {
-        reject(new Error("Network error"));
-      }
-    }, 2000);
-  });
-}
-
 export function ToastPromiseExample() {
   return (
     <Button
       variant="outline"
       size="sm"
-      onClick={() =>
-        toaster.promise(saveSettings, {
-          loading: {
-            title: "Saving settings",
-            description: "Please wait...",
-          },
+      onClick={() => {
+        const promise = new Promise<void>((resolve) => {
+          setTimeout(() => resolve(), 5000);
+        });
+
+        toaster.promise(promise, {
           success: {
-            title: "Settings saved",
-            description: "Your changes are live.",
+            title: "Successfully uploaded!",
+            description: "Looks great",
           },
           error: {
-            title: "Could not save settings",
-            description: "Something went wrong. Please try again.",
+            title: "Upload failed",
+            description: "Something wrong with the upload",
           },
-        })
-      }
+          loading: { title: "Uploading...", description: "Please wait" },
+        });
+      }}
     >
-      Show Promise Toast
+      Show Toast
     </Button>
   );
 }

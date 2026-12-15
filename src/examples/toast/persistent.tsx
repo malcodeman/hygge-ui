@@ -8,14 +8,12 @@ export function ToastPersistentExample() {
       size="sm"
       onClick={() =>
         toaster.create({
-          title: "Processing payment",
-          description: "Loading toasts stay until they are updated or closed.",
+          description: "File saved successfully",
           type: "loading",
-          closable: true,
         })
       }
     >
-      Show Persistent Toast
+      Show Toast
     </Button>
   );
 }

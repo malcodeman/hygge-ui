@@ -55,6 +55,7 @@ function ToastPage() {
         description="Used to display a temporary message to the user."
         githubLink="https://github.com/malcodeman/hygge-ui/blob/main/src/hygge-ui/toast.tsx"
         className="mb-2"
+        verified
       />
       <PagePreviewCodeTabs
         preview={<ToastBasicExample />}
@@ -64,7 +65,7 @@ function ToastPage() {
         Examples
       </Heading>
       <Heading level={3} size="lg" className="mb-2">
-        Closable
+        Closable Toast
       </Heading>
       <Text className="mb-2">
         Set <Code>closable</Code> to <Code>true</Code> to show a close button on
@@ -108,7 +109,7 @@ function ToastPage() {
         code={toastWithActionCode}
       />
       <Heading level={3} size="lg" className="mt-6 mb-2">
-        Persistent
+        Persistent Toast
       </Heading>
       <Text className="mb-2">
         A toast with <Code>type: "loading"</Code> stays on screen until you
@@ -206,7 +207,7 @@ function ToastPage() {
         code={toastOverlapCode}
       />
       <Heading level={3} size="lg" className="mt-6 mb-2">
-        Page Idle
+        Page Idle Behavior
       </Heading>
       <Text className="mb-2">
         Set <Code>pauseOnPageIdle</Code> in <Code>createToaster</Code> to pause

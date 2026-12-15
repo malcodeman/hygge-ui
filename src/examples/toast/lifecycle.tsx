@@ -3,41 +3,45 @@ import { Button } from "hygge-ui/button";
 import { toaster } from "hygge-ui/toast";
 
 export function ToastLifecycleExample() {
-  const [statuses, setStatuses] = useState<string[]>([]);
+  const [statusLog, setStatusLog] = useState<[number, string][]>([]);
+  const [dismissed, setDismissed] = useState(true);
 
   return (
-    <div className="flex flex-col items-start gap-2">
-      <div className="flex flex-wrap gap-2">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() =>
-            toaster.create({
-              description: "Watch the log below",
-              type: "info",
-              onStatusChange: (details) => {
-                setStatuses((prev) => [...prev, details.status]);
-              },
-            })
-          }
-        >
-          Show Toast
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          disabled={statuses.length === 0}
-          onClick={() => setStatuses([])}
-        >
-          Reset Log
-        </Button>
+    <div className="flex w-full flex-col items-start gap-2">
+      <Button
+        disabled={!dismissed}
+        variant="outline"
+        size="sm"
+        onClick={() =>
+          toaster.create({
+            description: "This is a toast",
+            type: "info",
+            onStatusChange({ status }) {
+              setDismissed(status === "unmounted");
+              setStatusLog((prev) => [[Date.now(), status], ...prev]);
+            },
+          })
+        }
+      >
+        Show Toast
+      </Button>
+      <div
+        role="log"
+        className="border-border-subtle flex min-h-25 w-full flex-col gap-2 border p-2"
+      >
+        {statusLog.map(([time, toastStatus], i) => {
+          const date = new Date(time);
+          return (
+            <pre
+              key={i}
+              className="text-fg-default flex items-center gap-2 font-mono text-sm"
+            >
+              {date.toLocaleTimeString()}{" "}
+              <span className="font-bold">{toastStatus}</span>
+            </pre>
+          );
+        })}
       </div>
-      <ul className="text-fg-muted text-sm">
-        {statuses.length === 0 ? <li>No status changes yet</li> : null}
-        {statuses.map((status, index) => (
-          <li key={index}>{status}</li>
-        ))}
-      </ul>
     </div>
   );
 }

@@ -7,20 +7,17 @@ export function ToastWithActionExample() {
       variant="outline"
       size="sm"
       onClick={() =>
-        toaster.create({
-          title: "Email archived",
-          description: "The email has been moved to your archive.",
-          type: "success",
+        toaster.success({
+          title: "Update successful",
+          description: "File saved successfully to the server",
           action: {
             label: "Undo",
-            onClick: () => {
-              toaster.create({ description: "Email restored", type: "info" });
-            },
+            onClick: () => console.log("Undo"),
           },
         })
       }
     >
-      Show Toast With Action
+      Click me
     </Button>
   );
 }

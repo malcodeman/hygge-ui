@@ -1,27 +1,25 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { LuPause, LuPlay } from "react-icons/lu";
 import { Button } from "hygge-ui/button";
 import { toaster } from "hygge-ui/toast";
 
 export function ToastPauseAndPlayExample() {
-  const [id, setId] = useState<string>();
+  const id = useId();
   const [paused, setPaused] = useState(false);
+  const [shown, setShown] = useState(false);
 
   function show() {
-    setPaused(false);
-    setId(
-      toaster.create({
-        description: "Pause me to keep me on screen",
-        type: "info",
-        duration: 5000,
-        onStatusChange: (details) => {
-          if (details.status === "unmounted") {
-            setId(undefined);
-            setPaused(false);
-          }
-        },
-      }),
-    );
+    toaster.success({
+      id,
+      title: "This is a success toast",
+      onStatusChange: (details) => {
+        if (details.status === "visible") {
+          setShown(true);
+        } else if (details.status === "dismissing") {
+          setShown(false);
+        }
+      },
+    });
   }
 
   function pause() {
@@ -29,33 +27,33 @@ export function ToastPauseAndPlayExample() {
     setPaused(true);
   }
 
-  function resume() {
+  function play() {
     toaster.resume(id);
     setPaused(false);
   }
 
   return (
     <div className="flex flex-wrap gap-2">
-      <Button variant="outline" size="sm" disabled={!!id} onClick={show}>
+      <Button variant="outline" size="sm" onClick={show} disabled={shown}>
         Show Toast
       </Button>
       <Button
         variant="outline"
         size="sm"
-        disabled={!id || paused}
         onClick={pause}
+        disabled={!shown || paused}
       >
         <LuPause />
-        Pause
+        Pause Toast
       </Button>
       <Button
         variant="outline"
         size="sm"
-        disabled={!id || !paused}
-        onClick={resume}
+        onClick={play}
+        disabled={!shown || !paused}
       >
         <LuPlay />
-        Play
+        Play Toast
       </Button>
     </div>
   );
